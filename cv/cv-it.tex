@@ -1,0 +1,168 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Inter}[
+  UprightFont = *,
+  BoldFont = * Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Bold Italic
+]
+\usepackage[margin=0.43in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{4B5563}
+\usepackage[colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\linespread{1.02}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\raggedright\large\bfseries\color{accent}
+}{}{0em}{}[\color{accent}\titlerule \vspace{-3pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-1pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small\color{muted} #2 \\
+      \textit{\small #3} & \textit{\small\color{muted} #4} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small\color{muted} #2 \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\Huge \scshape \textbf{Christian Ferrario}} \\ \vspace{3pt}
+  \small Area di Milano / Lecco, Italia (Disponibile Ibrido / Remoto) \\ \vspace{2pt}
+  \small
+  \href{mailto:chri.fer.emi@gmail.com}{chri.fer.emi@gmail.com} $|$
+  +39 388 817 1608 $|$
+  \href{https://www.ferraa.it}{ferraa.it} $|$
+  \href{https://linkedin.com/in/christian-ferrario}{linkedin.com/in/christian-ferrario} $|$
+  \href{https://github.com/FerrarioChristian}{github.com/FerrarioChristian}
+\end{center}
+\vspace{-8pt}
+
+%----------PROFILO----------
+\section{Profilo}
+\small{
+  Laureato Magistrale in Informatica (\textbf{110/110 e Lode}) orientato a \textbf{backend engineering, programmazione di sistema e integrazione di AI e workflow agentici}. Esperienza nello sviluppo di tool di analisi statica ad alte prestazioni in Rust, piattaforme full-stack TypeScript/PostgreSQL e applicazioni integrate con LLM. Forte interesse per coding agent, MCP e automazione per realizzare sistemi software affidabili.
+}
+\vspace{-4pt}
+
+%----------ISTRUZIONE----------
+\section{Istruzione}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Università degli Studi di Milano-Bicocca}{Milano, Italia}
+    {Laurea Magistrale in Informatica --- Voto Finale: \textbf{110/110 e Lode} (Media: 29.36/30)}{2024 -- 2026}
+    \resumeItemListStart
+      \resumeItem{\textbf{Tesi:} \textit{A Language-Agnostic Framework for Dependency Extraction} (Omnideps) --- analisi statica AST/CST e sintesi di grafi di dipendenza cross-language in Rust.}
+      \resumeItem{\textbf{Esami Principali:} Architettura del Software (30L), Cloud Computing (30L), Processo e Sviluppo del Software (30L), Laboratorio di Progettazione (30L), Machine Learning, Large Scale Data Management.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Università degli Studi di Milano-Bicocca}{Milano, Italia}
+    {Laurea Triennale in Informatica --- Voto Finale: \textbf{103/110}}{2021 -- 2024}
+    \resumeItemListStart
+      \resumeItem{\textbf{Tesi:} \textit{Architetture e Performance delle Applicazioni Web: Tecniche di Rendering e Gestione delle Risorse} (benchmark empirico SSR vs. CSR).}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+
+%----------ESPERIENZA----------
+\section{Esperienze Professionali}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Efebia SRL}{Full-Remote}
+    {Software Developer Intern (Stage \& Tesi Triennale) --- \textit{TypeScript, SvelteKit, Node.js, Ionic}}{2024 (6 mesi)}
+    \resumeItemListStart
+      \resumeItem{Sviluppo di applicazioni web e mobile cross-platform con TypeScript, SvelteKit, Node.js e Ionic Framework.}
+      \resumeItem{Integrazione di API REST, ottimizzazione dei flussi client-server e rilascio di funzionalità responsive su desktop e mobile.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Elemaster Group}{Lomagna (LC), Italia}
+    {Ufficio IT \& Assistenza Sistemistica --- \textit{Windows/Linux, Active Directory, Networking}}{2020 -- 2021}
+    \resumeItemListStart
+      \resumeItem{Gestione dell'infrastruttura IT aziendale e risoluzione di incident hardware/software per oltre 400 postazioni di sede e produzione.}
+      \resumeItem{Provisioning ambienti Windows/Linux, amministrazione utenze Active Directory e monitoraggio apparati di rete.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {ASST Lecco (Presidio Ospedaliero)}{Lecco, Italia}
+    {Tirocinio Sviluppo Web \& Sistemi Informativi --- \textit{PHP, MySQL, JavaScript, RBAC}}{2019 -- 2020}
+    \resumeItemListStart
+      \resumeItem{Progettazione e sviluppo della nuova intranet ospedaliera con controllo accessi basato sui ruoli (RBAC) e query SQL sicure.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+
+%----------PROGETTI----------
+\section{Progetti Selezionati}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Omnideps} $|$ \textit{Rust, Tree-sitter, Rayon, Axum, Cytoscape.js} $|$ \href{https://github.com/FerrarioChristian/omnideps}{GitHub} $|$ \href{https://omnideps.ferraa.it}{Live Demo}}{Tesi Magistrale}
+    \resumeItemListStart
+      \resumeItem{Analizzatore architetturale poliglotta in Rust con parsing CST multi-thread (Tree-sitter + Rayon) per Rust, C++, Java e Python.}
+      \resumeItem{Risoluzione dei simboli cross-file e motore web integrato (Axum + Cytoscape.js) per l'esplorazione interattiva di grafi di dipendenza.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{TimeTrack} $|$ \textit{TypeScript, Bun, SvelteKit 5, PostgreSQL, Drizzle ORM, Zod} $|$ \href{https://github.com/FerrarioChristian/timetrack}{GitHub} $|$ \href{https://timetrack.ferraa.it}{Live Demo}}{App Full-Stack}
+    \resumeItemListStart
+      \resumeItem{Piattaforma multi-tenant di produttività e time tracking con Pomodoro, routine cicliche e persistenza PostgreSQL/Drizzle (riscrittura di una precedente versione Java 23 / Spring Boot 3).}
+      \resumeItem{Attualmente in evoluzione per integrare workflow di automazione task basati su AI e LLM.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Snakey} $|$ \textit{Node.js, Socket.io, Docker, Nginx, GitHub Actions, Vitest} $|$ \href{https://github.com/FerrarioChristian/snakey2-with-pipeline}{GitHub} $|$ \href{https://snakey.ferraa.it}{Live Demo}}{Multiplayer \& DevOps}
+    \resumeItemListStart
+      \resumeItem{Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata con Docker e GitHub Actions.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Sportrack} $|$ \textit{Java, Android, Room SQLite, Retrofit, Gemini AI} $|$ \href{https://github.com/FerrarioChristian/sportrack}{GitHub}}{Mobile \& AI}
+    \resumeItemListStart
+      \resumeItem{App Android per il tracciamento sportivo con database locale Room SQLite e integrazione Gemini AI per raccomandazioni personalizzate.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+
+%----------COMPETENZE----------
+\section{Competenze Tecniche}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{Linguaggi:} Rust, TypeScript, JavaScript, Java, Python, C/C++, Go, SQL \\
+    \textbf{Backend, Sistemi \& AI:} Node.js, Bun, Spring Boot, Axum, REST APIs, Socket.io, Integrazione LLM (Gemini API), Workflow Agentici \& MCP, Tree-sitter AST \\
+    \textbf{Database \& DevOps:} PostgreSQL, Drizzle ORM, DuckDB, MySQL, Docker, Linux, Nginx, GitHub Actions (CI/CD), Git \\
+    \textbf{Web \& Mobile:} SvelteKit, React, Tailwind CSS, Android (Java) \\
+    \textbf{Lingue:} Italiano (Madrelingua), Inglese (C1 --- Fluente / Professionale)
+  }}
+\end{itemize}
+
+\end{document}

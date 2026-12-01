@@ -14,19 +14,21 @@ export interface Project {
   report?: string;
   category?: string;
   highlight?: Localized<string> | string;
+  icon?: string;
 }
 
 export const projects: Project[] = [
   {
     slug: 'omnideps',
     title: 'Omnideps',
+    icon: 'account_tree',
     imageLight: '/assets/projects/omnideps/cover.jpg',
     imageDark: '/assets/projects/omnideps/cover.jpg',
     github: 'https://github.com/FerrarioChristian/omnideps',
     demo: 'https://omnideps.ferraa.it',
     technologies: ['Rust', 'Tree-sitter', 'Rayon', 'Axum', 'Cytoscape.js', 'SvelteKit', 'Tailwind CSS'],
     description: {
-      it: 'Analizzatore architetturale poliglotto ad altissime prestazioni scritto in Rust. Parsing CST multi-thread con Tree-sitter, risoluzione dei simboli cross-file e sintesi di grafi di dipendenza interattivi tramite motore web Cytoscape integrato.',
+      it: 'Analizzatore architetturale poliglotta ad altissime prestazioni scritto in Rust. Parsing CST multi-thread con Tree-sitter, risoluzione dei simboli cross-file e sintesi di grafi di dipendenza interattivi tramite motore web Cytoscape integrato.',
       en: 'A high-performance polyglot architectural dependency analyzer written in Rust. Multi-threaded CST parsing with Tree-sitter, cross-file symbol resolution, and dependency graph synthesis with an embedded Cytoscape web engine.'
     },
     isFeatured: true,
@@ -34,11 +36,13 @@ export const projects: Project[] = [
     highlight: {
       it: 'Analisi Poliglotta & Grafo Unificato in Rust',
       en: 'Polyglot AST Analysis & Unified Graph in Rust'
-    }
+    },
+    report: '/theses/thesis-magistrale.pdf'
   },
   {
     slug: 'sportrack',
     title: 'Sportrack',
+    icon: 'fitness_center',
     imageLight: '/assets/projects/sportrack/cover.jpg',
     imageDark: '/assets/projects/sportrack/cover.jpg',
     github: 'https://github.com/FerrarioChristian/sportrack',
@@ -57,45 +61,11 @@ export const projects: Project[] = [
     report: '/reports/sportrack.pdf'
   },
   {
-    slug: 'sudoku-solver',
-    title: 'Sudoku Solver',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/sudoku-solver',
-    demo: '',
-    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
-    description: {
-      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
-      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
-    },
-    isFeatured: false,
-    category: 'Algorithms & GUI'
-  },
-  {
-    slug: 'iterative-linear-solver',
-    title: 'Sparse Iterative Solvers',
-    imageLight: '/assets/projects/iterative-linear-solver/cover-light.jpg',
-    imageDark: '/assets/projects/iterative-linear-solver/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/iterative-linear-solver',
-    demo: '',
-    technologies: ['Python', 'SciPy', 'NumPy', 'Matplotlib', 'Scientific Computing'],
-    description: {
-      it: 'Libreria Python per la risoluzione di sistemi lineari sparsi su larga scala tramite metodi iterativi (Jacobi, Gauss-Seidel, Gradiente Coniugato).',
-      en: 'Python library for solving large-scale sparse linear systems using iterative methods (Jacobi, Gauss-Seidel, Conjugate Gradient).'
-    },
-    isFeatured: true,
-    category: 'Scientific Computing',
-    highlight: {
-      it: 'Metodi Iterativi su Matrici Sparse',
-      en: 'Sparse Matrix Iterative Solvers'
-    },
-    report: '/reports/iterative-linear-solver.pdf'
-  },
-  {
     slug: 'jpeg-converter',
     title: 'DCT Image Compressor',
-    imageLight: '/assets/projects/jpeg-converter/cover.jpg',
-    imageDark: '/assets/projects/jpeg-converter/cover.jpg',
+    icon: 'compress',
+    imageLight: '/assets/projects/jpeg-converter/cover.png',
+    imageDark: '/assets/projects/jpeg-converter/cover.png',
     github: 'https://github.com/FerrarioChristian/jpeg-converter',
     demo: '',
     technologies: ['Python', 'NumPy', 'SciPy', 'CustomTkinter', 'Image Processing'],
@@ -114,6 +84,7 @@ export const projects: Project[] = [
   {
     slug: 'timetrack',
     title: 'Timetrack',
+    icon: 'schedule',
     imageLight: '/assets/projects/timetrack/cover.jpg',
     imageDark: '/assets/projects/timetrack/cover.jpg',
     github: 'https://github.com/FerrarioChristian/timetrack',
@@ -130,9 +101,11 @@ export const projects: Project[] = [
       en: 'Full-Stack Productivity Platform'
     }
   },
+
   {
     slug: 'assettocorsa-rpm-led',
     title: 'Assetto Corsa RPM LEDs',
+    icon: 'speed',
     imageLight: '/assets/projects/assetto-corsa/cover.jpg',
     imageDark: '/assets/projects/assetto-corsa/cover.jpg',
     github: 'https://github.com/FerrarioChristian/AssettoCorsaRPM-LED',
@@ -150,8 +123,30 @@ export const projects: Project[] = [
     }
   },
   {
+    slug: 'iterative-linear-solver',
+    title: 'Sparse Iterative Solvers',
+    icon: 'functions',
+    imageLight: '/assets/projects/iterative-linear-solver/cover-light.jpg',
+    imageDark: '/assets/projects/iterative-linear-solver/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/iterative-linear-solver',
+    demo: '',
+    technologies: ['Python', 'SciPy', 'NumPy', 'Matplotlib', 'Scientific Computing'],
+    description: {
+      it: 'Libreria Python per la risoluzione di sistemi lineari sparsi su larga scala tramite metodi iterativi (Jacobi, Gauss-Seidel, Gradiente Coniugato).',
+      en: 'Python library for solving large-scale sparse linear systems using iterative methods (Jacobi, Gauss-Seidel, Conjugate Gradient).'
+    },
+    isFeatured: true,
+    category: 'Scientific Computing',
+    highlight: {
+      it: 'Metodi Iterativi su Matrici Sparse',
+      en: 'Sparse Matrix Iterative Solvers'
+    },
+    report: '/reports/iterative-linear-solver.pdf'
+  },
+  {
     slug: 'svelte-unused-components',
     title: 'Svelte Unused Components',
+    icon: 'terminal',
     imageLight: '/assets/project-wip.jpg',
     imageDark: '/assets/project-wip-dark.jpg',
     github: 'https://github.com/FerrarioChristian/svelte-unused-components',
@@ -166,14 +161,15 @@ export const projects: Project[] = [
   {
     slug: 'snake',
     title: 'Snakey',
+    icon: 'sports_esports',
     imageLight: '/assets/projects/snakey/cover-light.jpg',
     imageDark: '/assets/projects/snakey/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/snakey2-with-pipeline',
     demo: 'https://snakey.ferraa.it',
     technologies: ['Node.js', 'Socket.io', 'React', 'Docker', 'Nginx', 'GitHub Actions', 'Vitest'],
     description: {
-      it: 'Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata con zero-downtime deployment.',
-      en: 'Real-time 1v1 multiplayer platform featuring server-authoritative state, room matchmaking, spectator mode, and automated CI/CD pipeline with zero-downtime deployment.'
+      it: 'Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata per il deployment.',
+      en: 'Real-time 1v1 multiplayer platform featuring server-authoritative state, room matchmaking, spectator mode, and automated CI/CD pipeline for the deployment.'
     },
     isFeatured: true,
     category: 'Full-Stack & DevOps',
@@ -185,6 +181,7 @@ export const projects: Project[] = [
   {
     slug: 'iot-lab-course',
     title: 'Smart Museum Case',
+    icon: 'sensors',
     imageLight: '/assets/projects/smart-museum-case/cover.jpg',
     imageDark: '/assets/projects/smart-museum-case/cover.jpg',
     github: 'https://github.com/FerrarioChristian/IoT-lab-course',
@@ -195,6 +192,7 @@ export const projects: Project[] = [
       en: 'A decentralized, low-power IoT system for museum environmental monitoring and physical security.'
     },
     isFeatured: true,
+    report: '/reports/smart-museum-case.pdf',
     category: 'IoT & Embedded',
     highlight: {
       it: 'IoT Decentralizzato & Sicurezza Museale',
@@ -202,22 +200,44 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: 'large-scale',
-    title: 'E-Commerce Data Warehouse',
+    slug: 'sudoku-solver',
+    title: 'Sudoku Solver',
+    icon: 'grid_on',
     imageLight: '/assets/project-wip.jpg',
     imageDark: '/assets/project-wip-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/sudoku-solver',
+    demo: '',
+    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
+    description: {
+      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
+      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
+    },
+    isFeatured: false,
+    category: 'Algorithms & GUI'
+  },
+
+
+  {
+    slug: 'large-scale',
+    title: 'E-Commerce Data Warehouse',
+    icon: 'database',
+    imageLight: '/assets/projects/large-scale/cover-light.jpg',
+    imageDark: '/assets/projects/large-scale/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/large-scale',
     demo: '',
+    report: '/reports/large-scale.pdf',
     technologies: ['DuckDB', 'dbt', 'SQL', 'PostgreSQL', 'ELT', 'Tableau'],
     description: {
       it: 'Pipeline ELT end-to-end e Data Warehouse (Star Schema) progettato con DuckDB e dbt per analizzare vendite e-commerce multi-canale.',
       en: 'End-to-end ELT pipeline and Data Warehouse (Star Schema) built to analyze multi-channel e-commerce sales.'
     },
+    isMinor: true,
     isFeatured: false
   },
   {
     slug: 'machine-learning',
     title: 'Machine Learning Models Evaluation',
+    icon: 'psychology',
     imageLight: '/assets/projects/machine-learning/cover-light.jpg',
     imageDark: '/assets/projects/machine-learning/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/machine-learning',
@@ -234,51 +254,6 @@ export const projects: Project[] = [
       it: 'Benchmark Comparativo & Fairness Audit',
       en: 'Comparative Benchmark & Fairness Audit'
     }
-  },
-  {
-    slug: 'java-multiplayer-snake',
-    title: 'Java Multiplayer Snake',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/java-multiplayer-snake',
-    demo: '',
-    technologies: ['Java', 'Swing', 'JavaFX'],
-    description: {
-      it: 'Classico gioco Snake 2D con modalità multiplayer locale. Sviluppato in Java sfruttando Swing, AWT e JavaFX.',
-      en: 'Classic 2D Snake game with local multiplayer mode. Developed in Java using Swing, AWT, and JavaFX.'
-    },
-    isFeatured: false,
-    isMinor: true
-  },
-  {
-    slug: 'python-file-sorter',
-    title: 'Python File Sorter',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/python-file-sorter',
-    demo: '',
-    technologies: ['Python'],
-    description: {
-      it: 'Script Python per l\'organizzazione automatica dei file scaricati in directory dedicate in base alle estensioni.',
-      en: 'Python Script that sorts downloaded files into different folders based on file extensions.'
-    },
-    isFeatured: false,
-    isMinor: true
-  },
-  {
-    slug: 'cpp-binarysearchtree',
-    title: 'C++ Binary Search Tree',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/cpp-binarysearchtree',
-    demo: '',
-    technologies: ['C++'],
-    description: {
-      it: 'Implementazione di un albero binario di ricerca generico a template in C++. Iteratori custom, funtori di confronto e robusta gestione manuale della memoria.',
-      en: 'A generic, template-based Binary Search Tree implementation in C++. Features custom iterators, functor-based comparisons, and robust manual memory management.'
-    },
-    isFeatured: false,
-    isMinor: true
   },
   {
     slug: 'prolog-json-parser',
@@ -306,6 +281,37 @@ export const projects: Project[] = [
     description: {
       it: 'Parser e serializzatore JSON ricorsivo a discesa privo di dipendenze esterne, sviluppato interamente in Common Lisp con principi funzionali.',
       en: 'Custom, dependency-free JSON parser and serializer written entirely in Common Lisp. Demonstrates recursive descent parsing and functional programming fundamentals.'
+    },
+    isFeatured: false,
+    isMinor: true
+  },
+  {
+    slug: 'cpp-binarysearchtree',
+    title: 'C++ Binary Search Tree',
+    imageLight: '/assets/project-wip.jpg',
+    imageDark: '/assets/project-wip-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/cpp-binarysearchtree',
+    demo: '',
+    technologies: ['C++'],
+    description: {
+      it: 'Implementazione di un albero binario di ricerca generico a template in C++. Iteratori custom, funtori di confronto e robusta gestione manuale della memoria.',
+      en: 'A generic, template-based Binary Search Tree implementation in C++. Features custom iterators, functor-based comparisons, and robust manual memory management.'
+    },
+    isFeatured: false,
+    isMinor: true
+  },
+
+  {
+    slug: 'java-multiplayer-snake',
+    title: 'Java Multiplayer Snake',
+    imageLight: '/assets/project-wip.jpg',
+    imageDark: '/assets/project-wip-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/java-multiplayer-snake',
+    demo: '',
+    technologies: ['Java', 'Swing', 'JavaFX'],
+    description: {
+      it: 'Classico gioco Snake 2D con modalità multiplayer locale. Sviluppato in Java sfruttando Swing, AWT e JavaFX.',
+      en: 'Classic 2D Snake game with local multiplayer mode. Developed in Java using Swing, AWT, and JavaFX.'
     },
     isFeatured: false,
     isMinor: true

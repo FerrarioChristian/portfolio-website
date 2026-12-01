@@ -30,12 +30,37 @@
         </p>
       </div>
     </div>
+
+    <img
+      src="/assets/projects/large-scale/elt-architecture.png"
+      alt="Architettura pipeline ELT a 3 livelli con dbt e DuckDB"
+      class="w-full h-auto rounded-[1.5rem] mt-[3.5rem]"
+    />
   </section>
 
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/5] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center text-[1.2rem]">Star Schema<br/>&<br/>Hash Disambiguation</span>
+    <div>
+      <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Operational Data Store (3NF)</h3>
+      <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+        Prima della modellazione dimensionale, tutti i flussi vengono riconciliati in uno schema relazionale normalizzato in Terza Forma Normale.
+      </p>
+      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        Vendite, acquisti, spedizioni, anagrafiche clienti e listini storici CeX convergono in un unico modello transazionale coerente con chiavi surrogato deterministiche.
+      </p>
     </div>
+    <img
+      src="/assets/projects/large-scale/ods-schema.png"
+      alt="Schema ER dell'Operational Data Store in Terza Forma Normale (3NF)"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
+    <img
+      src="/assets/projects/large-scale/star-schema.png"
+      alt="Star Schema del Data Warehouse con fact_sales, fact_purchases e dimensioni conformi"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Qualità e Modelli Dati</h3>
       <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[2rem]">
@@ -63,8 +88,10 @@
         Le dimensioni conformi permettono analisi di <em>Drill-Across</em>, congiungendo il mondo degli acquisti e quello delle vendite, evidenziando trend di redditività, la rotazione di magazzino e il benchmark diretto (opportunità di arbitraggio) contro il competitor leader CEX.
       </p>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/5] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Tableau<br/>Data Visualization</span>
-    </div>
+    <img
+      src="/assets/projects/large-scale/tableau-dashboard.png"
+      alt="Dashboard Tableau per bilancio mensile, trend fatturato e margini"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 </div>

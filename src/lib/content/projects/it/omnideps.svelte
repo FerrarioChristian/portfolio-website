@@ -6,12 +6,12 @@
       Architetture Software,<br/>a Velocità Nativa.
     </h2>
     <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-      Nei moderni sistemi software, la complessità architetturale si nasconde tra linguaggi diversi: backend in Java e Rust, microservizi in Python e librerie native in C e C++. <strong>Omnideps</strong> è un analizzatore architetturale poliglotto ad altissime prestazioni scritto in <strong>Rust</strong>. Alimentato dai parser formali di <strong>Tree-sitter</strong> ed elaborazione multi-core con <strong>Rayon</strong>, estrae, risolve e unifica tutte le dipendenze in un singolo grafo interattivo, integrando un visualizzatore web Cytoscape direttamente all'interno di un binario autonomo a zero dipendenze.
+      Nei moderni sistemi software, la complessità architetturale si nasconde tra linguaggi diversi: backend in Java e Rust, microservizi in Python e librerie native in C e C++. <strong>Omnideps</strong> è un analizzatore architetturale poliglotta ad altissime prestazioni scritto in <strong>Rust</strong>. Alimentato dai parser formali di <strong>Tree-sitter</strong> ed elaborazione multi-core con <strong>Rayon</strong>, estrae, risolve e unifica tutte le dipendenze in un singolo grafo interattivo, integrando un visualizzatore web Cytoscape direttamente all'interno di un binario autonomo a zero dipendenze.
     </p>
   </section>
 
   <!-- 1. FEATURE: THE 3-PHASE PIPELINE (IMAGE/PREVIEW LEFT, TEXT RIGHT) -->
-  <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-0">
     <!-- Pipeline Visual Card -->
     <div class="order-2 md:order-1 bg-zinc-950 border border-zinc-800 rounded-[2rem] p-[2rem] shadow-2xl flex flex-col gap-4 text-white">
       <div class="flex items-center justify-between border-b border-zinc-800/80 pb-3">

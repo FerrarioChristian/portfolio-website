@@ -12,17 +12,21 @@
 
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Sensor Node & ESP8266<br/>installed inside display case</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/hardware-ecosystem.png"
+      alt="Fritzing breadboard schematics of the heterogeneous ESP8266 ecosystem: TecaNode, CentralAlarm, and FireNode"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">System Architecture<br/>& Sensor Array</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
-        How can cultural treasures be protected without compromising the aesthetics of a museum exhibition? This system transforms conventional glass display cases into autonomous, intelligent sentinels.
+        How can cultural treasures be protected without compromising exhibition aesthetics? Display cases are transformed into a heterogeneous ecosystem of ESP8266 nodes communicating over MQTT:
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-        The hardware is partitioned into compact sensor nodes hidden within display enclosures—equipped with optical flame detectors, gyroscopic IMU sensors to identify tampering or lifting, and photoresistors to protect delicate pigments from excessive lux exposure. An exhibition hall Master Node with an LCD screen and rotary encoder provides local administrative controls for security staff.
-      </p>
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+        <li><strong class="text-gray-900 dark:text-white font-semibold">TecaNode:</strong> tracks proximity (HC-SR04), temperature/humidity (DHT11), ambient lux, and anti-tamper shock/tilt events.</li>
+        <li><strong class="text-gray-900 dark:text-white font-semibold">FireNode:</strong> dedicated optical IR flame detection node operating on timed Deep-Sleep cycles.</li>
+        <li><strong class="text-gray-900 dark:text-white font-semibold">CentralAlarm (Master):</strong> gallery control unit featuring an I2C LCD screen, rotary encoder, and piezo alarm for local staff control.</li>
+      </ul>
     </div>
   </section>
 
@@ -38,16 +42,20 @@
         <li><strong class="text-gray-900 dark:text-white font-semibold">Last Will and Testament:</strong> Using MQTT QoS 1, if a node is physically compromised or loses battery, the broker immediately executes its registered Last Will and Testament (LWT) message, pinpointing the fault and preventing stale alert states.</li>
       </ul>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Architecture Blueprint<br/>(WoT / MQTT Schema)</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/wot-mqtt-architecture.png"
+      alt="Decentralized Web of Things and MQTT architecture diagram with Dynamic Discovery and LWT"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Telegram Bot Interface<br/>& Captive Portal</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/captive-portal.jpg"
+      alt="WiFiManager Captive Portal interface for hardcode-free node provisioning"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Remote Telemetry<br/>& API Ecosystem</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
@@ -72,9 +80,11 @@
         The firmware executes aggressive <strong>Auto Light-Sleep</strong> routines that disable the Wi-Fi radio between telemetry beacons (cutting power draw by over 75%). Static nodes drop into deep sleep (1.5mA), reawakening exclusively through hardware pin interrupts upon vibration or flame detection.
       </p>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Battery Profiles<br/>Deep/Light Sleep Benchmarks</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/power-profile.png"
+      alt="ESP8266 power consumption comparison across Active Wi-Fi, Auto Light-Sleep, and Deep-Sleep"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- BOX FINALE: UNDER THE HOOD -->

@@ -150,7 +150,7 @@
       <!-- Minor Projects Section -->
       <section id="minor-projects" class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex flex-col justify-between pt-6 lg:pt-8 pb-3 lg:pb-4 px-[5%] lg:px-[5rem] box-border bg-white dark:bg-black lg:overflow-hidden">
         <div class="w-full my-auto">
-          <MinorProjects />
+          <MinorProjects onSelectProject={(p) => selectedProject = p} />
         </div>
         <div class="mt-auto w-full shrink-0">
           <Footer snap={false} compact={true} />

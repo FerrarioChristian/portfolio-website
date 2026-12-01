@@ -139,7 +139,7 @@
         </section>
 
         <!-- Custom Content Area -->
-        <section class="w-full max-w-[60rem] mx-auto px-[5%] lg:px-0 mb-[6rem]">
+        <section class="w-full max-w-[80rem] mx-auto px-[5%] lg:px-12 mb-[6rem]">
           {#if CustomContent}
             <CustomContent />
           {:else if contentError}

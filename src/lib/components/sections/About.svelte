@@ -173,9 +173,18 @@
                   {m.title}
                 </h4>
 
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">
-                  {m.subtitle}
-                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium truncate">
+                    {m.subtitle}
+                  </p>
+                  {#if m.hasDetails}
+                    <span class="inline-flex items-center gap-1 text-[0.72rem] sm:text-xs font-medium text-gray-500 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
+                      <span class="material-symbols-rounded text-sm">search</span>
+                      <span class="hidden sm:inline">{locale === 'it' ? 'Esami & tesi' : 'Grades & thesis'}</span>
+                      <span class="material-symbols-rounded text-sm transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
+                    </span>
+                  {/if}
+                </div>
               </div>
             </div>
           {/each}

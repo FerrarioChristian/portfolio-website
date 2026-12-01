@@ -71,7 +71,7 @@
       <span class="text-[1.2rem] text-gray-500 dark:text-gray-400">experience</span>
     {/if}
   </div>
-  <div class="relative inline-block z-[1]">
+  <div class="relative inline-block z-40">
     <button 
       class="flex flex-col justify-between h-[24px] w-[30px] bg-transparent border-none interactable" 
       onclick={toggleMenu}
@@ -81,7 +81,7 @@
       <span class="w-full h-[2px] bg-black dark:bg-white transition-all duration-300 ease-in-out {isMenuOpen ? 'opacity-0' : 'opacity-100'}"></span>
       <span class="w-full h-[2px] bg-black dark:bg-white transition-all duration-300 ease-in-out {isMenuOpen ? '-rotate-45 -translate-y-[11px]' : ''}"></span>
     </button>
-    <div class="absolute top-full right-0 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-2xl shadow-xl w-max overflow-hidden transition-all duration-300 ease-in-out {isMenuOpen ? 'max-h-[300px]' : 'max-h-0'}">
+    <div class="absolute top-full right-0 mt-2 bg-white dark:bg-black rounded-2xl w-max overflow-hidden transition-all duration-300 ease-in-out {isMenuOpen ? 'max-h-[380px] border border-gray-200 dark:border-white/10 shadow-xl opacity-100 pointer-events-auto' : 'max-h-0 border-0 shadow-none opacity-0 pointer-events-none'}">
       <ul class="list-none p-0 m-0">
         <li>
           <a

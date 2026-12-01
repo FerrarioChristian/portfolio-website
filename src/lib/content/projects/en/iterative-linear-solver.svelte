@@ -12,9 +12,11 @@
 
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Structural Analysis<br/>and Spy Plots</span>
-    </div>
+    <img
+      src="/assets/projects/iterative-linear-solver/spy-plots.png"
+      alt="Spy Plots of sparse matrices spa1, spa2, vem1, and vem2"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Structural Analysis<br/>& Spy Plots</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
@@ -38,16 +40,20 @@
         <li><strong class="text-gray-900 dark:text-white font-semibold">Krylov / Descent Methods:</strong> Steepest Descent and Conjugate Gradient (CG), which dynamically compute A-orthogonal search directions updated through successive residual projections.</li>
       </ul>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Mathematical Formulations<br/>& Solvers Hierarchy</span>
-    </div>
+    <img
+      src="/assets/projects/iterative-linear-solver/solvers-hierarchy.png"
+      alt="Object-oriented class hierarchy of iterative solvers rooted in BaseIterativeSolver"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Command Line Interface</span>
-    </div>
+    <img
+      src="/assets/projects/iterative-linear-solver/cli-demo.png"
+      alt="Interactive CLI demo output on sparse matrix spa1.mtx"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Interactive CLI &<br/>Demo Automation</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
@@ -70,9 +76,11 @@
         The generated curves compare relative error decay, compute durations, and iteration steps across decreasing tolerances, demonstrating the decisive superiority of Conjugate Gradient over classical stationary methods on symmetric positive-definite systems.
       </p>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Image: Convergence Plots</span>
-    </div>
+    <img
+      src="/assets/projects/iterative-linear-solver/convergence-plots.png"
+      alt="Comparative convergence curves, relative error, and runtime benchmarks"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- BOX FINALE: UNDER THE HOOD -->

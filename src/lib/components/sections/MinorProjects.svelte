@@ -1,7 +1,15 @@
 <script lang="ts">
   import { projects } from '$lib/data/projects';
+  import type { Project } from '$lib/data/projects';
   import Button from '$lib/components/Button.svelte';
   import { getLocale, t } from '$lib/i18n/locale.svelte';
+
+  let { onSelectProject }: { onSelectProject?: (project: Project) => void } = $props();
+
+  const availablePresentations = import.meta.glob('../../content/projects/**/*.svelte');
+  function hasPresentation(slug: string) {
+    return Object.keys(availablePresentations).some((path) => path.endsWith(`/${slug}.svelte`));
+  }
 
   const minorProjects = projects.filter(p => p.isMinor);
 
@@ -168,6 +176,18 @@
 
           <!-- Buttons using Button.svelte -->
           <div class="flex items-center gap-3 pt-1 flex-wrap">
+            {#if hasPresentation(project.slug) && onSelectProject}
+              <Button
+                variant="filled"
+                padding="py-2 px-4"
+                onclick={() => onSelectProject(project)}
+                onmouseenter={() => import(`../../content/projects/${getLocale()}/${project.slug}.svelte`).catch(() => {})}
+                class="text-sm sm:text-[0.95rem]"
+              >
+                {getLocale() === 'it' ? 'Case Study' : 'View Case Study'}
+              </Button>
+            {/if}
+
             <Button
               variant="outline"
               padding="py-2 px-4"
@@ -175,7 +195,7 @@
               target="_blank"
               class="text-sm sm:text-[0.95rem]"
             >
-              GitHub Repository
+              GitHub
             </Button>
 
             {#if project.demo}

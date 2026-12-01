@@ -12,17 +12,21 @@
 
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Immagine: Sensori ed ESP8266<br/>installati sulla teca</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/hardware-ecosystem.png"
+      alt="Schemi breadboard Fritzing dell'ecosistema eterogeneo: TecaNode, CentralAlarm e FireNode su ESP8266"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Il Sistema<br/>e i Sensori</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
-        Come proteggere un reperto storico senza alterare l'estetica di un museo? Il progetto nasce per trasformare qualsiasi teca espositiva in uno scudo intelligente.
+        Come proteggere un reperto storico senza alterare l'estetica di un museo? Il progetto nasce per trasformare qualsiasi teca espositiva in un ecosistema di nodi eterogenei su ESP8266 che cooperano tramite MQTT:
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-        L'hardware è suddiviso in nodi sensore (nascosti nelle teche) dotati di rilevatori di fiamma, moduli giroscopici per rilevare urti o sollevamenti (anti-furto) e fotoresistenze per salvaguardare i pigmenti delle opere. Al centro della sala risiede un nodo Master con schermo LCD e Rotary Encoder per la configurazione locale da parte delle guardie giurate.
-      </p>
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+        <li><strong class="text-gray-900 dark:text-white font-semibold">TecaNode:</strong> monitora distanza (HC-SR04), temperatura/umidità (DHT11), luminosità (lux) e urti o sollevamenti anti-furto.</li>
+        <li><strong class="text-gray-900 dark:text-white font-semibold">FireNode:</strong> nodo dedicato alla rilevazione ottica di fiamma IR con cicli di risveglio in Deep-Sleep.</li>
+        <li><strong class="text-gray-900 dark:text-white font-semibold">CentralAlarm (Master):</strong> unità di sala con display LCD I2C, Rotary Encoder e sirena piezo per il controllo locale.</li>
+      </ul>
     </div>
   </section>
 
@@ -38,16 +42,20 @@
         <li><strong class="text-gray-900 dark:text-white font-semibold">Last Will and Testament:</strong> La connessione sfrutta il QoS 1 di MQTT. Se un nodo viene distrutto, il broker lancia istantaneamente il "testamento" (LWT), isolando la falla e azzerando i falsi allarmi.</li>
       </ul>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Immagine: Schema Architettura<br/>(WoT / MQTT)</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/wot-mqtt-architecture.png"
+      alt="Schema architettura decentralizzata Web of Things e MQTT con Dynamic Discovery e LWT"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <div class="order-2 md:order-1 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Immagine: Telegram Chat<br/>& Captive Portal</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/captive-portal.jpg"
+      alt="Interfaccia WiFiManager Captive Portal per configurazione nodi senza hardcoding"
+      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
+    />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Controllo Remoto<br/>& Ecosistema API</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
@@ -72,9 +80,11 @@
         L'implementazione impone aggressive logiche di <strong>Auto Light-Sleep</strong> che silenziano la radio Wi-Fi tra l'invio dei beacon (riducendo i consumi del 75%). I nodi statici entrano in totale <strong>Deep-Sleep (1.5mA)</strong>, risvegliandosi unicamente tramite interrupt hardware in caso di urto o fiamma prolungata.
       </p>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/3] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium text-center">Immagine: Grafici Batteria<br/>Deep/Light Sleep</span>
-    </div>
+    <img
+      src="/assets/projects/smart-museum-case/power-profile.png"
+      alt="Profilo di consumo energetico ESP8266 tra Active Wi-Fi, Auto Light-Sleep e Deep-Sleep"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <!-- BOX FINALE: SOTTO IL COFANO -->

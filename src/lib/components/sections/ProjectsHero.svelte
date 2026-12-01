@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '$lib/components/Button.svelte';
+  import { projects } from '$lib/data/projects';
   import { getLocale } from '$lib/i18n/locale.svelte';
 
   let locale = $derived(getLocale());
@@ -11,18 +12,26 @@
     }
   }
 
+  const mainProjects = projects.filter((p) => !p.isMinor);
+  const minorProjects = projects.filter((p) => p.isMinor);
+
   const projectsIndex = [
-    { name: 'Sportrack', tech: 'Android, SQLite & Gemini AI', slug: 'sportrack', icon: 'fitness_center' },
-    { name: 'Sudoku Solver', tech: 'C++, Qt Framework & DFS', slug: 'sudoku-solver', icon: 'grid_on' },
-    { name: 'Sparse Iterative Solvers', tech: 'Python, SciPy & NumPy', slug: 'iterative-linear-solver', icon: 'functions' },
-    { name: 'DCT Image Compressor', tech: 'Python, 2D DCT & Tkinter', slug: 'jpeg-converter', icon: 'compress' },
-    { name: 'Timetrack', tech: 'Java 23, Spring Boot 3 & Postgres', slug: 'timetrack', icon: 'schedule' },
-    { name: 'Assetto Corsa RPM LEDs', tech: 'Rust, ESP32 & UDP Telemetry', slug: 'assettocorsa-rpm-led', icon: 'speed' },
-    { name: 'Svelte Unused Components', tech: 'Go, AST Parser & CLI', slug: 'svelte-unused-components', icon: 'terminal' },
-    { name: 'Smart Museum Case', tech: 'C++, ESP8266, MQTT & WoT', slug: 'iot-lab-course', icon: 'sensors' },
-    { name: 'E-Commerce Data Warehouse', tech: 'DuckDB, dbt, ELT & SQL', slug: 'large-scale', icon: 'database' },
-    { name: 'Machine Learning Models', tech: 'Python, scikit-learn & MLP', slug: 'machine-learning', icon: 'psychology' },
-    { name: 'Other Explorations & CS Lab', tech: 'Prolog, Lisp, BST, Snake', slug: 'minor-projects', icon: 'folder_open' }
+    ...mainProjects.map((p) => ({
+      name: p.title,
+      tech: p.technologies.slice(0, 3).join(', '),
+      slug: p.slug,
+      icon: p.icon ?? 'code'
+    })),
+    ...(minorProjects.length > 0
+      ? [
+          {
+            name: 'Other Explorations & CS Lab',
+            tech: 'Prolog, Lisp, BST, Java Snake',
+            slug: 'minor-projects',
+            icon: 'folder_open'
+          }
+        ]
+      : [])
   ];
 </script>
 
@@ -60,7 +69,7 @@
           <Button
             variant="filled"
             padding="py-2.5 px-6"
-            onclick={() => jumpTo('sportrack')}
+            onclick={() => jumpTo(mainProjects[0]?.slug || 'omnideps')}
             class="text-sm font-medium"
           >
             {locale === 'it' ? "Inizia l'Esplorazione ↓" : 'Start Exploring ↓'}
@@ -94,7 +103,7 @@
             <span>{locale === 'it' ? 'Indice Rapido Progetti' : 'Quick Project Index'}</span>
           </div>
           <span class="text-xs text-gray-400 dark:text-zinc-500 font-medium">
-            {locale === 'it' ? '10 Progetti + Lab' : '10 Projects + Lab'}
+            {mainProjects.length} {locale === 'it' ? 'Progetti' : 'Projects'}{minorProjects.length > 0 ? ' + Lab' : ''}
           </span>
         </div>
 
@@ -108,9 +117,19 @@
               onclick={(e) => { e.preventDefault(); jumpTo(project.slug); }}
             >
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="material-symbols-rounded text-lg text-gray-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
-                  {project.icon}
-                </span>
+                {#if project.slug === 'omnideps'}
+                  <svg class="w-[18px] h-[18px] text-gray-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                {:else}
+                  <span class="material-symbols-rounded text-lg text-gray-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
+                    {project.icon}
+                  </span>
+                {/if}
                 <div class="min-w-0">
                   <p class="text-xs sm:text-sm font-semibold text-black dark:text-white truncate">
                     {project.name}

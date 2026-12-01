@@ -36,12 +36,12 @@
         <li><strong class="text-gray-900 dark:text-white font-semibold">Metriche Real-time:</strong> La fedeltà dell'immagine viene monitorata istantaneamente calcolando PSNR (Peak Signal-to-Noise Ratio), MSE (Mean Squared Error) e la percentuale di frequenze mantenute.</li>
       </ul>
     </div>
-    <img src="/assets/projects/jpeg-converter/metrics-panel.png" alt="Pannello parametri e metriche di compressione" class="w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/metrics-panel.png" alt="Pannello parametri e metriche di compressione" class="w-full h-auto object-cover" />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/error-map.png" alt="Heatmap termica della Error Map con legenda colorbar" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/error-map.png" alt="Heatmap termica della Error Map con legenda colorbar" class="order-2 md:order-1 w-full h-auto object-cover" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Visual<br/>Error Map</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
@@ -64,12 +64,13 @@
         Cliccando e trascinando con il mouse per navigare liberamente l'immagine, l'utente può esplorare da vicino l'insorgenza del noto <strong>"Blocking Artifact"</strong> (le caratteristiche discontinuità quadrettate tra i blocchi 8x8) all'aumentare dell'aggressività di compressione.
       </p>
     </div>
-    <img src="/assets/projects/jpeg-converter/zoom-inspection.png" alt="Zoom 400% e analisi dei blocking artifacts" class="w-full h-auto object-cover rounded-[2rem]" />
-  </section>
+    <img src="/assets/projects/jpeg-converter/zoom-inspection.png" alt="Zoom 400% e analisi dei blocking artifacts" class="w-full h-auto object-cover" />
+  </section>ll cursor(72,5)
+
 
   <!-- 5. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/compare-slider.png" alt="Compare Mode con slider verticale prima e dopo" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/compare-slider.png" alt="Compare Mode con slider verticale prima e dopo" class="order-2 md:order-1 w-full h-auto object-cover" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Compare Slider &<br/>Layout Adattivo</h3>
       <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">

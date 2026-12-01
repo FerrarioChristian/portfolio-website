@@ -24,7 +24,6 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
-		"@toolwind/corner-shape": "^0.0.8-3",
-		"material-symbols": "^0.46.0"
+		"@toolwind/corner-shape": "^0.0.8-3"
 	}
 }
