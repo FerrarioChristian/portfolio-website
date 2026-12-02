@@ -2,7 +2,7 @@
   import Button from '$lib/components/Button.svelte';
 </script>
 
-<section id="profile" class="relative flex justify-center lg:gap-[5rem] h-fit lg:h-[83vh] flex-col lg:flex-row mb-[6rem] lg:mb-0 lg:mx-[10rem] mx-[5%] pt-[4vh] box-border">
+<section id="profile" class="relative flex justify-center lg:gap-20 h-fit lg:h-[83vh] flex-col lg:flex-row mb-24 lg:mb-0 lg:mx-20 mx-[5%] pt-[4vh] box-border">
   <div class="flex shrink-0 h-[275px] w-[275px] lg:h-[400px] lg:w-[400px] mx-auto lg:mx-0 mb-[2rem] lg:my-auto rounded-full corner-squircle overflow-hidden">
     <img
       class="max-w-none"
@@ -13,7 +13,7 @@
   </div>
   <div class="self-center text-center">
     <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-center">Hello, I'm</p>
-    <h1 class="text-[2rem] lg:text-[3rem] text-center dark:text-white">Christian Ferrario</h1>
+    <h1 class="text-[2rem] lg:text-[3rem] text-center dark:text-white whitespace-nowrap">Christian Ferrario</h1>
     <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-[1.25rem] lg:text-[1.75rem] mb-[1rem]">Software Engineer</p>
     <div class="flex justify-center gap-[1rem] flex-wrap lg:flex-nowrap">
       <Button
@@ -64,13 +64,4 @@
       </a>
     </div>
   </div>
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-  <img
-    src="/assets/arrow.png"
-    alt="Arrow icon"
-    class="h-[2rem] absolute right-[3rem] bottom-[2.5rem] scale-125 interactable hidden lg:block dark:invert transition-all duration-300"
-    data-type="internal"
-    onclick={() => location.href='#about'}
-  />
 </section>

@@ -82,23 +82,24 @@ export const projects: Project[] = [
     report: '/reports/jpeg-converter.pdf'
   },
   {
-    slug: 'timetrack',
-    title: 'Timetrack',
+    slug: 'timetrack-v0',
+    title: 'TimeTrack v0',
     icon: 'schedule',
     imageLight: '/assets/projects/timetrack/cover.jpg',
     imageDark: '/assets/projects/timetrack/cover.jpg',
-    github: 'https://github.com/FerrarioChristian/timetrack',
-    demo: 'https://timetrack.ferraa.it',
+    github: 'https://github.com/FerrarioChristian/timetrack-v0',
+    demo: 'https://timetrack-java.ferraa.it',
     technologies: ['Java 23', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Thymeleaf', 'Tailwind CSS', 'Chart.js'],
     description: {
-      it: 'Web app di produttività full-stack con tracciamento attività in tempo reale, modalità Pomodoro, obiettivi dinamici e analisi Chart.js in una UI dark in stile Shadcn.',
-      en: 'A modern full-stack productivity web app featuring real-time activity tracking, Pomodoro focus mode, dynamic time goals, and Chart.js analytics in a Shadcn-style dark UI.'
+      it: 'Versione legacy (v0) di TimeTrack in Java/Spring Boot. Progetto non più mantenuto, sostituito da una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
+      en: 'Legacy (v0) version of TimeTrack built with Java/Spring Boot. No longer maintained and superseded by a brand-new, improved rewrite in TypeScript and SvelteKit 5.'
     },
-    isFeatured: true,
-    category: 'Full-Stack Web',
+    isFeatured: false,
+    isMinor: true,
+    category: 'Full-Stack Web (Legacy)',
     highlight: {
-      it: 'Piattaforma di Produttività Full-Stack',
-      en: 'Full-Stack Productivity Platform'
+      it: 'Versione Legacy Java/Spring Boot (Sostituita)',
+      en: 'Legacy Java/Spring Boot Version (Superseded)'
     }
   },
 

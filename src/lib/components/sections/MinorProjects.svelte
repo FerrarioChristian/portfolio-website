@@ -14,7 +14,7 @@
   const minorProjects = projects.filter(p => p.isMinor);
 
   const categories = $derived([
-    { id: 'all', label: getLocale() === 'it' ? 'Tutti (7)' : 'All (7)' },
+    { id: 'all', label: getLocale() === 'it' ? `Tutti (${minorProjects.length})` : `All (${minorProjects.length})` },
     { id: 'compilers', label: getLocale() === 'it' ? 'Compilatori & Logica' : 'Compilers & Logic' },
     { id: 'games', label: getLocale() === 'it' ? 'Giochi & Networking' : 'Games & Networking' },
     { id: 'systems', label: getLocale() === 'it' ? 'Strutture Dati & Tool' : 'Data Structures & Tools' }

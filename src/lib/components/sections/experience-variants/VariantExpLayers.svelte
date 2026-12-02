@@ -31,8 +31,8 @@
         { label: 'Integrità dei dati:', detail: 'Schemi relazionali chiari su PostgreSQL, con vincoli dichiarativi e gestione corretta delle transazioni.' },
         { label: 'Sicurezza delle sessioni:', detail: 'Autenticazione affidabile con Spring Security, protezione da CSRF e controllo dei permessi utente.' }
       ],
-      projectTitle: 'TimeTrack Enterprise',
-      projectSlug: 'timetrack',
+      projectTitle: 'TimeTrack v0 (Legacy)',
+      projectSlug: 'timetrack-v0',
       chips: ['Spring Boot 3', 'Java 23', 'PostgreSQL', 'Spring Data JPA']
     },
     {
@@ -107,8 +107,8 @@
         { label: 'Relational integrity:', detail: 'Clear relational schemas on PostgreSQL with declarative constraints and dependable transaction boundaries.' },
         { label: 'Sensible security:', detail: 'Solid session authentication with Spring Security, CSRF defense, and role-based access checks.' }
       ],
-      projectTitle: 'TimeTrack Enterprise',
-      projectSlug: 'timetrack',
+      projectTitle: 'TimeTrack v0 (Legacy)',
+      projectSlug: 'timetrack-v0',
       chips: ['Spring Boot 3', 'Java 23', 'PostgreSQL', 'Spring Data JPA']
     },
     {

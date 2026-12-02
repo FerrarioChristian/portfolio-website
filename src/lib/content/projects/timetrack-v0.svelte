@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getLocale } from '$lib/i18n/locale.svelte';
-  import ItContent from './it/timetrack.svelte';
-  import EnContent from './en/timetrack.svelte';
+  import ItContent from './it/timetrack-v0.svelte';
+  import EnContent from './en/timetrack-v0.svelte';
 
   let locale = $derived(getLocale());
 </script>

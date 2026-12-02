@@ -22,8 +22,8 @@
       category: 'Backend & Database',
       role: 'Web Backend, Auth & Database',
       why: 'L\'ho usato per costruire un\'applicazione gestionale completa. Mi è servito per capire come strutturare un backend serio: gestione delle sessioni, sicurezza contro attacchi comuni e un modello dati relazionale pulito con PostgreSQL.',
-      project: 'TimeTrack',
-      slug: 'timetrack',
+      project: 'TimeTrack v0',
+      slug: 'timetrack-v0',
       techs: ['Java 23', 'Spring Security', 'PostgreSQL', 'Thymeleaf', 'Tailwind'],
       metric: 'Codice ben organizzato a livelli (Controller, Service e Repository)'
     },
@@ -89,8 +89,8 @@
       category: 'Backend & Database',
       role: 'Web Backend, Auth & Database',
       why: 'Used to build a complete management web app. It helped me learn how to structure a solid backend: session management, standard web security, and clean relational data modeling with PostgreSQL.',
-      project: 'TimeTrack',
-      slug: 'timetrack',
+      project: 'TimeTrack v0',
+      slug: 'timetrack-v0',
       techs: ['Java 23', 'Spring Security', 'PostgreSQL', 'Thymeleaf', 'Tailwind'],
       metric: 'Clean layered structure across Controller, Service, and Repository'
     },

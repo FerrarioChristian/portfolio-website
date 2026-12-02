@@ -2,12 +2,26 @@
   
   <!-- HERO -->
   <section class="text-center max-w-[52rem] mx-auto px-[5%] lg:px-0">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
+      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+      Legacy Version (v0) — Archived
+    </div>
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
-      Your time,<br/>under control.
+      TimeTrack v0:<br/>Your time, under control.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-      Uniting architectural rigor with daily productivity. TimeTrack is a full-stack web application engineered to transform time management into an exact science: real-time timers, the Pomodoro technique, dynamic target goals, and a data-driven analytical dashboard—all encased in a distraction-free, minimalist dark mode interface.
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-6">
+      Uniting architectural rigor with daily productivity. TimeTrack v0 is the original Java &amp; Spring Boot full-stack web application engineered to transform time management into an exact science: real-time timers, the Pomodoro technique, dynamic target goals, and a data-driven analytical dashboard—all encased in a distraction-free, minimalist dark mode interface.
     </p>
+    <div class="text-left rounded-2xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 p-5 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+      <p class="font-semibold text-amber-800 dark:text-amber-300 mb-1">Legacy Project Notice</p>
+      <p>
+        This repository (<strong class="font-semibold">TimeTrack v0</strong>) is a legacy project and is <strong class="font-semibold">no longer actively maintained</strong>.
+        It has been superseded by a brand-new, significantly improved rewrite of <strong class="font-semibold">TimeTrack</strong> built with TypeScript, SvelteKit 5, Bun, and Drizzle ORM:
+        <a href="https://timetrack.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Live App</a>
+        ·
+        <a href="https://github.com/FerrarioChristian/timetrack" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">GitHub Repository</a>.
+      </p>
+    </div>
   </section>
 
   <!-- 1. FEATURE: DASHBOARD & ANALYTICS (IMAGE/PREVIEW LEFT, TEXT RIGHT) -->

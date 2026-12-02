@@ -14,13 +14,13 @@
 
 <!-- DESKTOP NAV -->
 <nav id="desktop-nav" class="lg:snap-start hidden lg:flex justify-around items-center h-[13vh]">
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2">
     <a data-sveltekit-preload-data="hover" class="text-[2rem] interactable hover:scale-none text-black dark:text-white no-underline hover:text-gray-500 dark:hover:text-gray-300 hover:underline hover:decoration-gray-300 underline-offset-[1rem] transition-all duration-300" href="/">Christian Ferrario</a>
     {#if isProjectsPage}
-      <span class="text-gray-400 dark:text-zinc-600 font-light text-[1.6rem] select-none">/</span>
+      <span class="text-gray-400 dark:text-zinc-600 font-light text-xl select-none">/</span>
       <span class="text-[1.5rem] text-gray-500 dark:text-gray-400">projects</span>
     {:else if isExperiencePage}
-      <span class="text-gray-400 dark:text-zinc-600 font-light text-[1.6rem] select-none">/</span>
+      <span class="text-gray-400 dark:text-zinc-600 font-light text-xl select-none">/</span>
       <span class="text-[1.5rem] text-gray-500 dark:text-gray-400">experience</span>
     {/if}
   </div>
@@ -47,7 +47,7 @@
       <li>
         <a
           data-sveltekit-preload-data="hover"
-          href={isProjectsPage ? "/projects" : "/#projects"}
+          href="/projects"
           class="interactable text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 underline-offset-[1rem] transition-all duration-300 {isProjectsPage ? 'underline decoration-black dark:decoration-white hover:decoration-gray-300' : 'no-underline hover:underline hover:decoration-gray-300'}"
         >
           Projects

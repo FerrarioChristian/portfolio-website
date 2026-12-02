@@ -8,11 +8,11 @@
   // Selected proudest projects (6 Flagships across Systems, Web, Mobile, Embedded & Scientific Computing)
   const spotlightSlugs = [
     'omnideps',
-    'timetrack',
     'jpeg-converter',
     'sportrack',
     'assettocorsa-rpm-led',
-    'iterative-linear-solver'
+    'iterative-linear-solver',
+    'iot-lab-course'
   ];
   const spotlightProjects = spotlightSlugs
     .map(slug => projects.find(p => p.slug === slug))
@@ -34,9 +34,9 @@
   </div>
 
   <!-- Stage Grid (Balanced Golden Ratio & Fixed Dimensions) -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+  <div class="grid grid-cols-1 lg:grid-cols-10 gap-5 sm:gap-6 items-stretch">
     <!-- Left: Interactive Selector List (5 cols, fixed height matching right card) -->
-    <div class="lg:col-span-5 flex flex-col justify-between gap-2 sm:gap-2.5 lg:h-[510px]">
+    <div class="lg:col-span-3 flex flex-col justify-between gap-2 sm:gap-2.5 lg:h-[510px]">
       {#each spotlightProjects as project, idx}
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -50,12 +50,6 @@
           onmouseenter={() => activeIndex = idx}
         >
           <div class="flex items-center gap-3 min-w-0">
-            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[calc(0.45rem*var(--brm))] corner-squircle shrink-0
-              {activeIndex === idx
-                ? 'bg-white/20 dark:bg-black/20 text-white dark:text-black'
-                : 'bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-600 dark:text-zinc-400'}">
-              0{idx + 1}
-            </span>
             <div class="truncate">
               <h3 class="font-bold text-sm sm:text-[0.95rem] tracking-tight truncate leading-tight">
                 {project.title}

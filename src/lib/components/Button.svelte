@@ -18,7 +18,7 @@
       case 'outline':
         return `${padding} text-center box-content rounded-[calc(2rem*var(--brm))] corner-squircle border-[0.1rem] border-[#a3a3a3] dark:border-white bg-transparent text-black dark:text-white hover:underline hover:underline-offset-[0.2rem] hover:bg-gray-200 dark:hover:bg-gray-800 inline-block`;
       case 'filled':
-        return `${padding} text-center box-content rounded-[calc(2rem*var(--brm))] corner-squircle border-[0.1rem] border-[#353535] dark:border-white bg-black dark:bg-white text-white dark:text-black hover:underline hover:underline-offset-[0.2rem] inline-block`;
+        return `${padding} text-center box-content rounded-[calc(2rem*var(--brm))] corner-squircle border-[0.1rem] border-[#353535] dark:border-white bg-black dark:bg-white text-white dark:text-black hover:underline hover:underline-offset-[0.2rem] inline-block hover:bg-gray-700 dark:hover:bg-gray-200`;
       case 'text':
         return "text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 hover:underline hover:decoration-gray-300 underline-offset-[0.5rem] inline-block";
       case 'text-icon':
