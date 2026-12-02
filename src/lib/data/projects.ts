@@ -301,6 +301,21 @@ export const projects: Project[] = [
     isFeatured: false,
     isMinor: true
   },
+  {
+    slug: 'cpp-sparsematrix',
+    title: 'C++ Sparse Matrix',
+    imageLight: '/assets/project-wip.jpg',
+    imageDark: '/assets/project-wip-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/cpp-sparsematrix',
+    demo: '',
+    technologies: ['C++'],
+    description: {
+      it: 'Contenitore 2D generico a template per matrici sparse in C++. Gestione dinamica della memoria per valori non-default, iteratori forward custom e funtori di uguaglianza.',
+      en: 'A generic, template-based 2D Sparse Matrix container in C++. Features dynamic memory management for non-default entries, custom forward iterators, and equality functors.'
+    },
+    isFeatured: false,
+    isMinor: true
+  },
 
   {
     slug: 'java-multiplayer-snake',
