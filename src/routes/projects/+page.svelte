@@ -16,6 +16,7 @@
 
   import ProjectsHero from '$lib/components/sections/ProjectsHero.svelte';
   import MinorProjects from '$lib/components/sections/MinorProjects.svelte';
+  import ScrollArrow from '$lib/components/ScrollArrow.svelte';
 
   let locale = $derived(getLocale());
 
@@ -47,28 +48,19 @@
     >
       <ProjectsHero />
     </section>
-
-    <button
-      class="interactable absolute right-[3rem] bottom-[2.5rem] hidden lg:block transition-all duration-300 hover:scale-110 focus:outline-none"
-      data-type="internal"
-      onclick={() => { const el = document.getElementById(mainProjects[0]?.slug || 'sportrack'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
-      aria-label="Scroll to first project"
-    >
-      <img src="/assets/arrow.png" alt="" class="h-[2rem] scale-125 dark:invert pointer-events-none" />
-    </button>
   </div>
   
   <div class="flex flex-col w-full">
     {#each mainProjects as project, i}
       <section id={project.slug} class="relative lg:snap-start w-full lg:h-[100vh] min-h-screen flex items-center justify-center py-[4rem] lg:py-0 px-[5%] lg:px-[5rem]">
-        <div class="w-full max-w-[90rem] mx-auto flex flex-col {i % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-[2rem] lg:gap-[3.5rem] text-left">
+        <div class="w-full max-w-220 min-[1240px]:max-w-360 mx-auto flex flex-col {i % 2 !== 0 ? 'min-[1240px]:flex-row-reverse text-left min-[1240px]:text-right' : 'min-[1240px]:flex-row text-left'} items-center gap-[2rem] lg:gap-[3.5rem]">
           
           <!-- Image -->
-          <div class="w-full md:w-[55%] lg:w-[57%] shrink-0 flex justify-center relative">
+          <div class="max-[1240px]:max-w-160 w-full min-[1240px]:w-[57%] shrink-0 flex justify-center relative">
             <!-- svelte-ignore a11y_click_events_have_key_events -->
             <div
               class="interactable cursor-pointer relative w-full aspect-[16/9] overflow-hidden rounded-[calc(1.4rem*var(--brm))] corner-squircle shadow-2xl"
-              data-type="internal"
+              data-type="inspect"
               role="button"
               tabindex="0"
               onclick={() => selectedProject = project}
@@ -86,7 +78,7 @@
           </div>
           
           <!-- Content -->
-          <div class="w-full md:flex-1 min-w-0 flex flex-col justify-center">
+          <div class="w-full min-[1240px]:flex-1 min-w-0 flex flex-col justify-center">
             <h2 class="text-[2rem] sm:text-[3rem] font-bold text-black dark:text-white mb-[1.25rem] leading-tight tracking-tight">{project.title}</h2>
             
             <div class="flex flex-wrap gap-2 mb-5 sm:mb-6">
@@ -97,14 +89,14 @@
 
             <p class="text-[var(--color-brand-gray)] dark:text-gray-400 mb-[3rem] text-[1.2rem] leading-relaxed font-light">{t(project.description)}</p>
             
-            <div class="flex gap-[2rem] flex-wrap text-[1.1rem]">
+            <div class="flex gap-8 flex-wrap text-[1.1rem] {i % 2 !== 0 ? 'min-[1240px]:justify-end' : 'min-[1240px]:justify-start'}">
               <Button 
                 variant="text" 
                 data-type="internal"
                 onclick={() => selectedProject = project}
                 onmouseenter={() => import(`../../lib/content/projects/${getLocale()}/${project.slug}.svelte`).catch(() => {})}
               >
-                View Case Study
+                Case Study
               </Button>
               <Button variant="text" href={project.github} target="_blank" data-type="external">
                 GitHub
@@ -123,26 +115,6 @@
           </div>
           
         </div>
-
-        {#if i < mainProjects.length - 1}
-          <button
-            class="interactable absolute right-[3rem] bottom-[2.5rem] hidden lg:block transition-all duration-300 hover:scale-110 focus:outline-none"
-            data-type="internal"
-            onclick={() => location.href=`#${mainProjects[i+1].slug}`}
-            aria-label="Scroll to next project"
-          >
-            <img src="/assets/arrow.png" alt="" class="h-[2rem] scale-125 dark:invert pointer-events-none" />
-          </button>
-        {:else if minorProjects.length > 0}
-          <button
-            class="interactable absolute right-[3rem] bottom-[2.5rem] hidden lg:block transition-all duration-300 hover:scale-110 focus:outline-none"
-            data-type="internal"
-            onclick={() => location.href=`#minor-projects`}
-            aria-label="Scroll to minor projects"
-          >
-            <img src="/assets/arrow.png" alt="" class="h-[2rem] scale-125 dark:invert pointer-events-none" />
-          </button>
-        {/if}
       </section>
     {/each}
 
@@ -161,6 +133,8 @@
     {/if}
   </div>
 </main>
+
+<ScrollArrow targets={['hero', ...mainProjects.map((p) => p.slug), ...(minorProjects.length > 0 ? ['minor-projects'] : [])]} />
 
 {#if selectedProject}
   <ProjectModal project={selectedProject} onClose={() => selectedProject = null} />

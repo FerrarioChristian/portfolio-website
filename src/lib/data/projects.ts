@@ -89,7 +89,7 @@ export const projects: Project[] = [
     imageDark: '/assets/projects/timetrack/cover.jpg',
     github: 'https://github.com/FerrarioChristian/timetrack-v0',
     demo: 'https://timetrack-java.ferraa.it',
-    technologies: ['Java 23', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Thymeleaf', 'Tailwind CSS', 'Chart.js'],
+    technologies: ['Java', 'Spring Boot', 'Thymeleaf', 'Chart.js'],
     description: {
       it: 'Versione legacy (v0) di TimeTrack in Java/Spring Boot. Progetto non più mantenuto, sostituito da una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
       en: 'Legacy (v0) version of TimeTrack built with Java/Spring Boot. No longer maintained and superseded by a brand-new, improved rewrite in TypeScript and SvelteKit 5.'

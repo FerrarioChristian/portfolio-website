@@ -130,7 +130,7 @@
                 </Button>
               {/if}
               {#if project.report}
-                <Button variant="text-icon" icon="description" href={project.report} target="_blank">
+                <Button variant="outline" href={project.report} target="_blank">
                   Read Report
                 </Button>
               {/if}
