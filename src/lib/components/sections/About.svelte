@@ -33,9 +33,9 @@
 
 <section
   id="about"
-  class="lg:snap-start relative py-6 lg:py-8 min-h-[85vh] lg:min-h-[92vh] lg:mx-[10rem] mx-[5%] box-border flex flex-col justify-center"
+  class="lg:snap-start relative py-6 lg:py-8 min-h-[85vh] lg:min-h-[92vh] lg:mx-20 mx-[5%] box-border flex flex-col justify-center"
 >
-  <div class="w-full max-w-[90rem] mx-auto flex flex-col justify-between">
+  <div class="w-full max-w-360 mx-auto flex flex-col justify-between">
     <!-- Header aligned with site typography style -->
     <div class="text-center mb-4 lg:mb-5">
       <p class="font-semibold text-sm sm:text-base text-[var(--color-brand-gray)] dark:text-gray-300 text-center mb-1">
@@ -49,14 +49,14 @@
     <!-- Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <!-- Left: Profile Summary Card (5 cols) -->
-      <div class="lg:col-span-5 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 shadow-sm flex flex-col justify-between text-left">
+      <div class="lg:col-span-5 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 flex flex-col justify-between text-left">
         <div>
           <div class="flex items-center gap-3.5 mb-3.5">
             <div class="w-12 h-12 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
               CF
             </div>
             <div>
-              <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-tight">
+              <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-tight whitespace-nowrap">
                 Christian Ferrario
               </h3>
               <p class="text-xs sm:text-sm uppercase font-mono tracking-wider text-gray-500 dark:text-zinc-400">
@@ -71,7 +71,7 @@
               : 'Focused on high-performance systems engineering, scalable backend architectures, and refined web interfaces. Passionate about translating complex algorithmic challenges into clean, maintainable software.'}
           </p>
 
-          <div class="p-3 sm:p-3.5 rounded-[calc(1.1rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 bg-white dark:bg-black space-y-2 text-xs sm:text-sm font-mono text-gray-600 dark:text-gray-400 mb-5">
+          <div class="py-3 sm:py-3.5 rounded-[calc(1.1rem*var(--brm))] corner-squircle bg-white dark:bg-black space-y-2 text-xs sm:text-sm font-mono text-gray-600 dark:text-gray-400 mb-5">
             <div class="flex justify-between items-center">
               <span>{locale === 'it' ? 'Ateneo:' : 'University:'}</span>
               <span class="text-black dark:text-white font-medium">Milano-Bicocca</span>
@@ -93,13 +93,13 @@
             href="/experience"
             data-sveltekit-preload-data="hover"
             data-type="internal"
-            class="group interactable box-border flex items-center justify-between w-full px-5 py-3 rounded-[calc(2rem*var(--brm))] corner-squircle bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white font-semibold text-sm sm:text-base shadow-sm transition-all duration-300 hover:scale-[1.01] active:scale-95"
+            class="group interactable box-border flex items-center justify-between w-full px-5 py-2 rounded-[calc(2rem*var(--brm))] corner-squircle bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white font-semibold text-sm sm:text-base hover:bg-gray-800 dark:hover:bg-gray-200"
           >
             <div class="flex items-center gap-2.5">
               <span class="material-symbols-rounded text-xl">work</span>
-              <span>{locale === 'it' ? 'Esperienze Lavorative' : 'Work Experience'}</span>
+              <span class="group-hover:underline group-hover:underline-offset-[0.2rem]">{locale === 'it' ? 'Esperienze Lavorative' : 'Work Experience'}</span>
             </div>
-            <span class="material-symbols-rounded text-xl transition-transform duration-300 group-hover:translate-x-1.5">arrow_forward</span>
+            <span class="material-symbols-rounded text-xl">arrow_forward</span>
           </a>
 
           <div class="flex gap-2.5">
@@ -146,17 +146,21 @@
               <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
               <div
                 class="flex-1 min-w-0 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.2rem*var(--brm))] corner-squircle p-3 sm:p-3.5 shadow-sm transition-all duration-200
-                  {m.hasDetails
+                  {m.hasDetails || m.id === 'projects'
                     ? 'interactable cursor-pointer hover:border-gray-400 dark:hover:border-white/30 hover:shadow-md'
-                    : 'hover:border-gray-300 dark:hover:border-white/20'}"
-                data-type={m.hasDetails ? 'inspect' : undefined}
-                role={m.hasDetails ? 'button' : undefined}
-                tabindex={m.hasDetails ? 0 : undefined}
-                onclick={() => m.hasDetails && openDegreeModal(m.id as 'magistrale' | 'triennale')}
+                    : '' }"
+                data-type={m.hasDetails ? 'inspect' : m.id === 'projects' ? 'internal' : undefined}
+                role={m.hasDetails || m.id === 'projects' ? 'button' : undefined}
+                tabindex={m.hasDetails || m.id === 'projects' ? 0 : undefined}
+                onclick={() => {
+                  if (m.hasDetails) openDegreeModal(m.id as 'magistrale' | 'triennale');
+                  else if (m.id === 'projects') document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 onkeydown={(e) => {
-                  if (m.hasDetails && (e.key === 'Enter' || e.key === ' ')) {
+                  if ((m.hasDetails || m.id === 'projects') && (e.key === 'Enter' || e.key === ' ')) {
                     e.preventDefault();
-                    openDegreeModal(m.id as 'magistrale' | 'triennale');
+                    if (m.hasDetails) openDegreeModal(m.id as 'magistrale' | 'triennale');
+                    else if (m.id === 'projects') document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
               >
@@ -179,9 +183,13 @@
                   </p>
                   {#if m.hasDetails}
                     <span class="inline-flex items-center gap-1 text-[0.72rem] sm:text-xs font-medium text-gray-500 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
-                      <span class="material-symbols-rounded text-sm">search</span>
                       <span class="hidden sm:inline">{locale === 'it' ? 'Esami & tesi' : 'Grades & thesis'}</span>
-                      <span class="material-symbols-rounded text-sm transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
+                      <span class="material-symbols-rounded text-sm">arrow_forward</span>
+                    </span>
+                  {:else if m.id === 'projects'}
+                    <span class="inline-flex items-center gap-1 text-[0.72rem] sm:text-xs font-medium text-gray-500 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
+                      <span class="hidden sm:inline">{locale === 'it' ? 'Vai ai progetti' : 'View projects'}</span>
+                      <span class="material-symbols-rounded text-sm">arrow_forward</span>
                     </span>
                   {/if}
                 </div>
@@ -191,7 +199,7 @@
         </div>
 
         <!-- Prominent Experience Referral Callout Card -->
-        <div class="mt-4 sm:mt-5 ml-10 sm:ml-12 p-3.5 sm:p-4 rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-gray-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all duration-300 hover:border-gray-400 dark:hover:border-white/30">
+        <div class="mt-4 sm:mt-5 ml-10 sm:ml-12 p-3.5 sm:p-4 rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-white dark:bg-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0">
               <span class="material-symbols-rounded text-xl text-black dark:text-white">work_history</span>
@@ -209,10 +217,14 @@
             variant="filled"
             href="/experience"
             data-type="internal"
-            padding="py-1.5 px-4"
-            class="text-xs font-semibold shrink-0"
+            data-sveltekit-preload-data="hover"
+            padding="py-2 px-4"
+            class="text-xs sm:text-sm font-semibold "
           >
-            {locale === 'it' ? 'Approfondisci →' : 'Explore Journey →'}
+            <span class="flex items-center gap-2">
+              <span>{locale === 'it' ? 'Esperienze' : 'Experiences'}</span>
+              <span class="material-symbols-rounded text-base">arrow_forward</span>
+            </span>
           </Button>
         </div>
       </div>
@@ -223,19 +235,5 @@
   <AcademicDetailModal
     degree={activeDegreeId ? academicDegrees[activeDegreeId] : null}
     onclose={closeDegreeModal}
-  />
-
-  <!-- Scroll down arrow to experience -->
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-  <img
-    src="/assets/arrow.png"
-    alt="Arrow icon"
-    class="h-[2rem] absolute right-[1rem] bottom-[2rem] scale-110 interactable hidden lg:block cursor-pointer dark:invert opacity-60 hover:opacity-100 transition-all duration-300"
-    data-type="internal"
-    onclick={() => {
-      const el = document.getElementById('experience') || document.getElementById('projects');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }}
   />
 </section>
