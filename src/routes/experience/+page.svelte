@@ -140,7 +140,7 @@
     id="timeline"
     class="relative w-full pt-4 sm:pt-6 pb-16 sm:pb-24 px-[5%] lg:px-[8rem] box-border bg-white dark:bg-black"
   >
-    <div class="w-full max-w-[85rem] mx-auto flex flex-col">
+    <div class="w-full max-w-340 mx-auto flex flex-col">
       
       <!-- Top Navigation Row: Back to Home & Anchor Tabs -->
       <div class="flex items-center justify-between w-full mb-6 sm:mb-8 shrink-0">
@@ -186,7 +186,7 @@
       </div>
 
       <!-- Grand Alternating Timeline (Central Axis on Desktop, Left Axis on Mobile) -->
-      <div class="relative w-full max-w-5xl mx-auto py-2">
+      <div class="relative w-full max-w-360 mx-auto py-2">
         <!-- Central Spine Line -->
         <div class="absolute left-4 sm:left-6 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[2px] bg-gray-200 dark:bg-white/10"></div>
 

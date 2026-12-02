@@ -22,7 +22,7 @@
   let activeProject = $derived(spotlightProjects[activeIndex] || spotlightProjects[0]);
 </script>
 
-<div class="w-full max-w-[92rem] mx-auto flex flex-col justify-between">
+<div class="w-full min-w-0 max-w-[92rem] mx-auto flex flex-col justify-between">
   <!-- Header (Aligned with Site Typography: About & Profile) -->
   <div class="text-center mb-4 sm:mb-5 lg:mb-6">
     <p class="font-semibold text-sm sm:text-base text-[var(--color-brand-gray)] dark:text-gray-300 text-center mb-1">
@@ -33,44 +33,32 @@
     </h2>
   </div>
 
-  <!-- Stage Grid (Balanced Golden Ratio & Fixed Dimensions) -->
-  <div class="grid grid-cols-1 lg:grid-cols-10 gap-5 sm:gap-6 items-stretch">
-    <!-- Left: Interactive Selector List (5 cols, fixed height matching right card) -->
-    <div class="lg:col-span-3 flex flex-col justify-between gap-2 sm:gap-2.5 lg:h-[510px]">
+  <!-- Unified Horizontal Selector Bar (Above the Spotlight Card for maximum presentation width) -->
+  <div class="relative w-full mb-4 sm:mb-5">
+    <div class="w-full max-w-full flex items-center lg:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 pr-8 lg:pr-0">
       {#each spotlightProjects as project, idx}
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div
-          class="interactable text-left px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-[calc(1.2rem*var(--brm))] corner-squircle border transition-colors duration-200 cursor-pointer flex items-center justify-between gap-3 flex-1
+        <button
+          type="button"
+          class="interactable shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap cursor-pointer
             {activeIndex === idx
-              ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md'
-              : 'bg-white dark:bg-black text-black dark:text-white border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30'}"
+              ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-sm'
+              : 'bg-white dark:bg-black text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30'}"
           data-type="action"
           onclick={() => activeIndex = idx}
           onmouseenter={() => activeIndex = idx}
         >
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="truncate">
-              <h3 class="font-bold text-sm sm:text-[0.95rem] tracking-tight truncate leading-tight">
-                {project.title}
-              </h3>
-              <p class="text-xs opacity-75 font-mono truncate mt-0.5">
-                {project.category || 'Software Engineering'}
-              </p>
-            </div>
-          </div>
-
-          <span class="material-symbols-rounded text-base shrink-0 {activeIndex === idx ? 'opacity-100' : 'opacity-40'}">
-            chevron_right
-          </span>
-        </div>
+          {project.title}
+        </button>
       {/each}
     </div>
+    <!-- Subtle right-edge fade on mobile/tablet to hint horizontal scrollability -->
+    <div class="pointer-events-none absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-white dark:from-black to-transparent lg:hidden"></div>
+  </div>
 
-    <!-- Right: Spotlight Preview Card (7 cols - Fixed Height, Rock-Solid Layout) -->
-    <div class="lg:col-span-7 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 lg:p-7 flex flex-col justify-between shadow-sm text-left h-[480px] sm:h-[500px] lg:h-[510px] shrink-0">
-      <!-- Visual Cover (Fixed Height) -->
-      <div class="relative w-full h-[180px] sm:h-[195px] lg:h-[200px] overflow-hidden rounded-[calc(1.3rem*var(--brm))] corner-squircle mb-4 sm:mb-4.5 bg-gray-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
+  <!-- Full-Width Spotlight Preview Card (16:9 Media + Details Side-by-Side on Desktop) -->
+  <div class="w-full bg-white dark:bg-black  rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 lg:p-8 shadow-sm text-left flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+      <!-- Visual Cover (True 16:9 aspect-video, never stretched/cropped into a thin ribbon) -->
+      <div class="relative w-full lg:col-span-7 aspect-video overflow-hidden rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-gray-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
         <img
           src={activeProject.imageLight}
           alt={activeProject.title}
@@ -82,8 +70,8 @@
           class="w-full h-full object-cover hidden dark:block"
         />
 
-        <!-- Gradient overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-50"></div>
+        <!-- Subtle gradient overlay for pill legibility -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60 pointer-events-none"></div>
 
         <!-- Highlight Pill on image -->
         {#if activeProject.highlight}
@@ -93,46 +81,41 @@
         {/if}
       </div>
 
-      <!-- Project Meta & Description (Fixed Heights for Absolute Stability, Borderless Hierarchy) -->
-      <div class="flex-1 min-h-0 flex flex-col justify-between">
+      <!-- Project Meta, Description & Actions (5 cols on Desktop, below image on Mobile) -->
+      <div class="w-full lg:col-span-5 flex flex-col justify-between self-stretch min-w-0">
         <div>
-          <!-- Title row with category badge -->
-          <div class="flex items-center justify-between gap-3 mb-2 sm:mb-2.5 shrink-0">
-            <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-snug truncate">
-              {activeProject.title}
-            </h3>
-            <span class="text-xs text-gray-500 dark:text-gray-400 font-medium shrink-0 tracking-wide uppercase">
-              {activeProject.category || 'Featured'}
-            </span>
-          </div>
+          <span class="block text-xs text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-1">
+            {activeProject.category || 'Featured'}
+          </span>
 
-          <!-- Description paragraph with fixed height container to prevent layout shift -->
-          <div class="h-[3.6rem] sm:h-[3.9rem] overflow-hidden mb-3.5 sm:mb-4">
-            <p class="text-sm sm:text-[0.95rem] text-gray-600 dark:text-gray-300 leading-relaxed font-light line-clamp-2 sm:line-clamp-3">
-              {t(activeProject.description)}
-            </p>
-          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-snug mb-3">
+            {activeProject.title}
+          </h3>
 
-          <!-- Tech Pills (Strict Single Row, Fixed Height) -->
-          <div class="flex items-center gap-1.5 h-[1.85rem] mb-4 sm:mb-5 overflow-hidden flex-nowrap shrink-0">
-            {#each activeProject.technologies.slice(0, 4) as tech}
-              <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 shrink-0 whitespace-nowrap">
+          <p class="text-sm sm:text-[0.95rem] text-gray-600 dark:text-gray-300 leading-relaxed font-light mb-4">
+            {t(activeProject.description)}
+          </p>
+
+          <!-- Tech Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-5">
+            {#each activeProject.technologies.slice(0, 5) as tech}
+              <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 whitespace-nowrap">
                 {tech}
               </span>
             {/each}
-            {#if activeProject.technologies.length > 4}
+            {#if activeProject.technologies.length > 5}
               <span
-                class="px-2 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-500 dark:text-zinc-400 shrink-0 whitespace-nowrap"
-                title={activeProject.technologies.slice(4).join(', ')}
+                class="px-2 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-500 dark:text-zinc-400 whitespace-nowrap"
+                title={activeProject.technologies.slice(5).join(', ')}
               >
-                +{activeProject.technologies.length - 4}
+                +{activeProject.technologies.length - 5}
               </span>
             {/if}
           </div>
         </div>
 
-        <!-- Action Buttons (Pinned to bottom of card, separated purely by whitespace) -->
-        <div class="flex flex-wrap items-center gap-2.5 pt-2 shrink-0">
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
           <Button
             variant="filled"
             padding="py-2 px-4"
@@ -140,7 +123,7 @@
             data-sveltekit-preload-data="hover"
             class="text-xs sm:text-sm font-medium"
           >
-            {locale === 'it' ? 'Esplora Case Study' : 'View Case Study'}
+            {locale === 'it' ? 'Case Study' : 'Case Study'}
           </Button>
 
           <Button
@@ -159,7 +142,7 @@
               padding="py-2 px-3.5"
               href={activeProject.report}
               target="_blank"
-              class="text-xs sm:text-sm font-medium ml-auto"
+              class="text-xs sm:text-sm font-medium"
             >
               Report PDF
             </Button>
@@ -167,10 +150,9 @@
         </div>
       </div>
     </div>
-  </div>
 
   <!-- Bottom Archive Teaser (No separating line, emphasized CTA button) -->
-  <div class="mt-4 sm:mt-5 lg:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+  <div class="mx-16 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
     <div class="flex items-center gap-2.5">
       <div class="flex -space-x-1">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
@@ -191,9 +173,19 @@
       class="text-xs sm:text-sm font-semibold shadow-md shrink-0"
     >
       <span class="flex items-center gap-2">
-        <span>{locale === 'it' ? 'Visualizza Tutti i Progetti' : 'View All Projects'}</span>
+        <span>{locale === 'it' ? 'Tutti i Progetti' : 'View All Projects'}</span>
         <span class="material-symbols-rounded text-base">arrow_forward</span>
       </span>
     </Button>
   </div>
 </div>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
