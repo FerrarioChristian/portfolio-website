@@ -138,9 +138,9 @@
   <!-- ================================================================= -->
   <section
     id="timeline"
-    class="relative w-full pt-4 sm:pt-6 pb-16 sm:pb-24 px-[5%] lg:px-[8rem] box-border bg-white dark:bg-black"
+    class="relative w-full pt-4 sm:pt-6 pb-16 sm:pb-24 px-[5%] lg:px-20 box-border bg-white dark:bg-black"
   >
-    <div class="w-full max-w-340 mx-auto flex flex-col">
+    <div class="w-full max-w-[92rem] mx-auto flex flex-col">
       
       <!-- Top Navigation Row: Back to Home & Link to About -->
       <div class="flex items-center justify-between w-full mb-6 sm:mb-8 shrink-0">

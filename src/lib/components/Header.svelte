@@ -14,7 +14,8 @@
 </script>
 
 <!-- DESKTOP NAV -->
-<nav id="desktop-nav" class="lg:snap-start hidden lg:flex justify-around items-center h-[13vh]">
+<nav id="desktop-nav" class="lg:snap-start hidden lg:flex items-center h-[13vh] px-[5%] lg:px-20">
+  <div class="w-full max-w-[92rem] mx-auto flex justify-between items-center">
   <div class="flex items-center gap-2">
     <a data-sveltekit-preload-data="hover" class="text-[2rem] interactable hover:scale-none text-black dark:text-white no-underline hover:text-gray-500 dark:hover:text-gray-300 hover:underline hover:decoration-gray-300 underline-offset-[1rem] transition-all duration-300" href="/">Christian Ferrario</a>
     {#if isProjectsPage}
@@ -61,10 +62,12 @@
     </ul>
     <LanguageToggle />
   </div>
+  </div>
 </nav>
 
 <!-- HAMBURGER NAV -->
-<nav id="hamburger-nav" class="flex lg:hidden justify-around items-center h-[10vh]">
+<nav id="hamburger-nav" class="flex lg:hidden items-center h-[10vh] px-[5%]">
+  <div class="w-full flex justify-between items-center">
   <div class="flex items-center gap-2 text-[1.6rem] sm:text-[2rem]">
     <div>Christian Ferrario</div>
     {#if isProjectsPage}
@@ -126,6 +129,7 @@
         </li>
       </ul>
     </div>
+  </div>
   </div>
 </nav>
 

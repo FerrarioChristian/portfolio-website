@@ -35,18 +35,17 @@
   ];
 </script>
 
-<div class="flex items-center justify-between w-full mb-3 sm:mb-4">
-  <a
-    href="/"
-    data-sveltekit-preload-data="hover"
-    class="group interactable inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 transition-colors duration-200"
-  >
-    <span class="material-symbols-rounded text-base transition-transform duration-200 group-hover:-translate-x-1 pointer-events-none">arrow_back</span>
-    <span class="group-hover:underline group-hover:decoration-gray-300 underline-offset-[0.35rem]">{locale === 'it' ? 'Torna alla Home' : 'Back to Home'}</span>
-  </a>
-</div>
-
-<div class="w-full max-w-[85rem] m-auto flex flex-col justify-between pt-1 pb-4">
+<div class="w-full max-w-[92rem] mx-auto flex flex-col justify-between pt-1 pb-4">
+  <div class="flex items-center justify-between w-full mb-3 sm:mb-4">
+    <a
+      href="/"
+      data-sveltekit-preload-data="hover"
+      class="group interactable inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 transition-colors duration-200"
+    >
+      <span class="material-symbols-rounded text-base transition-transform duration-200 group-hover:-translate-x-1 pointer-events-none">arrow_back</span>
+      <span class="group-hover:underline group-hover:decoration-gray-300 underline-offset-[0.35rem]">{locale === 'it' ? 'Torna alla Home' : 'Back to Home'}</span>
+    </a>
+  </div>
   <!-- Top navigation line -->
 
 

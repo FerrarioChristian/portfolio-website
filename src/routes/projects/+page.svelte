@@ -51,7 +51,7 @@
     <!-- Projects Hero Section -->
     <section
       id="hero"
-      class="relative min-h-[85vh] lg:h-[87vh] flex flex-col justify-start items-center px-[5%] text-center pt-2 sm:pt-4 lg:pt-5 pb-4"
+      class="relative min-h-[85vh] lg:h-[87vh] flex flex-col justify-start items-center px-[5%] lg:px-20 text-center pt-2 sm:pt-4 lg:pt-5 pb-4"
     >
       <ProjectsHero />
     </section>
@@ -66,7 +66,7 @@
 
     {#if minorProjects.length > 0}
       <!-- Tier 3: Minor Projects Section -->
-      <section id="minor-projects" class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex flex-col justify-between pt-6 lg:pt-8 pb-3 lg:pb-4 px-[5%] lg:px-[5rem] box-border bg-white dark:bg-black lg:overflow-hidden">
+      <section id="minor-projects" class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex flex-col justify-between pt-6 lg:pt-8 pb-3 lg:pb-4 px-[5%] lg:px-20 box-border bg-white dark:bg-black lg:overflow-hidden">
         <div class="w-full my-auto">
           <MinorProjects onSelectProject={(p) => selectedProject = p} />
         </div>
