@@ -33,9 +33,9 @@
   {#each featuredProjects as project, i}
     <section
       id={project.slug}
-      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-12 lg:overflow-hidden"
+      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
     >
-      <div class="w-full max-w-[82rem] mx-auto flex flex-col gap-3.5 lg:gap-4">
+      <div class="w-full max-w-[92rem] mx-auto flex flex-col gap-3.5 lg:gap-4">
         <!-- Clean Minimal Eyebrow (No top-right highlight chip) -->
         <div class="flex items-center justify-center gap-3">
           <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
@@ -189,9 +189,9 @@
   {#each secondaryPairs as pair, pairIdx}
     <section
       id={pairIdx === 0 ? 'selected-works' : `selected-works-${pairIdx + 1}`}
-      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-12 lg:overflow-hidden"
+      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
     >
-      <div class="w-full max-w-[84rem] mx-auto flex flex-col gap-5 lg:gap-6">
+      <div class="w-full max-w-[92rem] mx-auto flex flex-col gap-5 lg:gap-6">
         <div class="flex items-baseline justify-between gap-4">
           <div class="flex flex-col gap-1">
             <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">

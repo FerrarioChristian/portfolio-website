@@ -35,7 +35,7 @@
   id="about"
   class="lg:snap-start relative py-6 lg:py-8 min-h-[85vh] lg:min-h-[92vh] lg:mx-20 mx-[5%] box-border flex flex-col justify-center"
 >
-  <div class="w-full max-w-360 mx-auto flex flex-col justify-between">
+  <div class="w-full max-w-[92rem] mx-auto flex flex-col justify-between">
     <!-- Header aligned with site typography style -->
     <div class="text-center mb-4 lg:mb-5">
       <p class="font-semibold text-sm sm:text-base text-[var(--color-brand-gray)] dark:text-gray-300 text-center mb-1">

@@ -73,8 +73,8 @@
 <Header />
 
 <main class="w-full box-border pb-16">
-  <div class="w-full pt-4 sm:pt-6 pb-8 px-[5%] lg:px-[8rem] box-border bg-white dark:bg-black">
-    <div class="w-full max-w-[85rem] mx-auto flex flex-col">
+  <div class="w-full pt-4 sm:pt-6 pb-8 px-[5%] lg:px-20 box-border bg-white dark:bg-black">
+    <div class="w-full max-w-[92rem] mx-auto flex flex-col">
 
       <!-- Top Navigation Row -->
       <div class="flex flex-wrap items-center justify-between gap-4 w-full mb-8 sm:mb-10">

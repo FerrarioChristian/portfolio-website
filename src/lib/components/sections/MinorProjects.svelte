@@ -44,7 +44,7 @@
   }
 </script>
 
-<div class="w-full max-w-[100rem] mx-auto">
+<div class="w-full max-w-[92rem] mx-auto">
   <!-- Header -->
   <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 lg:mb-7">
     <div class="max-w-3xl">
