@@ -15,19 +15,27 @@
 
   let locale = $derived(getLocale());
 
+  let secondaryPairs = $derived.by(() => {
+    const pairs: Project[][] = [];
+    for (let i = 0; i < secondaryProjects.length; i += 2) {
+      pairs.push(secondaryProjects.slice(i, i + 2));
+    }
+    return pairs;
+  });
+
   function preloadCaseStudy(slug: string) {
     import(`../../content/projects/${getLocale()}/${slug}.svelte`).catch(() => {});
   }
 </script>
 
 <div class="flex flex-col w-full">
-  <!-- TIER 1: FEATURED PROJECTS (Full-Width Cinema Showcase) -->
+  <!-- TIER 1: FEATURED PROJECTS (Full-Width Cinema Showcase, strictly 100vh & exact 16:9) -->
   {#each featuredProjects as project, i}
     <section
       id={project.slug}
-      class="relative lg:snap-start w-full min-h-screen lg:min-h-[100vh] flex items-center justify-center py-12 lg:py-16 px-[5%] lg:px-12"
+      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center py-8 lg:py-6 px-[5%] lg:px-12 lg:overflow-hidden"
     >
-      <div class="w-full max-w-[82rem] mx-auto flex flex-col gap-6 lg:gap-7">
+      <div class="w-full max-w-[78rem] mx-auto flex flex-col gap-3.5 lg:gap-4">
         <!-- Clean Minimal Eyebrow (No top-right highlight chip) -->
         <div class="flex items-center gap-3">
           <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
@@ -39,10 +47,10 @@
           </span>
         </div>
 
-        <!-- Huge Full-Width 16:9 Visual Stage -->
+        <!-- Exact 16:9 Visual Stage (width constrained by 56vh so 16:9 is NEVER cropped) -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div
-          class="interactable group cursor-pointer relative w-full aspect-[16/9] max-h-[62vh] overflow-hidden rounded-[calc(1.6rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 shadow-2xl bg-gray-50 dark:bg-zinc-950"
+          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(56vh*16/9))] mx-auto aspect-[16/9] overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 shadow-2xl bg-gray-50 dark:bg-zinc-950"
           data-type="inspect"
           role="button"
           tabindex="0"
@@ -58,25 +66,25 @@
           <img
             src={project.imageLight}
             alt={project.title}
-            class="w-full h-full object-cover object-top block dark:hidden pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+            class="w-full h-full object-cover object-center block dark:hidden pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.015]"
           />
           <img
             src={project.imageDark}
             alt={project.title}
-            class="w-full h-full object-cover object-top hidden dark:block pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+            class="w-full h-full object-cover object-center hidden dark:block pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.015]"
           />
         </div>
 
         <!-- Editorial Metadata Footer: Compact Left (4 cols) / Generous Text & Full-Width Buttons Right (8 cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start pt-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start pt-1">
           <!-- Left: Compact Title + Tech Chips -->
-          <div class="lg:col-span-4 flex flex-col gap-3">
-            <h2 class="text-[1.85rem] sm:text-[2.2rem] lg:text-[2.45rem] font-bold text-black dark:text-white leading-tight tracking-tight">
+          <div class="lg:col-span-4 flex flex-col gap-2.5">
+            <h2 class="text-[1.7rem] sm:text-[2rem] lg:text-[2.2rem] font-bold text-black dark:text-white leading-tight tracking-tight">
               {project.title}
             </h2>
             <div class="flex flex-wrap gap-1.5">
               {#each project.technologies as tech}
-                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-[0.68rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-[0.65rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
                   {tech}
                 </span>
               {/each}
@@ -84,11 +92,11 @@
           </div>
 
           <!-- Right: Spacious Description + Full-Width Space-Between Icon Actions -->
-          <div class="lg:col-span-8 flex flex-col gap-5">
-            <p class="text-[1.05rem] sm:text-[1.15rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
+          <div class="lg:col-span-8 flex flex-col gap-3.5">
+            <p class="text-[1rem] sm:text-[1.08rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
               {t(project.description)}
             </p>
-            <div class="flex items-center justify-between flex-wrap gap-4 w-full pt-4 border-t border-gray-200/80 dark:border-white/10 text-[0.98rem]">
+            <div class="flex items-center justify-between flex-wrap gap-4 w-full pt-2 dark:border-white/10 text-[0.95rem]">
               <Button
                 variant="text"
                 data-type="internal"
@@ -177,29 +185,35 @@
     </section>
   {/each}
 
-  <!-- TIER 2: SECONDARY PROJECTS (2-Column Paired Showcase) -->
-  {#if secondaryProjects.length > 0}
+  <!-- TIER 2: SECONDARY PROJECTS (Chunked in 2-Card Pairs, each fitting 100vh with snap) -->
+  {#each secondaryPairs as pair, pairIdx}
     <section
-      id="selected-works"
-      class="relative lg:snap-start w-full py-16 lg:py-24 px-[5%] lg:px-12"
+      id={pairIdx === 0 ? 'selected-works' : `selected-works-${pairIdx + 1}`}
+      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center py-10 lg:py-6 px-[5%] lg:px-12 lg:overflow-hidden"
     >
-      <div class="w-full max-w-[82rem] mx-auto flex flex-col gap-10">
-        <div class="flex flex-col gap-2">
-          <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
-            {locale === 'it' ? 'Approfondimenti & Case Study' : 'Selected Case Studies'}
+      <div class="w-full max-w-[78rem] mx-auto flex flex-col gap-5 lg:gap-6">
+        <div class="flex items-baseline justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+              {locale === 'it' ? 'Approfondimenti & Case Study' : 'Selected Case Studies'}
+            </span>
+            <h2 class="text-[1.6rem] sm:text-[2rem] font-bold text-black dark:text-white tracking-tight">
+              {locale === 'it' ? 'Altri Progetti Rilevanti' : 'More Featured Works'}
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-gray-400 dark:text-zinc-500">
+            {String(pairIdx + 1).padStart(2, '0')} / {String(secondaryPairs.length).padStart(2, '0')}
           </span>
-          <h2 class="text-[2rem] sm:text-[2.6rem] font-bold text-black dark:text-white tracking-tight">
-            {locale === 'it' ? 'Altri Progetti Rilevanti' : 'More Featured Works'}
-          </h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {#each secondaryProjects as project, idx}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {#each pair as project, cardIdx}
+            {@const globalIdx = featuredProjects.length + pairIdx * 2 + cardIdx}
             <article
               id={project.slug}
-              class="group flex flex-col rounded-[calc(1.6rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-gray-300 dark:hover:border-white/20"
+              class="group flex flex-col rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-gray-300 dark:hover:border-white/20"
             >
-              <!-- 16:9 Card Cover -->
+              <!-- Exact 16:9 Card Cover -->
               <!-- svelte-ignore a11y_click_events_have_key_events -->
               <div
                 class="interactable cursor-pointer relative w-full aspect-[16/9] overflow-hidden bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-white/10"
@@ -227,37 +241,37 @@
                 />
               </div>
 
-              <!-- Card Body -->
-              <div class="p-6 sm:p-8 flex flex-col justify-between flex-1 gap-5">
-                <div class="flex flex-col gap-3">
-                  <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
-                    {String(featuredProjects.length + idx + 1).padStart(2, '0')} · {project.category || 'Project'}
+              <!-- Compact Card Body -->
+              <div class="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-3.5">
+                <div class="flex flex-col gap-2">
+                  <span class="font-mono text-[0.7rem] uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+                    {String(globalIdx + 1).padStart(2, '0')} · {project.category || 'Project'}
                   </span>
 
-                  <h3 class="text-[1.5rem] sm:text-[1.75rem] font-bold text-black dark:text-white tracking-tight leading-snug">
+                  <h3 class="text-[1.35rem] sm:text-[1.5rem] font-bold text-black dark:text-white tracking-tight leading-snug">
                     {project.title}
                   </h3>
 
-                  <p class="text-[0.98rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
+                  <p class="text-[0.9rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light line-clamp-3">
                     {t(project.description)}
                   </p>
 
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    {#each project.technologies.slice(0, 5) as tech}
-                      <span class="px-2.5 py-0.5 bg-gray-50 dark:bg-zinc-950 text-[0.68rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    {#each project.technologies.slice(0, 4) as tech}
+                      <span class="px-2 py-0.5 bg-gray-50 dark:bg-zinc-950 text-[0.65rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
                         {tech}
                       </span>
                     {/each}
-                    {#if project.technologies.length > 5}
-                      <span class="px-2 py-0.5 text-[0.68rem] font-mono rounded-full text-gray-500 dark:text-zinc-400 border border-gray-200 dark:border-white/10">
-                        +{project.technologies.length - 5}
+                    {#if project.technologies.length > 4}
+                      <span class="px-2 py-0.5 text-[0.65rem] font-mono rounded-full text-gray-500 dark:text-zinc-400 border border-gray-200 dark:border-white/10">
+                        +{project.technologies.length - 4}
                       </span>
                     {/if}
                   </div>
                 </div>
 
                 <!-- Full-Width Space-Between Icon Actions -->
-                <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-gray-100 dark:border-white/10 text-[0.92rem]">
+                <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-gray-100 dark:border-white/10 text-[0.88rem]">
                   <Button
                     variant="text"
                     data-type="internal"
@@ -318,7 +332,7 @@
                         <path d="M16 13H8" />
                         <path d="M16 17H8" />
                       </svg>
-                      <span>{locale === 'it' ? 'Docs' : 'Docs'}</span>
+                      <span>Docs</span>
                     </Button>
                   {/if}
 
@@ -346,5 +360,5 @@
         </div>
       </div>
     </section>
-  {/if}
+  {/each}
 </div>

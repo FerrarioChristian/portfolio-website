@@ -16,6 +16,11 @@
   let minorProjects = projects.filter(p => p.isMinor);
 
   let selectedProject: Project | null = $state(null);
+  let secondaryPairIds = $derived(
+    Array.from({ length: Math.ceil(secondaryProjects.length / 2) }, (_, idx) =>
+      idx === 0 ? 'selected-works' : `selected-works-${idx + 1}`
+    )
+  );
 
   import ProjectsHero from '$lib/components/sections/ProjectsHero.svelte';
   import MinorProjects from '$lib/components/sections/MinorProjects.svelte';
@@ -79,7 +84,7 @@
   targets={[
     'hero',
     ...featuredProjects.map((p) => p.slug),
-    ...(secondaryProjects.length > 0 ? ['selected-works'] : []),
+    ...secondaryPairIds,
     ...(minorProjects.length > 0 ? ['minor-projects'] : [])
   ]}
 />
