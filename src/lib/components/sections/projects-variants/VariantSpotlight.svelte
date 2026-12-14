@@ -8,6 +8,7 @@
   // Selected proudest projects (6 Flagships across Systems, Web, Mobile, Embedded & Scientific Computing)
   const spotlightSlugs = [
     'omnideps',
+    'diem',
     'jpeg-converter',
     'sportrack',
     'assettocorsa-rpm-led',
@@ -135,6 +136,18 @@
           >
             GitHub
           </Button>
+
+          {#if activeProject.docs}
+            <Button
+              variant="outline"
+              padding="py-2 px-3.5"
+              href={activeProject.docs}
+              target="_blank"
+              class="text-xs sm:text-sm font-medium"
+            >
+              {locale === 'it' ? 'Documentazione' : 'Docs'}
+            </Button>
+          {/if}
 
           {#if activeProject.report}
             <Button

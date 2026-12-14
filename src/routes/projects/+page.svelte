@@ -106,6 +106,11 @@
                   Live Demo
                 </Button>
               {/if}
+              {#if project.docs}
+                <Button variant="text" href={project.docs} target="_blank" data-type="external">
+                  {locale === 'it' ? 'Documentazione' : 'Docs'}
+                </Button>
+              {/if}
               {#if project.report}
                 <Button variant="text" href={project.report} target="_blank" data-type="external">
                   Read Report
