@@ -6,7 +6,7 @@
       Un Daily OS per il Tempo,<br/>la Concentrazione e le Abitudini.
     </h2>
     <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-      Evoluzione e rebrand completo della precedente versione legacy <em>TimeTrack v0</em> in Java/Spring Boot, <strong>Diem</strong> è un workspace personale multi-utente self-hosted costruito con <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong> e <strong>PostgreSQL 17</strong>. Unifica esecuzione in tempo reale, pianificazione con reflow automatico e task paralleli, routine cicliche, localizzazione in 5 lingue, server MCP per agenti AI e un sito di presentazione e documentazione dedicato su <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">diem.ferraa.it</a>.
+      Evoluzione e rebrand completo della precedente versione legacy <em>TimeTrack v0</em> in Java/Spring Boot, <strong>Diem</strong> è un workspace personale multi-utente self-hosted costruito con <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong> e <strong>PostgreSQL 17</strong>. Unifica esecuzione in tempo reale, pianificazione con reflow automatico e task paralleli, routine cicliche, localizzazione in 5 lingue, server MCP per agenti AI e un sito di presentazione e documentazione dedicato su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
     </p>
   </section>
 
@@ -196,7 +196,7 @@
           Server MCP &amp; Sito Documentazione
         </h4>
         <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          Diem integra un server <strong>Model Context Protocol (MCP)</strong> dual-transport (<code>stdio</code> e Streamable HTTP) protetto da Personal Access Token con scope granulari per lettura, timer e pianificazione, accompagnato dal portale di presentazione e documentazione MDsveX su <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">diem.ferraa.it</a>.
+          Diem integra un server <strong>Model Context Protocol (MCP)</strong> dual-transport (<code>stdio</code> e Streamable HTTP) protetto da Personal Access Token con scope granulari per lettura, timer e pianificazione, accompagnato dal portale di presentazione e documentazione MDsveX su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
         </p>
       </div>
     </div>

@@ -6,7 +6,7 @@
       A Personal Daily OS for<br/>Time, Focus &amp; Habits.
     </h2>
     <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-      The rebranded, ground-up evolution of the legacy Java/Spring Boot <em>TimeTrack v0</em> edition, <strong>Diem</strong> is a self-hosted, multi-user personal productivity workspace built with <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong>, and <strong>PostgreSQL 17</strong>. It unifies real-time execution, capacity-aware planning with automatic day reflow and parallel tasks, cyclic routines, 5-language localization, a built-in MCP server for AI agents, and a dedicated presentation &amp; documentation site at <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">diem.ferraa.it</a>.
+      The rebranded, ground-up evolution of the legacy Java/Spring Boot <em>TimeTrack v0</em> edition, <strong>Diem</strong> is a self-hosted, multi-user personal productivity workspace built with <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong>, and <strong>PostgreSQL 17</strong>. It unifies real-time execution, capacity-aware planning with automatic day reflow and parallel tasks, cyclic routines, 5-language localization, a built-in MCP server for AI agents, and a dedicated presentation &amp; documentation site at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
     </p>
   </section>
 
@@ -196,7 +196,7 @@
           MCP Server &amp; Documentation Site
         </h4>
         <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          Ships a dual-transport (<code>stdio</code> &amp; Streamable HTTP) <strong>Model Context Protocol (MCP)</strong> server with scoped Personal Access Tokens for read, timer, and planning tools, paired with a dedicated MDsveX presentation and documentation portal at <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">diem.ferraa.it</a>.
+          Ships a dual-transport (<code>stdio</code> &amp; Streamable HTTP) <strong>Model Context Protocol (MCP)</strong> server with scoped Personal Access Tokens for read, timer, and planning tools, paired with a dedicated MDsveX presentation and documentation portal at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
         </p>
       </div>
     </div>

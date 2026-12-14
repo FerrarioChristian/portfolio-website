@@ -47,8 +47,8 @@ export const projects: Project[] = [
     imageLight: '/assets/projects/diem/cover-light.jpg',
     imageDark: '/assets/projects/diem/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/timetrack',
-    demo: 'https://timetrack.ferraa.it',
-    docs: 'https://diem.ferraa.it',
+    demo: 'https://diem.ferraa.it',
+    docs: 'https://docs.diem.ferraa.it',
     technologies: ['SvelteKit 5', 'TypeScript', 'Bun', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS v4', 'shadcn-svelte', 'MCP'],
     description: {
       it: 'Workspace personale di produttività e time tracking multi-utente (evoluzione e rebrand di TimeTrack), riscritto da zero in TypeScript e SvelteKit 5 (Runes). Unisce centro di comando Today, pianificatore serale con reflow e task paralleli, routine cicliche con heatmap, localizzazione in 5 lingue, server MCP per agenti AI e sito di documentazione dedicato.',

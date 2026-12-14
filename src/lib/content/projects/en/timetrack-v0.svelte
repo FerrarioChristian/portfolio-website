@@ -17,9 +17,9 @@
       <p>
         This repository (<strong class="font-semibold">TimeTrack v0</strong>) is a legacy project and is <strong class="font-semibold">no longer actively maintained</strong>.
         It has been superseded by <strong class="font-semibold">Diem</strong>, a ground-up rewrite built with TypeScript, SvelteKit 5, Bun, and Drizzle ORM:
-        <a href="https://timetrack.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Live App</a>
+        <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Live App</a>
         ·
-        <a href="https://diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Website &amp; Docs</a>
+        <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Website &amp; Docs</a>
         ·
         <a href="https://github.com/FerrarioChristian/timetrack" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">GitHub Repository</a>.
       </p>
