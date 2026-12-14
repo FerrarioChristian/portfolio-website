@@ -1,3 +1,46 @@
+<script lang="ts">
+  import DiemCinema from '$lib/components/case-study/DiemCinema.svelte';
+  import DiemStageBento from '$lib/components/case-study/DiemStageBento.svelte';
+
+  let layout = $state<'cinema' | 'stage' | 'classic'>('cinema');
+</script>
+
+<!-- Experiment Switcher Bar -->
+<div class="flex justify-center mb-12">
+  <div class="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-zinc-950 text-xs">
+    <span class="px-3 text-gray-400 dark:text-zinc-500 font-mono uppercase tracking-wider">Layout</span>
+    <button
+      type="button"
+      class="interactable px-3.5 py-1.5 rounded-full font-medium transition-colors cursor-pointer {layout === 'cinema' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+      data-type="action"
+      onclick={() => layout = 'cinema'}
+    >
+      V1 · Cinema Full-Width
+    </button>
+    <button
+      type="button"
+      class="interactable px-3.5 py-1.5 rounded-full font-medium transition-colors cursor-pointer {layout === 'stage' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+      data-type="action"
+      onclick={() => layout = 'stage'}
+    >
+      V2 · Stage &amp; Bento
+    </button>
+    <button
+      type="button"
+      class="interactable px-3.5 py-1.5 rounded-full font-medium transition-colors cursor-pointer {layout === 'classic' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+      data-type="action"
+      onclick={() => layout = 'classic'}
+    >
+      Classico
+    </button>
+  </div>
+</div>
+
+{#if layout === 'cinema'}
+  <DiemCinema />
+{:else if layout === 'stage'}
+  <DiemStageBento />
+{:else}
 <div class="flex flex-col gap-[6rem] pb-[4rem]">
 
   <!-- HERO -->
@@ -203,3 +246,4 @@
   </section>
 
 </div>
+{/if}

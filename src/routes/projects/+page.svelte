@@ -17,8 +17,11 @@
   import ProjectsHero from '$lib/components/sections/ProjectsHero.svelte';
   import MinorProjects from '$lib/components/sections/MinorProjects.svelte';
   import ScrollArrow from '$lib/components/ScrollArrow.svelte';
+  import ProjectsLayoutCinema from '$lib/components/projects-page/ProjectsLayoutCinema.svelte';
+  import ProjectsLayoutBento from '$lib/components/projects-page/ProjectsLayoutBento.svelte';
 
   let locale = $derived(getLocale());
+  let pageLayout = $state<'cinema' | 'bento' | 'classic'>('cinema');
 
   onMount(() => {
     const scrollToId = $page.url.searchParams.get('scrollTo');
@@ -51,6 +54,11 @@
   </div>
   
   <div class="flex flex-col w-full">
+    {#if pageLayout === 'cinema'}
+      <ProjectsLayoutCinema projects={mainProjects} onSelectProject={(p) => selectedProject = p} />
+    {:else if pageLayout === 'bento'}
+      <ProjectsLayoutBento projects={mainProjects} onSelectProject={(p) => selectedProject = p} />
+    {:else}
     {#each mainProjects as project, i}
       <section id={project.slug} class="relative lg:snap-start w-full lg:h-[100vh] min-h-screen flex items-center justify-center py-[4rem] lg:py-0 px-[5%] lg:px-[5rem]">
         <div class="w-full max-w-220 min-[1240px]:max-w-360 mx-auto flex flex-col {i % 2 !== 0 ? 'min-[1240px]:flex-row-reverse text-left min-[1240px]:text-right' : 'min-[1240px]:flex-row text-left'} items-center gap-[2rem] lg:gap-[3.5rem]">
@@ -122,6 +130,7 @@
         </div>
       </section>
     {/each}
+    {/if}
 
     {#if minorProjects.length > 0}
       <!-- Minor Projects Section -->
@@ -143,6 +152,41 @@
 
 {#if selectedProject}
   <ProjectModal project={selectedProject} onClose={() => selectedProject = null} />
+{/if}
+
+<!-- Floating /projects Layout Experiment Switcher -->
+{#if !selectedProject}
+  <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+    <div class="inline-flex items-center gap-1 p-1.5 rounded-full bg-white/90 dark:bg-black/90 backdrop-blur-xl border border-gray-200 dark:border-white/15 shadow-lg text-xs">
+      <span class="hidden sm:inline px-2.5 text-gray-400 dark:text-zinc-500 font-mono uppercase tracking-wider">
+        /projects
+      </span>
+      <button
+        type="button"
+        class="interactable px-3 py-1 rounded-full font-medium transition-colors cursor-pointer {pageLayout === 'cinema' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+        data-type="action"
+        onclick={() => pageLayout = 'cinema'}
+      >
+        V1 · Cinema
+      </button>
+      <button
+        type="button"
+        class="interactable px-3 py-1 rounded-full font-medium transition-colors cursor-pointer {pageLayout === 'bento' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+        data-type="action"
+        onclick={() => pageLayout = 'bento'}
+      >
+        V2 · Bento
+      </button>
+      <button
+        type="button"
+        class="interactable px-3 py-1 rounded-full font-medium transition-colors cursor-pointer {pageLayout === 'classic' ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
+        data-type="action"
+        onclick={() => pageLayout = 'classic'}
+      >
+        Classic
+      </button>
+    </div>
+  </div>
 {/if}
 
 
