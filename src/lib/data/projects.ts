@@ -117,7 +117,7 @@ export const projects: Project[] = [
       en: 'Legacy (v0) version built with Java/Spring Boot. No longer maintained and superseded by Diem — a brand-new, ground-up rewrite in TypeScript and SvelteKit 5.'
     },
     isFeatured: false,
-    isMinor: true,
+    isMinor: false,
     category: 'Full-Stack Web (Legacy)',
     highlight: {
       it: 'Versione Legacy Java/Spring Boot (Sostituita da Diem)',
@@ -255,8 +255,9 @@ export const projects: Project[] = [
       it: 'Pipeline ELT end-to-end e Data Warehouse (Star Schema) progettato con DuckDB e dbt per analizzare vendite e-commerce multi-canale.',
       en: 'End-to-end ELT pipeline and Data Warehouse (Star Schema) built to analyze multi-channel e-commerce sales.'
     },
-    isMinor: true,
-    isFeatured: false
+    isMinor: false,
+    isFeatured: false,
+    category: 'Data Engineering'
   },
   {
     slug: 'machine-learning',

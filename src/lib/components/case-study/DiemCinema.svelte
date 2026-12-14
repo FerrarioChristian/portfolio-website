@@ -19,7 +19,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<div class="flex flex-col gap-[6rem] pb-[4rem]">
+<div class="flex flex-col gap-[6.5rem] pb-[4rem]">
   <!-- HERO -->
   <section class="text-center max-w-[58rem] mx-auto px-[5%] lg:px-0">
     <h2 class="text-[2.5rem] lg:text-[4.2rem] font-bold tracking-tight mb-[1.5rem] leading-[1.08] dark:text-white">
@@ -57,7 +57,7 @@
 
   <!-- 01. FULL-BLEED CINEMA: TODAY COMMAND CENTER -->
   <section class="flex flex-col gap-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
       <div class="lg:col-span-5">
         <span class="block font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500 mb-3">
           01 / Today Command Center
@@ -70,12 +70,12 @@
           {/if}
         </h3>
       </div>
-      <div class="lg:col-span-7 flex flex-col gap-4">
+      <div class="lg:col-span-7">
         <p class="text-[1.08rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Framed inside the redesigned <strong>shadcn inset shell</strong>, <strong>Today</strong> keeps remaining awake hours, scheduled load, and free buffer visible in real time via <code>DailyBudgetCard</code>. A persistent header timer pill tracks concurrent activities (with optional Pomodoro intervals), paired with Vim traversal (<code>j</code>/<code>k</code>) and Linear single-key actions (<code>S</code>, <code>C</code>, <code>X</code>, <code>Mod+K</code>).
+            Framed inside the redesigned <strong>shadcn inset shell</strong>, <strong>Today</strong> surfaces your remaining awake hours, scheduled load, active tracking session, and Quick Start favorites in one distraction-free command center.
           {:else}
-            Ospitata nella nuova <strong>shadcn inset shell</strong>, la vista <strong>Today</strong> mostra in tempo reale ore di veglia residue, carico pianificato e margine libero tramite <code>DailyBudgetCard</code>. Un timer persistente nell'header supporta tracciamento parallelo e Pomodoro, affiancato da navigazione Vim (<code>j</code>/<code>k</code>) e scorciatoie dirette in stile Linear (<code>S</code>, <code>C</code>, <code>X</code>, <code>Mod+K</code>).
+            Ospitata nella nuova <strong>shadcn inset shell</strong>, la vista <strong>Today</strong> mette in primo piano ore di veglia residue, carico pianificato, sessione attiva e preferiti <em>Quick Start</em> in un unico centro di comando privo di distrazioni.
           {/if}
         </p>
       </div>
@@ -83,7 +83,7 @@
 
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
-      class="interactable cursor-pointer group relative"
+      class="interactable cursor-pointer"
       data-type="inspect"
       role="button"
       tabindex="0"
@@ -99,11 +99,39 @@
         <img src="/assets/projects/diem/cover-dark.jpg" alt="Diem Today Command Center (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl hidden dark:block" />
       {/if}
     </div>
+
+    <!-- Deep-Dive Details Below Image -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-200/80 dark:border-white/10">
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Persistent Header Timer, Pomodoro & Concurrency' : 'Timer Persistente, Pomodoro & Concorrenza'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            A global pill in the top header keeps active timers reachable from every route and integrates configurable Pomodoro focus blocks with automatic session wrap-up. Multiple distinct activities can be tracked in parallel, while a partial unique SQL index on <code>activity_sessions</code> prevents duplicate running timers on the same activity.
+          {:else}
+            Una pillola globale nell'header mantiene i timer sempre raggiungibili da qualunque pagina e integra blocchi Pomodoro configurabili con chiusura assistita della sessione. È possibile tracciare più attività distinte in parallelo, mentre un indice SQL parziale unico su <code>activity_sessions</code> impedisce duplicati sulla stessa attività.
+          {/if}
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Linear-Style Shortcuts & Vim Navigation' : 'Scorciatoie Linear-Style & Navigazione Vim'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Designed for mouse-optional execution via a single typed registry (<code>SHORTCUT_DEFS</code>): traverse lists with <code>j</code>/<code>k</code> and <code>g g</code>, start or stop timers directly with <code>S</code>, launch a 25m Pomodoro with <code>C</code>, complete tasks with <code>X</code>, undo toasts with <code>U</code>, or jump anywhere with <code>Mod+K</code>.
+          {:else}
+            Progettata per operare interamente da tastiera grazie a un registro tipizzato unico (<code>SHORTCUT_DEFS</code>): scorri le righe con <code>j</code>/<code>k</code> e <code>g g</code>, avvia o ferma i timer con <code>S</code>, apri un Pomodoro con <code>C</code>, completa con <code>X</code>, annulla l'ultimo toast con <code>U</code> o apri la Command Palette con <code>Mod+K</code>.
+          {/if}
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- 02. FULL-BLEED CINEMA: TOMORROW PLANNER, REFLOW & PARALLEL TASKS -->
   <section class="flex flex-col gap-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
       <div class="lg:col-span-5">
         <span class="block font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500 mb-3">
           02 / Tomorrow Planner
@@ -116,12 +144,12 @@
           {/if}
         </h3>
       </div>
-      <div class="lg:col-span-7 flex flex-col gap-4">
+      <div class="lg:col-span-7">
         <p class="text-[1.08rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            <strong>Tomorrow</strong> separates planning from execution: balance projects, routines, and events with 1-click <strong>Day Reflow</strong>, cascade shifts, inline swap, and explicit support for <em>intentionally parallel tasks</em>. The <em>Unfinished Today</em> inbox and overnight <code>day-cycle</code> engine keep late-night schedules clean.
+            <strong>Tomorrow</strong> separates planning from execution: a live capacity strip balances projects, routines, and events while flagging time-block overlaps and surfacing unfinished items from today.
           {:else}
-            <strong>Tomorrow</strong> separa nettamente pianificazione ed esecuzione: bilancia progetti, routine ed eventi con <strong>Day Reflow</strong> in 1 click, ricalcolo a cascata, scambio inline e supporto esplicito ai <em>task intenzionalmente paralleli</em>. La coda <em>Unfinished Today</em> e il motore <code>day-cycle</code> mantengono pulito anche il lavoro notturno.
+            <strong>Tomorrow</strong> separa nettamente pianificazione ed esecuzione: la barra di capacità bilancia progetti, routine ed eventi evidenziando eventuali conflitti orari e raccogliendo i task incompiuti della giornata corrente.
           {/if}
         </p>
       </div>
@@ -129,7 +157,7 @@
 
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
-      class="interactable cursor-pointer group relative"
+      class="interactable cursor-pointer"
       data-type="inspect"
       role="button"
       tabindex="0"
@@ -145,13 +173,65 @@
         <img src="/assets/projects/diem/tomorrow-dark.jpg" alt="Diem Tomorrow Planner (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl hidden dark:block" />
       {/if}
     </div>
+
+    <!-- Deep-Dive Details Below Image -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-200/80 dark:border-white/10">
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Cascade Reschedule, Day Reflow & Parallel Tasks' : 'Cascade Reschedule, Day Reflow & Task Paralleli'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Powered by <code>schedule-reorder.ts</code>, the planner supports 1-click <strong>Day Reflow</strong> to pack or shift blocks cleanly, inline swaps between adjacent items, and explicit <em>parallel task</em> flags (e.g. listening to a podcast during a low-focus chore) that suppress false overlap warnings while keeping real collisions visible.
+          {:else}
+            Basato su <code>schedule-reorder.ts</code>, il pianificatore supporta <strong>Day Reflow</strong> in 1 click per compattare o traslare i blocchi, scambi inline tra elementi adiacenti e un flag esplicito per i <em>task paralleli</em> (es. ascoltare un podcast durante attività a basso focus) che elimina i falsi avvisi di sovrapposizione preservando i conflitti reali.
+          {/if}
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Evening Triage & Overnight Day-Cycle' : 'Triage Serale & Ciclo Notturno'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Unfinished items from today wait in the dedicated <em>Unfinished Today</em> inbox so you deliberately Move or Skip them instead of letting yesterday's backlog silently pollute tomorrow. For night owls whose bedtime wraps past midnight, <code>day-cycle.ts</code> keeps the active day open until two hours past bedtime.
+          {:else}
+            I task non completati oggi confluiscono nella coda <em>Unfinished Today</em> per decidere consapevolmente se spostarli o saltarli, evitando l'accumulo silenzioso di arretrati. Per chi lavora dopo la mezzanotte, <code>day-cycle.ts</code> mantiene attiva la giornata fino a due ore oltre l'orario di sonno impostato.
+          {/if}
+        </p>
+      </div>
+    </div>
   </section>
 
-  <!-- 03. ASYMMETRIC WIDE 8/4: UNIFIED CALENDAR -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+  <!-- 03. FULL-BLEED CINEMA: UNIFIED CALENDAR -->
+  <section class="flex flex-col gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
+      <div class="lg:col-span-5">
+        <span class="block font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500 mb-3">
+          03 / Calendar &amp; Time-Grid
+        </span>
+        <h3 class="text-[2rem] lg:text-[2.6rem] font-bold tracking-tight leading-tight dark:text-white">
+          {#if locale === 'en'}
+            Unified Calendar &amp;<br/>Hourly Week Grid
+          {:else}
+            Calendario Unificato &amp;<br/>Time-Grid Settimanale
+          {/if}
+        </h3>
+      </div>
+      <div class="lg:col-span-7">
+        <p class="text-[1.08rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            The hourly week grid (<code>wakeTime</code> &ndash; <code>bedTime</code>) and month overview bring all planned blocks, todos, projected routines, and events onto one clear timeline where free slots stand out immediately.
+          {:else}
+            La griglia settimanale oraria (<code>wakeTime</code> &ndash; <code>bedTime</code>) e la vista mensile riuniscono blocchi pianificati, todo, routine proiettate ed eventi su una sola timeline dove gli slot liberi emergono all'istante.
+          {/if}
+        </p>
+      </div>
+    </div>
+
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
-      class="interactable cursor-pointer lg:col-span-8 order-2 lg:order-1"
+      class="interactable cursor-pointer"
       data-type="inspect"
       role="button"
       tabindex="0"
@@ -159,38 +239,47 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/calendar-light.jpg', '/assets/projects/diem/calendar-dark.jpg', 'Diem Unified Calendar', 'Unified Calendar'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl" />
+        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl" />
+        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl" />
       {:else}
-        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl block dark:hidden" />
-        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl hidden dark:block" />
+        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl block dark:hidden" />
+        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl hidden dark:block" />
       {/if}
     </div>
-    <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col gap-4">
-      <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
-        03 / Calendar &amp; Time-Grid
-      </span>
-      <h3 class="text-[1.9rem] lg:text-[2.2rem] font-bold tracking-tight leading-tight dark:text-white">
-        {#if locale === 'en'}
-          One Unified Weekly Canvas
-        {:else}
-          Un'Unica Griglia Settimanale
-        {/if}
-      </h3>
-      <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-        {#if locale === 'en'}
-          The hourly week grid (<code>wakeTime</code> &ndash; <code>bedTime</code>) merges <strong>Activity Blocks</strong>, <strong>Activity Todos</strong>, <strong>Projected Routines</strong>, and <strong>Events</strong> into a single scannable canvas, with context menus and <code>DayAgendaSheet</code> for rapid rescheduling.
-        {:else}
-          La time-grid oraria (<code>wakeTime</code> &ndash; <code>bedTime</code>) unisce <strong>Activity Block</strong>, <strong>Activity Todo</strong>, <strong>Routine proiettate</strong> ed <strong>Eventi</strong> in un solo colpo d'occhio, con menu contestuali e <code>DayAgendaSheet</code> per riprogrammare all'istante.
-        {/if}
-      </p>
+
+    <!-- Deep-Dive Details Below Image -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-200/80 dark:border-white/10">
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Four Core Entities, One Mental Model' : 'Quattro Entità, Un Solo Modello Mentale'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            <strong>Activity Blocks</strong> (dedicated time targets without creating formal tasks), <strong>Activity Todos</strong>, <strong>Projected Routines</strong>, and external <strong>Events</strong> share consistent terminology, focus-level dots, and period KPIs across Week, Month, Tomorrow, and Today.
+          {:else}
+            <strong>Activity Block</strong> (blocchi di tempo dedicati senza creare task formali), <strong>Activity Todo</strong>, <strong>Routine proiettate</strong> ed <strong>Eventi</strong> condividono terminologia, indicatori di focus e KPI di periodo coerenti tra Settimana, Mese, Tomorrow e Today.
+          {/if}
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Context Menus & DayAgendaSheet' : 'Menu Contestuali & DayAgendaSheet'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Right-clicking any empty hour slot, timed block, or day header opens contextual actions to schedule, move, postpone, or adjust duration immediately. Clicking a day opens <code>DayAgendaSheet</code> for a full breakdown of planned vs tracked work without leaving the calendar.
+          {:else}
+            Il click destro su slot orari vuoti, blocchi o intestazioni giorno apre azioni contestuali per creare, spostare, posticipare o modificare durate all'istante. Cliccando un giorno si apre <code>DayAgendaSheet</code> con il confronto completo tra pianificato e tracciato senza abbandonare la vista.
+          {/if}
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- 04. FULL-BLEED CINEMA: CYCLIC ROUTINES & HEATMAP -->
   <section class="flex flex-col gap-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
       <div class="lg:col-span-5">
         <span class="block font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500 mb-3">
           04 / Routines &amp; Consistency
@@ -206,9 +295,9 @@
       <div class="lg:col-span-7">
         <p class="text-[1.08rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Floating intervals or fixed ISO weekday habits grouped into composable checklists. Run them in <em>Calibration Mode</em> (1-click estimate tuning) or <em>Flow Mode</em> (auto-advancing countdown), backed by timezone-safe <code>YYYY-MM-DD</code> streaks and atomic 1-click undo.
+            The redesigned Routines Statistics view tracks on-time rates, weekly completion duration, and a 26-week GitHub-style Consistency Heatmap filterable down to individual habits with live streak recalculation.
           {:else}
-            Abitudini a intervalli mobili o su giorni ISO fissi, organizzate in gruppi con checklist. Eseguibili in <em>Calibration Mode</em> (taratura stime in 1 click) o <em>Flow Mode</em> (countdown automatico), con streak su date locali <code>YYYY-MM-DD</code> e undo atomico.
+            La vista Statistiche delle Routine monitora puntualità, tempo reale settimanale e una Heatmap di Costanza su 26 settimane in stile GitHub filtrabile per singola abitudine con ricalcolo istantaneo delle streak.
           {/if}
         </p>
       </div>
@@ -232,32 +321,65 @@
         <img src="/assets/projects/diem/routines-dark.jpg" alt="Diem Routines Heatmap (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl hidden dark:block" />
       {/if}
     </div>
+
+    <!-- Deep-Dive Details Below Image -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-200/80 dark:border-white/10">
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Dual-Mode Guided Session Runner' : 'Session Runner Guidato a Doppia Modalità'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Routines support floating intervals (<code>DAYS_INTERVAL</code>) or fixed ISO weekdays (<code>WEEKLY_DAYS</code>), grouped into playlists with composable checklist steps. Run them in <em>Calibration Mode</em> (stopwatch with real vs estimated delta and 1-click estimate update) or <em>Flow Mode</em> (auto-advancing countdown with <code>+1 min</code> extend).
+          {:else}
+            Le routine supportano intervalli mobili (<code>DAYS_INTERVAL</code>) o giorni ISO fissi (<code>WEEKLY_DAYS</code>), raggruppabili in playlist con checklist multi-step. Si eseguono in <em>Calibration Mode</em> (cronometro con delta rispetto alla stima e calibrazione in 1 click) oppure in <em>Flow Mode</em> (countdown automatico con estensione <code>+1 min</code>).
+          {/if}
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Timezone-Safe Streaks & Atomic Undo' : 'Streak Timezone-Safe & Undo Atomico'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Every completion persists a local calendar date (<code>YYYY-MM-DD</code>) alongside its UTC timestamp so heatmaps never drift across midnight. Completing a routine linked to an activity automatically logs a linked <code>activity_session</code> that can be reverted atomically in one click.
+          {:else}
+            Ogni completamento salva la data locale reale (<code>YYYY-MM-DD</code>) accanto al timestamp UTC così la heatmap non subisce mai derive da fuso orario. Completare una routine associata a un'attività registra automaticamente una <code>activity_session</code> collegata, annullabile atomicamente in un solo click.
+          {/if}
+        </p>
+      </div>
+    </div>
   </section>
 
-  <!-- 05. ASYMMETRIC WIDE 4/8: RETROSPECTIVE ANALYTICS -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-    <div class="lg:col-span-4 flex flex-col gap-4">
-      <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
-        05 / Retrospective Analytics
-      </span>
-      <h3 class="text-[1.9rem] lg:text-[2.2rem] font-bold tracking-tight leading-tight dark:text-white">
-        {#if locale === 'en'}
-          Wall-Clock Merging &amp; Midnight Splitting
-        {:else}
-          Wall-Clock Merging &amp; Taglio a Mezzanotte
-        {/if}
-      </h3>
-      <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-        {#if locale === 'en'}
-          Separates merged elapsed time (<em>Wall-Clock Tracked</em>) from per-activity multitasking totals (<em>Attributed Activity Time</em>). Cross-midnight sessions split cleanly at local <code>00:00</code> (<code>splitSessionByDay</code>), driving interactive <strong>LayerChart</strong> breakdowns, cognitive focus splits, and sleep trends.
-        {:else}
-          Distingue il tempo reale trascorso (<em>Wall-Clock Tracked</em> con merge di intervalli) dal tempo attribuito alle singole attività. Le sessioni oltre la mezzanotte vengono suddivise alle <code>00:00</code> locali (<code>splitSessionByDay</code>), alimentando grafici <strong>LayerChart</strong>, ripartizione cognitiva e trend del sonno.
-        {/if}
-      </p>
+  <!-- 05. FULL-BLEED CINEMA: RETROSPECTIVE ANALYTICS -->
+  <section class="flex flex-col gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
+      <div class="lg:col-span-5">
+        <span class="block font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500 mb-3">
+          05 / Retrospective Analytics
+        </span>
+        <h3 class="text-[2rem] lg:text-[2.6rem] font-bold tracking-tight leading-tight dark:text-white">
+          {#if locale === 'en'}
+            Wall-Clock Merging &amp;<br/>Midnight Splitting
+          {:else}
+            Wall-Clock Merging &amp;<br/>Taglio a Mezzanotte
+          {/if}
+        </h3>
+      </div>
+      <div class="lg:col-span-7">
+        <p class="text-[1.08rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            Retrospective analytics across Today, This Week, Last 30 Days, and custom ranges pair interactive <strong>LayerChart</strong> category bars with cognitive focus splits, top activities, and sleep trends.
+          {:else}
+            Le statistiche retrospettive su Today, This Week, Last 30 Days e intervalli personalizzati affiancano i grafici interattivi <strong>LayerChart</strong> per categoria alla distribuzione del focus cognitivo, top attività e trend del sonno.
+          {/if}
+        </p>
+      </div>
     </div>
+
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
-      class="interactable cursor-pointer lg:col-span-8"
+      class="interactable cursor-pointer"
       data-type="inspect"
       role="button"
       tabindex="0"
@@ -265,13 +387,41 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/stats-light.jpg', '/assets/projects/diem/stats-dark.jpg', 'Diem Retrospective Analytics', 'Retrospective Analytics'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl" />
+        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl" />
+        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl" />
       {:else}
-        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl block dark:hidden" />
-        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-xl hidden dark:block" />
+        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl block dark:hidden" />
+        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl hidden dark:block" />
       {/if}
+    </div>
+
+    <!-- Deep-Dive Details Below Image -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-200/80 dark:border-white/10">
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Wall-Clock Tracked vs Attributed Activity Time' : 'Wall-Clock Tracked vs Attributed Activity Time'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            When two activities run concurrently, naive sums inflate your day beyond 24 hours. Diem computes both <em>Wall-Clock Tracked</em> (via pure interval merging) and <em>Attributed Activity Time</em>, while <code>splitSessionByDay</code> slices cross-midnight sessions precisely at local <code>00:00</code> so historical charts never shift.
+          {:else}
+            Quando due attività girano in parallelo, sommare ingenuamente le durate altera il totale giornaliero. Diem calcola separatamente il <em>Wall-Clock Tracked</em> (tramite merge di intervalli) e l'<em>Attributed Activity Time</em>, mentre <code>splitSessionByDay</code> taglia le sessioni a cavallo della mezzanotte esattamente alle <code>00:00</code> locali.
+          {/if}
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[1.05rem] font-semibold text-gray-900 dark:text-white mb-2">
+          {locale === 'en' ? 'Focus Hierarchy & Non-Warning Color System' : 'Gerarchia Focus & Palette Non-Warning'}
+        </h4>
+        <p class="text-[1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+          {#if locale === 'en'}
+            To avoid visual collisions, red/amber/green dots are reserved strictly for cognitive focus tiers (<em>Deep Focus</em>, <em>Medium Focus</em>, <em>No Brain</em>) and conflict alerts, while category charts use a curated 8-color non-warning palette alongside 7-day sleep averages.
+          {:else}
+            Per evitare collisioni visive, i pallini rosso/ambra/verde sono riservati esclusivamente ai tre livelli di focus cognitivo (<em>Deep Focus</em>, <em>Medium Focus</em>, <em>No Brain</em>) e agli avvisi di conflitto, mentre i grafici di categoria adottano una palette dedicata a 8 colori non-warning affiancata alle medie del sonno.
+          {/if}
+        </p>
+      </div>
     </div>
   </section>
 
@@ -292,9 +442,9 @@
         </h4>
         <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Built on <strong>Bun</strong> and <strong>Svelte 5</strong> (strict Runes mode), <strong>Tailwind CSS v4</strong>, and <code>shadcn-svelte</code> inset shell. Compile-time type-safe localization across <strong>5 languages</strong> (EN, IT, FR, DE, ES) via <strong>Paraglide JS</strong>.
+            Built on <strong>Bun</strong> and <strong>Svelte 5</strong> (strict Runes mode with <code>$state</code>, <code>$derived</code>, <code>$effect</code>), <strong>Tailwind CSS v4</strong>, and <code>shadcn-svelte</code> inset shell. Compile-time type-safe localization across <strong>5 languages</strong> (EN, IT, FR, DE, ES) via <strong>Paraglide JS</strong> with live switching in Settings.
           {:else}
-            Costruito su <strong>Bun</strong> e <strong>Svelte 5</strong> (Runes rigorose), <strong>Tailwind CSS v4</strong> e shell inset <code>shadcn-svelte</code>. Localizzazione compile-time type-safe in <strong>5 lingue</strong> (EN, IT, FR, DE, ES) con <strong>Paraglide JS</strong>.
+            Costruito su <strong>Bun</strong> e <strong>Svelte 5</strong> (Runes rigorose con <code>$state</code>, <code>$derived</code>, <code>$effect</code>), <strong>Tailwind CSS v4</strong> e shell inset <code>shadcn-svelte</code>. Localizzazione compile-time type-safe in <strong>5 lingue</strong> (EN, IT, FR, DE, ES) con <strong>Paraglide JS</strong> e selettore live in Settings.
           {/if}
         </p>
       </div>
@@ -304,9 +454,9 @@
         </h4>
         <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Stateful PostgreSQL sessions (SHA-256 <code>HttpOnly</code> cookies) and salted <code>scrypt</code> verification via <code>timingSafeEqual</code>. Strict <code>userId</code> scoping, partial unique indexes for concurrent timers, and automatic container-boot migrations.
+            Stateful PostgreSQL sessions (SHA-256 <code>HttpOnly</code> cookies) and salted <code>scrypt</code> verification via <code>timingSafeEqual</code>. Strict <code>userId</code> scoping and foreign-key ownership checks in every service, partial unique indexes for concurrent timers, and automatic migrations on Docker boot.
           {:else}
-            Sessioni stateful PostgreSQL (cookie <code>HttpOnly</code> SHA-256) e <code>scrypt</code> + <code>timingSafeEqual</code>. Isolamento rigoroso per <code>userId</code>, indici parziali unici per timer concorrenti e migrazioni automatiche all'avvio Docker.
+            Sessioni stateful PostgreSQL (cookie <code>HttpOnly</code> SHA-256) e password cifrate con <code>scrypt</code> + <code>timingSafeEqual</code>. Isolamento rigoroso per <code>userId</code> e verifica ownership di ogni foreign key nei service, indici parziali unici per timer concorrenti e migrazioni automatiche all'avvio Docker.
           {/if}
         </p>
       </div>
@@ -316,9 +466,9 @@
         </h4>
         <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Recurrence rules, calendar projections, cascade reflow &amp; parallel-task scheduling (<code>schedule-reorder.ts</code>), overnight day-cycle, and midnight splitting live in zero-dependency TypeScript modules tested by <code>bun test</code>.
+            Recurrence rules, calendar projections, cascade reflow &amp; parallel-task scheduling (<code>schedule-reorder.ts</code>), overnight day-cycle, and midnight splitting live in zero-dependency TypeScript modules verified in milliseconds by <code>bun test</code>.
           {:else}
-            Ricorrenze, proiezioni calendario, reflow a cascata e task paralleli (<code>schedule-reorder.ts</code>), ciclo notturno e splitting a mezzanotte vivono in moduli TypeScript puri testati con <code>bun test</code>.
+            Ricorrenze, proiezioni calendario, reflow a cascata e task paralleli (<code>schedule-reorder.ts</code>), ciclo notturno e splitting a mezzanotte vivono in moduli TypeScript puri verificati in pochi millisecondi da <code>bun test</code>.
           {/if}
         </p>
       </div>
@@ -328,9 +478,9 @@
         </h4>
         <p class="text-[1.02rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
           {#if locale === 'en'}
-            Dual-transport (<code>stdio</code> &amp; Streamable HTTP) <strong>Model Context Protocol (MCP)</strong> server with scoped Personal Access Tokens, paired with the MDsveX documentation site at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
+            Dual-transport (<code>stdio</code> &amp; Streamable HTTP) <strong>Model Context Protocol (MCP)</strong> server with scoped Personal Access Tokens for read, timer, and planning tools, paired with the MDsveX documentation portal at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
           {:else}
-            Server <strong>Model Context Protocol (MCP)</strong> dual-transport (<code>stdio</code> e Streamable HTTP) con Personal Access Token a scope granulari, affiancato dal portale MDsveX su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
+            Server <strong>Model Context Protocol (MCP)</strong> dual-transport (<code>stdio</code> e Streamable HTTP) con Personal Access Token a scope granulari per lettura, timer e pianificazione, affiancato dal portale MDsveX su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
           {/if}
         </p>
       </div>

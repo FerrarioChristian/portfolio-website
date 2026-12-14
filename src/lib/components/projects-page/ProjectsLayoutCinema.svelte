@@ -4,10 +4,12 @@
   import { getLocale, t } from '$lib/i18n/locale.svelte';
 
   let {
-    projects,
+    featuredProjects,
+    secondaryProjects,
     onSelectProject
   }: {
-    projects: Project[];
+    featuredProjects: Project[];
+    secondaryProjects: Project[];
     onSelectProject: (project: Project) => void;
   } = $props();
 
@@ -19,28 +21,22 @@
 </script>
 
 <div class="flex flex-col w-full">
-  {#each projects as project, i}
+  <!-- TIER 1: FEATURED PROJECTS (Full-Width Cinema Showcase) -->
+  {#each featuredProjects as project, i}
     <section
       id={project.slug}
       class="relative lg:snap-start w-full min-h-screen lg:min-h-[100vh] flex items-center justify-center py-12 lg:py-16 px-[5%] lg:px-12"
     >
       <div class="w-full max-w-[82rem] mx-auto flex flex-col gap-6 lg:gap-7">
-        <!-- Top Eyebrow Row -->
-        <div class="flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span class="w-6 h-px bg-gray-300 dark:bg-zinc-700"></span>
-            <span class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-zinc-400">
-              {project.category || 'Featured'}
-            </span>
-          </div>
-          {#if project.highlight}
-            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 border border-gray-200 dark:border-white/10">
-              {t(project.highlight)}
-            </span>
-          {/if}
+        <!-- Clean Minimal Eyebrow (No top-right highlight chip) -->
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="w-6 h-px bg-gray-300 dark:bg-zinc-700"></span>
+          <span class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-zinc-400">
+            {project.category || 'Featured'}
+          </span>
         </div>
 
         <!-- Huge Full-Width 16:9 Visual Stage -->
@@ -71,52 +67,107 @@
           />
         </div>
 
-        <!-- Editorial Metadata Footer (2-Column) -->
+        <!-- Editorial Metadata Footer: Compact Left (4 cols) / Generous Text & Full-Width Buttons Right (8 cols) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start pt-1">
-          <!-- Left: Title + Tech Stack -->
-          <div class="lg:col-span-5 flex flex-col gap-3">
-            <h2 class="text-[2rem] sm:text-[2.6rem] lg:text-[3rem] font-bold text-black dark:text-white leading-none tracking-tight">
+          <!-- Left: Compact Title + Tech Chips -->
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <h2 class="text-[1.85rem] sm:text-[2.2rem] lg:text-[2.45rem] font-bold text-black dark:text-white leading-tight tracking-tight">
               {project.title}
             </h2>
             <div class="flex flex-wrap gap-1.5">
               {#each project.technologies as tech}
-                <span class="px-3 py-0.5 bg-white dark:bg-black text-[0.72rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-[0.68rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
                   {tech}
                 </span>
               {/each}
             </div>
           </div>
 
-          <!-- Right: Description + Actions -->
-          <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- Right: Spacious Description + Full-Width Space-Between Icon Actions -->
+          <div class="lg:col-span-8 flex flex-col gap-5">
             <p class="text-[1.05rem] sm:text-[1.15rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
               {t(project.description)}
             </p>
-            <div class="flex gap-7 flex-wrap text-[1.05rem] items-center">
+            <div class="flex items-center justify-between flex-wrap gap-4 w-full pt-4 border-t border-gray-200/80 dark:border-white/10 text-[0.98rem]">
               <Button
                 variant="text"
                 data-type="internal"
+                class="inline-flex items-center gap-2"
                 onclick={() => onSelectProject(project)}
                 onmouseenter={() => preloadCaseStudy(project.slug)}
               >
-                Case Study
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>Case Study</span>
               </Button>
-              <Button variant="text" href={project.github} target="_blank" data-type="external">
-                GitHub
+
+              <Button
+                variant="text"
+                href={project.github}
+                target="_blank"
+                data-type="external"
+                class="inline-flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span>GitHub</span>
               </Button>
+
               {#if project.demo}
-                <Button variant="text" href={project.demo} target="_blank" data-type="external">
-                  Live Demo
+                <Button
+                  variant="text"
+                  href={project.demo}
+                  target="_blank"
+                  data-type="external"
+                  class="inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                  <span>Live Demo</span>
                 </Button>
               {/if}
+
               {#if project.docs}
-                <Button variant="text" href={project.docs} target="_blank" data-type="external">
-                  {locale === 'it' ? 'Documentazione' : 'Docs'}
+                <Button
+                  variant="text"
+                  href={project.docs}
+                  target="_blank"
+                  data-type="external"
+                  class="inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M10 9H8" />
+                    <path d="M16 13H8" />
+                    <path d="M16 17H8" />
+                  </svg>
+                  <span>{locale === 'it' ? 'Documentazione' : 'Docs'}</span>
                 </Button>
               {/if}
+
               {#if project.report}
-                <Button variant="text" href={project.report} target="_blank" data-type="external">
-                  Read Report
+                <Button
+                  variant="text"
+                  href={project.report}
+                  target="_blank"
+                  data-type="external"
+                  class="inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M12 18v-6" />
+                    <path d="m9 15 3 3 3-3" />
+                  </svg>
+                  <span>Read Report</span>
                 </Button>
               {/if}
             </div>
@@ -125,4 +176,175 @@
       </div>
     </section>
   {/each}
+
+  <!-- TIER 2: SECONDARY PROJECTS (2-Column Paired Showcase) -->
+  {#if secondaryProjects.length > 0}
+    <section
+      id="selected-works"
+      class="relative lg:snap-start w-full py-16 lg:py-24 px-[5%] lg:px-12"
+    >
+      <div class="w-full max-w-[82rem] mx-auto flex flex-col gap-10">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+            {locale === 'it' ? 'Approfondimenti & Case Study' : 'Selected Case Studies'}
+          </span>
+          <h2 class="text-[2rem] sm:text-[2.6rem] font-bold text-black dark:text-white tracking-tight">
+            {locale === 'it' ? 'Altri Progetti Rilevanti' : 'More Featured Works'}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          {#each secondaryProjects as project, idx}
+            <article
+              id={project.slug}
+              class="group flex flex-col rounded-[calc(1.6rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-gray-300 dark:hover:border-white/20"
+            >
+              <!-- 16:9 Card Cover -->
+              <!-- svelte-ignore a11y_click_events_have_key_events -->
+              <div
+                class="interactable cursor-pointer relative w-full aspect-[16/9] overflow-hidden bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-white/10"
+                data-type="inspect"
+                role="button"
+                tabindex="0"
+                onclick={() => onSelectProject(project)}
+                onkeydown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectProject(project);
+                  }
+                }}
+                onmouseenter={() => preloadCaseStudy(project.slug)}
+              >
+                <img
+                  src={project.imageLight}
+                  alt={project.title}
+                  class="w-full h-full object-cover object-top block dark:hidden pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+                <img
+                  src={project.imageDark}
+                  alt={project.title}
+                  class="w-full h-full object-cover object-top hidden dark:block pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 sm:p-8 flex flex-col justify-between flex-1 gap-5">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+                    {String(featuredProjects.length + idx + 1).padStart(2, '0')} · {project.category || 'Project'}
+                  </span>
+
+                  <h3 class="text-[1.5rem] sm:text-[1.75rem] font-bold text-black dark:text-white tracking-tight leading-snug">
+                    {project.title}
+                  </h3>
+
+                  <p class="text-[0.98rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
+                    {t(project.description)}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    {#each project.technologies.slice(0, 5) as tech}
+                      <span class="px-2.5 py-0.5 bg-gray-50 dark:bg-zinc-950 text-[0.68rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                        {tech}
+                      </span>
+                    {/each}
+                    {#if project.technologies.length > 5}
+                      <span class="px-2 py-0.5 text-[0.68rem] font-mono rounded-full text-gray-500 dark:text-zinc-400 border border-gray-200 dark:border-white/10">
+                        +{project.technologies.length - 5}
+                      </span>
+                    {/if}
+                  </div>
+                </div>
+
+                <!-- Full-Width Space-Between Icon Actions -->
+                <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-gray-100 dark:border-white/10 text-[0.92rem]">
+                  <Button
+                    variant="text"
+                    data-type="internal"
+                    class="inline-flex items-center gap-1.5"
+                    onclick={() => onSelectProject(project)}
+                    onmouseenter={() => preloadCaseStudy(project.slug)}
+                  >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    <span>Case Study</span>
+                  </Button>
+
+                  <Button
+                    variant="text"
+                    href={project.github}
+                    target="_blank"
+                    data-type="external"
+                    class="inline-flex items-center gap-1.5"
+                  >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
+                    <span>GitHub</span>
+                  </Button>
+
+                  {#if project.demo}
+                    <Button
+                      variant="text"
+                      href={project.demo}
+                      target="_blank"
+                      data-type="external"
+                      class="inline-flex items-center gap-1.5"
+                    >
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      </svg>
+                      <span>Live Demo</span>
+                    </Button>
+                  {/if}
+
+                  {#if project.docs}
+                    <Button
+                      variant="text"
+                      href={project.docs}
+                      target="_blank"
+                      data-type="external"
+                      class="inline-flex items-center gap-1.5"
+                    >
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M10 9H8" />
+                        <path d="M16 13H8" />
+                        <path d="M16 17H8" />
+                      </svg>
+                      <span>{locale === 'it' ? 'Docs' : 'Docs'}</span>
+                    </Button>
+                  {/if}
+
+                  {#if project.report}
+                    <Button
+                      variant="text"
+                      href={project.report}
+                      target="_blank"
+                      data-type="external"
+                      class="inline-flex items-center gap-1.5"
+                    >
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M12 18v-6" />
+                        <path d="m9 15 3 3 3-3" />
+                      </svg>
+                      <span>Report</span>
+                    </Button>
+                  {/if}
+                </div>
+              </div>
+            </article>
+          {/each}
+        </div>
+      </div>
+    </section>
+  {/if}
 </div>
