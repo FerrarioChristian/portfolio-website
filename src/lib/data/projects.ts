@@ -12,6 +12,7 @@ export interface Project {
   isFeatured: boolean;
   isMinor?: boolean;
   report?: string;
+  docs?: string;
   category?: string;
   highlight?: Localized<string> | string;
   icon?: string;
@@ -38,6 +39,27 @@ export const projects: Project[] = [
       en: 'Polyglot AST Analysis & Unified Graph in Rust'
     },
     report: '/theses/thesis-magistrale.pdf'
+  },
+  {
+    slug: 'diem',
+    title: 'Diem',
+    icon: 'timer',
+    imageLight: '/assets/projects/diem/cover-light.jpg',
+    imageDark: '/assets/projects/diem/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/timetrack',
+    demo: 'https://timetrack.ferraa.it',
+    docs: 'https://diem.ferraa.it',
+    technologies: ['SvelteKit 5', 'TypeScript', 'Bun', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS v4', 'shadcn-svelte', 'MCP'],
+    description: {
+      it: 'Workspace personale di produttività e time tracking multi-utente (evoluzione e rebrand di TimeTrack), riscritto da zero in TypeScript e SvelteKit 5 (Runes). Unisce centro di comando Today, pianificatore serale con reflow e task paralleli, routine cicliche con heatmap, localizzazione in 5 lingue, server MCP per agenti AI e sito di documentazione dedicato.',
+      en: 'Self-hosted, multi-user personal productivity and time-tracking workspace (rebranded evolution of TimeTrack), rewritten from scratch in TypeScript and SvelteKit 5 (Runes). Unifies a real-time Today command center, overnight-aware planner with day reflow and parallel tasks, cyclic routines with heatmaps, 5-language localization, a built-in MCP server, and a dedicated docs site.'
+    },
+    isFeatured: true,
+    category: 'Full-Stack Web',
+    highlight: {
+      it: 'Personal Daily OS in SvelteKit 5, TypeScript & MCP',
+      en: 'Personal Daily OS in SvelteKit 5, TypeScript & MCP'
+    }
   },
   {
     slug: 'sportrack',
@@ -91,15 +113,15 @@ export const projects: Project[] = [
     demo: 'https://timetrack-java.ferraa.it',
     technologies: ['Java', 'Spring Boot', 'Thymeleaf', 'Chart.js'],
     description: {
-      it: 'Versione legacy (v0) di TimeTrack in Java/Spring Boot. Progetto non più mantenuto, sostituito da una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
-      en: 'Legacy (v0) version of TimeTrack built with Java/Spring Boot. No longer maintained and superseded by a brand-new, improved rewrite in TypeScript and SvelteKit 5.'
+      it: 'Versione legacy (v0) in Java/Spring Boot. Progetto non più mantenuto, sostituito da Diem — una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
+      en: 'Legacy (v0) version built with Java/Spring Boot. No longer maintained and superseded by Diem — a brand-new, ground-up rewrite in TypeScript and SvelteKit 5.'
     },
     isFeatured: false,
     isMinor: true,
     category: 'Full-Stack Web (Legacy)',
     highlight: {
-      it: 'Versione Legacy Java/Spring Boot (Sostituita)',
-      en: 'Legacy Java/Spring Boot Version (Superseded)'
+      it: 'Versione Legacy Java/Spring Boot (Sostituita da Diem)',
+      en: 'Legacy Java/Spring Boot Version (Superseded by Diem)'
     }
   },
 
@@ -157,7 +179,8 @@ export const projects: Project[] = [
       it: 'CLI tool ultra-veloce scritto in Go per rilevare ed eliminare componenti orfani o inutilizzati in progetti Svelte e SvelteKit.',
       en: 'A blazing fast CLI tool written in Go to detect unused components in Svelte/SvelteKit projects.'
     },
-    isFeatured: false
+    isFeatured: false,
+    isMinor: true
   },
   {
     slug: 'snake',
@@ -204,8 +227,8 @@ export const projects: Project[] = [
     slug: 'sudoku-solver',
     title: 'Sudoku Solver',
     icon: 'grid_on',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
+    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
+    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/sudoku-solver',
     demo: '',
     technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],

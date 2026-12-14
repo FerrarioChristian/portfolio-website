@@ -129,6 +129,11 @@
                   Live Demo
                 </Button>
               {/if}
+              {#if project.docs}
+                <Button variant="outline" href={project.docs} target="_blank">
+                  {getLocale() === 'it' ? 'Documentazione' : 'Documentation'}
+                </Button>
+              {/if}
               {#if project.report}
                 <Button variant="outline" href={project.report} target="_blank">
                   Read Report
