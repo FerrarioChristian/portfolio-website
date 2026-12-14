@@ -12,23 +12,28 @@
     <div>
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">L'Algoritmo di<br/>Backtracking</h3>
       <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[2rem]">
-        Il motore di risoluzione si basa sulla Depth-First Search (DFS). Invece di calcolare la soluzione in background, il sistema "espone" l'intero albero decisionale.
+        Il motore di risoluzione applica una ricerca deterministica <strong>Depth-First Search (DFS) con Backtracking</strong> sui vincoli di riga, colonna e blocco 3×3, registrando ogni tentativo per renderlo ispezionabile dall'utente.
       </p>
       <div class="flex flex-col gap-[1.5rem]">
         <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
-          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">Navigazione Timeline</h4>
-          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Controlli di riproduzione per fare play o muoversi step-by-step nell'esecuzione.</p>
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">1. Selezione & Verifica Vincoli (<code>isValid</code>)</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Individua la prima cella vuota <code>(r, c)</code> e testa i candidati <code>1..9</code> verificando l'unicità su riga, colonna e riquadro 3×3 (con controllo immediato di fattibilità iniziale).</p>
         </div>
         <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
-          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">Visualizzazione Vicoli Ciechi</h4>
-          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">L'utente osserva l'istante in cui l'algoritmo annulla una mossa ed effettua il backtracking.</p>
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">2. Snapshot & Navigazione Timeline</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Ogni assegnazione e successivo vicolo cieco (<code>backtrack</code>) viene salvato in memoria (<code>saveCurrentStep</code>), permettendo riproduzione automatica o stepping bidirezionale <strong>Next / Previous</strong> senza ricalcoli.</p>
+        </div>
+        <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">3. Griglia 9×9 con Delegate Custom</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Un <code>QStyledItemDelegate</code> dedicato (<code>SudokuDelegate</code>) gestisce i bordi dei blocchi 3×3, l'input validato delle cifre e l'evidenziazione dinamica delle celle attive.</p>
         </div>
       </div>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/5] flex items-center justify-center p-[2rem]">
-      <!-- Sostituisci questo div con una img -->
-      <span class="text-gray-400 font-medium">Immagine della GUI Qt</span>
-    </div>
+    <img
+      src="/assets/projects/sudoku-solver/backtracking-flowchart.png"
+      alt="Diagramma di flusso dell'algoritmo di Backtracking DFS su griglia 9x9"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] mt-[2rem]">

@@ -5,7 +5,7 @@
   import Button from '$lib/components/Button.svelte';
   import AcademicDetailModal from '$lib/components/AcademicDetailModal.svelte';
   import { academicDegrees } from '$lib/data/academic';
-  import { workExperiences, educationMilestones, personalInterests } from '$lib/data/about';
+  import { workExperiences, educationMilestones } from '$lib/data/about';
   import { getLocale, t } from '$lib/i18n/locale.svelte';
 
   let locale = $derived(getLocale());
@@ -142,7 +142,7 @@
   >
     <div class="w-full max-w-340 mx-auto flex flex-col">
       
-      <!-- Top Navigation Row: Back to Home & Anchor Tabs -->
+      <!-- Top Navigation Row: Back to Home & Link to About -->
       <div class="flex items-center justify-between w-full mb-6 sm:mb-8 shrink-0">
         <a
           href="/"
@@ -153,21 +153,14 @@
           <span class="group-hover:underline group-hover:decoration-gray-300 underline-offset-[0.35rem]">{locale === 'it' ? 'Torna alla Home' : 'Back to Home'}</span>
         </a>
 
-        <!-- Anchor Navigation Tabs -->
-        <nav class="flex items-center gap-1.5 sm:gap-2">
-          <button
-            onclick={() => scrollToSection('timeline')}
-            class="interactable px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black transition-all"
-          >
-            {locale === 'it' ? 'Timeline' : 'Timeline'}
-          </button>
-          <button
-            onclick={() => scrollToSection('interests')}
-            class="interactable px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-gray-200 dark:border-white/10 bg-white dark:bg-black text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/30 transition-all"
-          >
-            {locale === 'it' ? 'Interessi & Setup' : 'Interests'}
-          </button>
-        </nav>
+        <a
+          href="/about"
+          data-sveltekit-preload-data="hover"
+          class="group interactable inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-gray-200 dark:border-white/10 bg-white dark:bg-black text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/30 transition-all"
+        >
+          <span>{locale === 'it' ? 'Interessi & Setup' : 'Interests & Setup'}</span>
+          <span class="material-symbols-rounded text-sm transition-transform duration-200 group-hover:translate-x-0.5 pointer-events-none">arrow_forward</span>
+        </a>
       </div>
 
       <!-- Section Title & Statement Header -->
@@ -457,87 +450,24 @@
         </div>
       </div>
 
-    </div>
-  </section>
-
-
-  <!-- ================================================================= -->
-  <!-- SECTION 2: INTERESSI PERSONALI & SETUP (Spacious, Generous Scale)  -->
-  <!-- ================================================================= -->
-  <section
-    id="interests"
-    class="relative w-full pt-12 sm:pt-16 pb-12 sm:pb-16 px-[5%] lg:px-[8rem] box-border bg-white dark:bg-black"
-  >
-    <div class="w-full max-w-[85rem] mx-auto flex flex-col">
-      
-      <!-- Section Header -->
-      <div class="text-left mb-8 sm:mb-12">
-        <p class="font-semibold text-xs sm:text-sm font-mono tracking-wider text-gray-500 dark:text-zinc-400 uppercase mb-2">
-          {locale === 'it' ? '02 • Passioni & Setup' : '02 • Passions & Setup'}
-        </p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black dark:text-white tracking-tight leading-tight mb-3">
-          {locale === 'it' ? 'Interessi Personali, Home Lab & Workflow' : 'Personal Interests, Home Lab & Workflow'}
-        </h2>
-        <p class="text-base sm:text-lg text-[var(--color-brand-gray)] dark:text-gray-300 font-light max-w-3xl leading-relaxed">
-          {locale === 'it'
-            ? 'Cosa faccio quando non studio o lavoro: i progetti hardware, l’home lab, il workflow su terminale e le passioni nel tempo libero.'
-            : 'What I build outside work and university: self-hosted servers, terminal workflows, sim racing hardware, and competitive gaming.'}
-        </p>
-      </div>
-
-      <!-- 4 Cards Grid (Airy, Generous Padding & Typography) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch mb-12 sm:mb-16">
-        {#each personalInterests as item}
-          <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm flex flex-col justify-between transition-all duration-300 hover:border-gray-400 dark:hover:border-white/30">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
-                  <span class="material-symbols-rounded text-xl">{item.icon}</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10">
-                  {t(item.tag)}
-                </span>
-              </div>
-
-              <h3 class="text-lg sm:text-xl font-bold text-black dark:text-white leading-tight mb-1">
-                {t(item.title)}
-              </h3>
-              <p class="text-xs font-mono text-gray-500 dark:text-zinc-400 mb-3">
-                {t(item.category)}
-              </p>
-
-              <p class="text-sm text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-4">
-                {t(item.summary)}
-              </p>
-            </div>
-
-            <!-- Tech Pills -->
-            <div class="mt-auto pt-3 flex flex-wrap gap-1.5">
-              {#each item.pills as pill}
-                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-xs font-mono font-medium rounded-full text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10">
-                  {pill}
-                </span>
-              {/each}
-            </div>
-          </div>
-        {/each}
-      </div>
-
       <!-- Bottom Call-to-Action Card -->
-      <div class="p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-gray-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+      <div class="mt-16 sm:mt-20 p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-gray-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
         <div>
           <h4 class="text-lg sm:text-xl font-bold text-black dark:text-white leading-snug mb-1">
-            {locale === 'it' ? 'Vuoi esplorare tutti i progetti o metterti in contatto?' : 'Want to explore all projects or get in touch?'}
+            {locale === 'it' ? 'Vuoi scoprire i progetti o il mio setup personale?' : 'Want to explore projects or my personal setup?'}
           </h4>
           <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 font-light">
             {locale === 'it'
-              ? 'Consulta i progetti software con architetture dettagliate oppure scrivimi per nuove opportunità.'
-              : 'Browse software projects with detailed architectures or reach out for new opportunities.'}
+              ? 'Consulta i progetti software, il mio workflow Neovim/Homelab su About, oppure scrivimi.'
+              : 'Browse software projects, my Neovim/Homelab setup on About, or get in touch.'}
           </p>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
           <Button variant="filled" href="/projects" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
             {locale === 'it' ? 'I Miei Progetti' : 'Explore Projects'}
+          </Button>
+          <Button variant="outline" href="/about" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
+            {locale === 'it' ? 'About & Setup' : 'About & Setup'}
           </Button>
           <Button variant="outline" href="/#contact" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
             {locale === 'it' ? 'Contattami' : 'Get in Touch'}

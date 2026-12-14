@@ -95,14 +95,14 @@
     </div>
 
     <!-- Right: Quick Project Index (5 cols - Compact & Clean) -->
-    <div class="lg:col-span-5 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(2rem*var(--brm))] corner-squircle p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left">
+    <div class="lg:col-span-5 bg-white dark:bg-black dark:border-white/10 rounded-[calc(2rem*var(--brm))] corner-squircle p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left">
       <div>
         <div class="flex items-center justify-between mb-3.5">
-          <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-gray-600 dark:text-zinc-300 font-semibold">
-            <span class="material-symbols-rounded text-sm">list_alt</span>
+          <div class="flex items-center gap-2 uppercase tracking-wider">
+            <span class="material-symbols-rounded">list_alt</span>
             <span>{locale === 'it' ? 'Indice Rapido Progetti' : 'Quick Project Index'}</span>
           </div>
-          <span class="text-xs text-gray-400 dark:text-zinc-500 font-medium">
+          <span class="text-sm text-gray-400 dark:text-zinc-500 font-medium">
             {mainProjects.length} {locale === 'it' ? 'Progetti' : 'Projects'}{minorProjects.length > 0 ? ' + Lab' : ''}
           </span>
         </div>
@@ -112,13 +112,13 @@
           {#each projectsIndex as project}
             <a
               href={`#${project.slug}`}
-              class="interactable group py-1.5 sm:py-2 px-3 rounded-[calc(1rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30 transition-colors duration-200 flex items-center justify-between cursor-pointer block"
+              class="interactable group py-1.5 sm:py-2 px-3 rounded-[calc(1rem*var(--brm))] corner-squircle bg-white dark:bg-black transition-colors duration-200 hover:bg-black dark:hover:bg-white flex items-center justify-between cursor-pointer"
               data-type="internal"
               onclick={(e) => { e.preventDefault(); jumpTo(project.slug); }}
             >
               <div class="flex items-center gap-2.5 min-w-0">
                 {#if project.slug === 'omnideps'}
-                  <svg class="w-[18px] h-[18px] text-gray-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="w-[18px] h-[18px] text-gray-400 dark:text-zinc-500 group-hover:text-white dark:group-hover:text-black transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="18" cy="5" r="3" />
                     <circle cx="6" cy="12" r="3" />
                     <circle cx="18" cy="19" r="3" />
@@ -126,20 +126,20 @@
                     <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
                   </svg>
                 {:else}
-                  <span class="material-symbols-rounded text-lg text-gray-400 dark:text-zinc-500 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0">
+                  <span class="material-symbols-rounded text-lg text-gray-400 dark:text-zinc-500 group-hover:text-white dark:group-hover:text-black transition-colors shrink-0">
                     {project.icon}
                   </span>
                 {/if}
                 <div class="min-w-0">
-                  <p class="text-xs sm:text-sm font-semibold text-black dark:text-white truncate">
+                  <p class="text-xs sm:text-sm font-semibold text-black dark:text-white group-hover:text-white dark:group-hover:text-black truncate">
                     {project.name}
                   </p>
-                  <p class="text-xs text-gray-500 dark:text-zinc-400 truncate">
+                  <p class="text-xs text-gray-500 dark:text-zinc-400 dark:group-hover:text-black/80 group-hover:text-white/80 truncate">
                     {project.tech}
                   </p>
                 </div>
               </div>
-              <span class="material-symbols-rounded text-sm text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors shrink-0 ml-2">
+              <span class="material-symbols-rounded text-sm text-gray-400 group-hover:text-white dark:group-hover:text-black transition-colors shrink-0 ml-2">
                 arrow_forward
               </span>
             </a>

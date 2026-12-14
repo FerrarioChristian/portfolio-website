@@ -12,22 +12,28 @@
     <div>
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">The Backtracking<br/>Search Algorithm</h3>
       <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[2rem]">
-        The solver engine implements Depth-First Search (DFS) with constraint satisfaction. Instead of computing solutions in an opaque background thread, the interface exposes the entire decision traversal tree step-by-step.
+        The solver engine runs a deterministic <strong>Depth-First Search (DFS) Backtracking</strong> algorithm over row, column, and 3×3 sub-grid constraints, capturing every trial so the user can inspect the full search trajectory.
       </p>
       <div class="flex flex-col gap-[1.5rem]">
         <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
-          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">Timeline Playback Controls</h4>
-          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Fine-grained speed controls to play, pause, or step forward incrementally through individual branch decisions.</p>
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">1. Cell Selection & Constraint Check (<code>isValid</code>)</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Finds the first empty cell <code>(r, c)</code> and tests candidate digits <code>1..9</code> against row, column, and 3×3 box uniqueness, with instant initial feasibility validation.</p>
         </div>
         <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
-          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">Dead-End Visualization</h4>
-          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">The user visually tracks the precise instant an invalid number triggers backtracking and tree unwinding.</p>
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">2. History Snapshots & Timeline Scrubbing</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">Every placement and dead-end backtrack is recorded in memory (<code>saveCurrentStep</code>), enabling automated playback as well as bidirectional <strong>Next / Previous</strong> stepping without recomputation.</p>
+        </div>
+        <div class="border-l-2 border-gray-200 dark:border-gray-800 pl-[1.5rem]">
+          <h4 class="text-[1.1rem] font-bold dark:text-white mb-[0.2rem]">3. Custom 9×9 Grid Delegation</h4>
+          <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">A custom <code>QStyledItemDelegate</code> (<code>SudokuDelegate</code>) renders distinct 3×3 block borders, validates digit entry, and highlights active candidate cells.</p>
         </div>
       </div>
     </div>
-    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] aspect-[4/5] flex items-center justify-center p-[2rem]">
-      <span class="text-gray-400 font-medium">Qt GUI Showcase</span>
-    </div>
+    <img
+      src="/assets/projects/sudoku-solver/backtracking-flowchart.png"
+      alt="DFS Backtracking algorithm flowchart on 9x9 Sudoku grid"
+      class="w-full h-auto object-cover rounded-[2rem]"
+    />
   </section>
 
   <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] mt-[2rem]">

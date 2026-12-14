@@ -9,7 +9,8 @@
   }
 
   let isProjectsPage = $derived($page.url.pathname.startsWith('/projects'));
-  let isExperiencePage = $derived($page.url.pathname.startsWith('/experience') || $page.url.pathname.startsWith('/about'));
+  let isExperiencePage = $derived($page.url.pathname.startsWith('/experience'));
+  let isAboutPage = $derived($page.url.pathname.startsWith('/about'));
 </script>
 
 <!-- DESKTOP NAV -->
@@ -22,19 +23,13 @@
     {:else if isExperiencePage}
       <span class="text-gray-400 dark:text-zinc-600 font-light text-xl select-none">/</span>
       <span class="text-[1.5rem] text-gray-500 dark:text-gray-400">experience</span>
+    {:else if isAboutPage}
+      <span class="text-gray-400 dark:text-zinc-600 font-light text-xl select-none">/</span>
+      <span class="text-[1.5rem] text-gray-500 dark:text-gray-400">about</span>
     {/if}
   </div>
   <div class="flex items-center gap-6 lg:gap-8">
     <ul class="flex gap-8 list-none text-[1.5rem]">
-      <li>
-        <a
-          data-sveltekit-preload-data="hover"
-          href="/#about"
-          class="interactable text-black dark:text-white no-underline hover:text-gray-500 dark:hover:text-gray-300 hover:underline hover:decoration-gray-300 underline-offset-[1rem] transition-all duration-300"
-        >
-          About
-        </a>
-      </li>
       <li>
         <a
           data-sveltekit-preload-data="hover"
@@ -53,6 +48,15 @@
           Projects
         </a>
       </li>
+      <li>
+        <a
+          data-sveltekit-preload-data="hover"
+          href="/about"
+          class="interactable text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 underline-offset-[1rem] transition-all duration-300 {isAboutPage ? 'underline decoration-black dark:decoration-white hover:decoration-gray-300' : 'no-underline hover:underline hover:decoration-gray-300'}"
+        >
+          About
+        </a>
+      </li>
       <li><a data-sveltekit-preload-data="hover" href="/#contact" class="interactable text-black dark:text-white no-underline hover:text-gray-500 dark:hover:text-gray-300 hover:underline hover:decoration-gray-300 underline-offset-[1rem] transition-all duration-300">Contact</a></li>
     </ul>
     <LanguageToggle />
@@ -69,6 +73,9 @@
     {:else if isExperiencePage}
       <span class="text-gray-400 dark:text-zinc-600 font-light text-[1.3rem] select-none">/</span>
       <span class="text-[1.2rem] text-gray-500 dark:text-gray-400">experience</span>
+    {:else if isAboutPage}
+      <span class="text-gray-400 dark:text-zinc-600 font-light text-[1.3rem] select-none">/</span>
+      <span class="text-[1.2rem] text-gray-500 dark:text-gray-400">about</span>
     {/if}
   </div>
   <div class="relative inline-block z-40">
@@ -83,16 +90,6 @@
     </button>
     <div class="absolute top-full right-0 mt-2 bg-white dark:bg-black rounded-2xl w-max overflow-hidden transition-all duration-300 ease-in-out {isMenuOpen ? 'max-h-[380px] border border-gray-200 dark:border-white/10 shadow-xl opacity-100 pointer-events-auto' : 'max-h-0 border-0 shadow-none opacity-0 pointer-events-none'}">
       <ul class="list-none p-0 m-0">
-        <li>
-          <a
-            data-sveltekit-preload-data="hover"
-            href="/#about"
-            onclick={toggleMenu}
-            class="block p-[10px] text-center text-[1.5rem] text-black dark:text-white no-underline transition-all duration-300 hover:text-gray-500 dark:hover:text-gray-300"
-          >
-            About
-          </a>
-        </li>
         <li>
           <a
             data-sveltekit-preload-data="hover"
@@ -111,6 +108,16 @@
             class="block p-[10px] text-center text-[1.5rem] text-black dark:text-white transition-all duration-300 hover:text-gray-500 dark:hover:text-gray-300 {isProjectsPage ? 'underline underline-offset-[0.5rem]' : 'no-underline'}"
           >
             Projects
+          </a>
+        </li>
+        <li>
+          <a
+            data-sveltekit-preload-data="hover"
+            href="/about"
+            onclick={toggleMenu}
+            class="block p-[10px] text-center text-[1.5rem] text-black dark:text-white transition-all duration-300 hover:text-gray-500 dark:hover:text-gray-300 {isAboutPage ? 'underline underline-offset-[0.5rem]' : 'no-underline'}"
+          >
+            About
           </a>
         </li>
         <li><a data-sveltekit-preload-data="hover" href="/#contact" onclick={toggleMenu} class="block p-[10px] text-center text-[1.5rem] text-black dark:text-white no-underline transition-all duration-300 hover:text-gray-500 dark:hover:text-gray-300">Contact</a></li>
