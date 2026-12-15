@@ -168,19 +168,24 @@ export const projects: Project[] = [
   },
   {
     slug: 'svelte-unused-components',
-    title: 'Svelte Unused Components',
+    title: 'Svelte Unused Components (suc)',
     icon: 'terminal',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
+    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
+    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/svelte-unused-components',
     demo: '',
-    technologies: ['Go', 'AST Parsing', 'CLI', 'Concurrency'],
+    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
     description: {
-      it: 'CLI tool ultra-veloce scritto in Go per rilevare ed eliminare componenti orfani o inutilizzati in progetti Svelte e SvelteKit.',
-      en: 'A blazing fast CLI tool written in Go to detect unused components in Svelte/SvelteKit projects.'
+      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
+      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
     },
-    isFeatured: false,
-    isMinor: true
+    isFeatured: true,
+    isMinor: false,
+    category: 'Developer Tooling',
+    highlight: {
+      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
+      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
+    }
   },
   {
     slug: 'snake',
