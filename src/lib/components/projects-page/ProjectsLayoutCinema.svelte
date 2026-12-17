@@ -35,7 +35,7 @@
       id={project.slug}
       class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
     >
-      <div class="w-full max-w-[92rem] mx-auto flex flex-col gap-3.5 lg:gap-4">
+      <div class="w-full max-w-368 mx-auto flex flex-col gap-3.5 lg:gap-4">
         <!-- Clean Minimal Eyebrow (No top-right highlight chip) -->
         <div class="flex items-center justify-center gap-3">
           <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
@@ -50,7 +50,7 @@
         <!-- Exact 16:9 Visual Stage (width constrained by 62vh so 16:9 is NEVER cropped) -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div
-          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(62vh*16/9))] mx-auto aspect-[16/9] overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-400 dark:border-white/10 bg-gray-50 dark:bg-zinc-950"
+          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(64vh*16/9))] mx-auto aspect-video overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-400 dark:border-white/10 bg-gray-50 dark:bg-zinc-950"
           data-type="inspect"
           role="button"
           tabindex="0"
@@ -96,7 +96,7 @@
             <p class="text-[1rem] sm:text-[1.08rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
               {t(project.description)}
             </p>
-            <div class="flex items-center justify-between flex-wrap gap-4 w-full pt-2 dark:border-white/10 text-[0.95rem]">
+            <div class="flex items-center flex-wrap gap-8 w-full pt-2 dark:border-white/10 text-[0.95rem]">
               <Button
                 variant="text"
                 data-type="internal"
@@ -271,7 +271,7 @@
                 </div>
 
                 <!-- Full-Width Space-Between Icon Actions -->
-                <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-gray-100 dark:border-white/10 text-[0.88rem]">
+                <div class="flex items-center justify-between flex-wrap gap-3 pt-3">
                   <Button
                     variant="text"
                     data-type="internal"

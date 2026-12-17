@@ -188,14 +188,14 @@
             <!-- Milestone Row -->
             <div class="relative flex flex-col md:flex-row items-center w-full">
               
-              <!-- Mobile Spine Node -->
-              <div class="md:hidden absolute left-1 sm:left-3 top-6 w-7 h-7 rounded-full bg-white dark:bg-black border-2 border-black dark:border-white flex items-center justify-center z-10 shadow-sm">
-                <span class="material-symbols-rounded text-sm text-black dark:text-white">{item.icon}</span>
+              <!-- Mobile Spine Node (No circle, larger icon) -->
+              <div class="md:hidden absolute left-1 sm:left-2.5 top-5 flex items-center justify-center z-10 bg-white dark:bg-black py-1">
+                <span class="material-symbols-rounded text-2xl text-black dark:text-white leading-none">{item.icon}</span>
               </div>
 
-              <!-- Desktop Center Spine Node -->
-              <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-10 items-center justify-center z-10 w-12 h-12 rounded-full bg-white dark:bg-black border-2 border-black dark:border-white shadow-sm">
-                <span class="material-symbols-rounded text-xl text-black dark:text-white">{item.icon}</span>
+              <!-- Desktop Center Spine Node (No circle, larger icon) -->
+              <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-9 items-center justify-center z-10 bg-white dark:bg-black py-1.5 px-1">
+                <span class="material-symbols-rounded text-[1.85rem] text-black dark:text-white leading-none">{item.icon}</span>
               </div>
 
               {#if i % 2 === 0}

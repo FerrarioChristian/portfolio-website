@@ -133,13 +133,11 @@
         <div class="space-y-2.5 sm:space-y-3">
           {#each milestones as m}
             <div class="flex items-start gap-3 sm:gap-4 group">
-              <!-- Geometric Node Column -->
-              <div class="relative z-10 w-10 sm:w-11 flex justify-center shrink-0 pt-1.5 sm:pt-2">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-black border-2 border-black dark:border-white flex items-center justify-center shadow-sm">
-                  <span class="material-symbols-rounded text-sm sm:text-base text-black dark:text-white">
-                    {m.icon}
-                  </span>
-                </div>
+              <!-- Geometric Node Column (No circle, larger icon with spine mask) -->
+              <div class="relative z-10 w-10 sm:w-11 flex justify-center shrink-0 pt-2 sm:pt-2.5">
+                <span class="material-symbols-rounded text-2xl sm:text-3xl text-black dark:text-white bg-white dark:bg-black py-1 leading-none">
+                  {m.icon}
+                </span>
               </div>
 
               <!-- Content Card (Interactive inspect modal on click for university degrees) -->

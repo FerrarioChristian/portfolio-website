@@ -12,7 +12,6 @@
     'jpeg-converter',
     'sportrack',
     'assettocorsa-rpm-led',
-    'iterative-linear-solver',
     'iot-lab-course'
   ];
   const spotlightProjects = spotlightSlugs
