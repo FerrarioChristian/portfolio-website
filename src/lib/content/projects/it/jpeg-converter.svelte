@@ -10,6 +10,8 @@
     </p>
   </section>
 
+
+
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img src="/assets/projects/jpeg-converter/dct-basis.png" alt="Basi ortogonali 2D DCT 8x8" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
@@ -80,6 +82,11 @@
         Nella vista standard affiancata 50/50, un click su ciascuna immagine ne attiva l'espansione a pieno spazio (Fullscreen Image Toggle) per una comoda ispezione a risoluzione nativa, ottimizzando al massimo lo spazio visivo a disposizione.
       </p>
     </div>
+  </section>
+
+    <!-- UI OVERVIEW -->
+  <section class="px-[5%] lg:px-0">
+    <img src="/assets/projects/jpeg-converter/cover.png" alt="Interfaccia completa di DCT Image Compressor" class="w-full h-auto object-cover rounded-[2rem] shadow-2xl border border-gray-200 dark:border-white/10" />
   </section>
 
   <!-- BOX FINALE: SOTTO IL COFANO -->

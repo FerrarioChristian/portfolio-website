@@ -35,7 +35,7 @@
   ];
 </script>
 
-<div class="w-full max-w-[92rem] mx-auto flex flex-col justify-between pt-1 pb-4">
+<div class="w-full max-w-368 m-auto flex flex-col justify-between pt-1 pb-4">
   <div class="flex items-center justify-between w-full mb-3 sm:mb-4">
     <a
       href="/"
