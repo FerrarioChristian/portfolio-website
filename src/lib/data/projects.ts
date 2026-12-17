@@ -86,8 +86,8 @@ export const projects: Project[] = [
     slug: 'jpeg-converter',
     title: 'DCT Image Compressor',
     icon: 'compress',
-    imageLight: '/assets/projects/jpeg-converter/cover.png',
-    imageDark: '/assets/projects/jpeg-converter/cover.png',
+    imageLight: '/assets/projects/jpeg-converter/cover.jpg',
+    imageDark: '/assets/projects/jpeg-converter/cover.jpg',
     github: 'https://github.com/FerrarioChristian/jpeg-converter',
     demo: '',
     technologies: ['Python', 'NumPy', 'SciPy', 'CustomTkinter', 'Image Processing'],
@@ -104,28 +104,6 @@ export const projects: Project[] = [
     report: '/reports/jpeg-converter.pdf'
   },
   {
-    slug: 'timetrack-v0',
-    title: 'TimeTrack v0',
-    icon: 'schedule',
-    imageLight: '/assets/projects/timetrack/cover.jpg',
-    imageDark: '/assets/projects/timetrack/cover.jpg',
-    github: 'https://github.com/FerrarioChristian/timetrack-v0',
-    demo: 'https://timetrack-java.ferraa.it',
-    technologies: ['Java', 'Spring Boot', 'Thymeleaf', 'Chart.js'],
-    description: {
-      it: 'Versione legacy (v0) in Java/Spring Boot. Progetto non più mantenuto, sostituito da Diem — una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
-      en: 'Legacy (v0) version built with Java/Spring Boot. No longer maintained and superseded by Diem — a brand-new, ground-up rewrite in TypeScript and SvelteKit 5.'
-    },
-    isFeatured: false,
-    isMinor: false,
-    category: 'Full-Stack Web (Legacy)',
-    highlight: {
-      it: 'Versione Legacy Java/Spring Boot (Sostituita da Diem)',
-      en: 'Legacy Java/Spring Boot Version (Superseded by Diem)'
-    }
-  },
-
-  {
     slug: 'assettocorsa-rpm-led',
     title: 'Assetto Corsa RPM LEDs',
     icon: 'speed',
@@ -133,73 +111,37 @@ export const projects: Project[] = [
     imageDark: '/assets/projects/assetto-corsa/cover.jpg',
     github: 'https://github.com/FerrarioChristian/AssettoCorsaRPM-LED',
     demo: '',
-    technologies: ['Rust', 'ESP32', 'WLED', 'UDP', 'Shared Memory'],
+    technologies: ['Rust', 'ESP32', 'WLED', 'UDP / HTTP', 'egui', 'mDNS', 'Shared Memory'],
     description: {
-      it: 'Client di telemetria ad alte prestazioni in Rust che sincronizza i giri motore di Assetto Corsa con una matrice LED controllata da ESP32 via WLED.',
-      en: 'A high-performance Rust telemetry client that syncs Assetto Corsa engine RPMs with an ESP32-powered LED matrix via WLED.'
+      it: 'Applicazione Rust (CLI + GUI nativa in egui) che legge in tempo reale la Shared Memory di Assetto Corsa, rileva automaticamente il limitatore di ogni auto e pilota strisce LED ESP32/WLED via UDP con barre progressive F1/GT3, isteresi anti-sfarfallio e auto-discovery mDNS.',
+      en: 'Modular Rust application (CLI + native egui GUI) that reads Assetto Corsa Windows Shared Memory in real time, auto-detects each car’s rev limiter, and drives ESP32/WLED LED strips over UDP with F1/GT3 progressive bars, anti-flicker hysteresis, and mDNS auto-discovery.'
     },
     isFeatured: true,
     category: 'Systems & Embedded',
     highlight: {
-      it: 'Telemetria Real-Time con Rust ed ESP32',
-      en: 'Real-Time Rust & ESP32 Telemetry'
+      it: 'Telemetria Rust, GUI Nativa & WLED ESP32',
+      en: 'Real-Time Rust Telemetry, Native GUI & ESP32 WLED'
     }
-  },
-  {
-    slug: 'iterative-linear-solver',
-    title: 'Sparse Iterative Solvers',
-    icon: 'functions',
-    imageLight: '/assets/projects/iterative-linear-solver/cover-light.jpg',
-    imageDark: '/assets/projects/iterative-linear-solver/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/iterative-linear-solver',
-    demo: '',
-    technologies: ['Python', 'SciPy', 'NumPy', 'Matplotlib', 'Scientific Computing'],
-    description: {
-      it: 'Libreria Python per la risoluzione di sistemi lineari sparsi su larga scala tramite metodi iterativi (Jacobi, Gauss-Seidel, Gradiente Coniugato).',
-      en: 'Python library for solving large-scale sparse linear systems using iterative methods (Jacobi, Gauss-Seidel, Conjugate Gradient).'
-    },
-    isFeatured: true,
-    category: 'Scientific Computing',
-    highlight: {
-      it: 'Metodi Iterativi su Matrici Sparse',
-      en: 'Sparse Matrix Iterative Solvers'
-    },
-    report: '/reports/iterative-linear-solver.pdf'
   },
   {
     slug: 'svelte-unused-components',
     title: 'Svelte Unused Components',
     icon: 'terminal',
-    imageLight: '/assets/project-wip.jpg',
-    imageDark: '/assets/project-wip-dark.jpg',
+    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
+    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
     github: 'https://github.com/FerrarioChristian/svelte-unused-components',
     demo: '',
-    technologies: ['Go', 'AST Parsing', 'CLI', 'Concurrency'],
+    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
     description: {
-      it: 'CLI tool ultra-veloce scritto in Go per rilevare ed eliminare componenti orfani o inutilizzati in progetti Svelte e SvelteKit.',
-      en: 'A blazing fast CLI tool written in Go to detect unused components in Svelte/SvelteKit projects.'
-    },
-    isFeatured: false,
-    isMinor: true
-  },
-  {
-    slug: 'snake',
-    title: 'Snakey',
-    icon: 'sports_esports',
-    imageLight: '/assets/projects/snakey/cover-light.jpg',
-    imageDark: '/assets/projects/snakey/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/snakey2-with-pipeline',
-    demo: 'https://snakey.ferraa.it',
-    technologies: ['Node.js', 'Socket.io', 'React', 'Docker', 'Nginx', 'GitHub Actions', 'Vitest'],
-    description: {
-      it: 'Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata per il deployment.',
-      en: 'Real-time 1v1 multiplayer platform featuring server-authoritative state, room matchmaking, spectator mode, and automated CI/CD pipeline for the deployment.'
+      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
+      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
     },
     isFeatured: true,
-    category: 'Full-Stack & DevOps',
+    isMinor: false,
+    category: 'Developer Tooling',
     highlight: {
-      it: 'Multiplayer Real-Time & Pipeline CI/CD',
-      en: 'Real-Time Multiplayer & CI/CD Pipeline'
+      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
+      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
     }
   },
   {
@@ -224,42 +166,6 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: 'sudoku-solver',
-    title: 'Sudoku Solver',
-    icon: 'grid_on',
-    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
-    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/sudoku-solver',
-    demo: '',
-    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
-    description: {
-      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
-      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
-    },
-    isFeatured: false,
-    category: 'Algorithms & GUI'
-  },
-
-
-  {
-    slug: 'large-scale',
-    title: 'E-Commerce Data Warehouse',
-    icon: 'database',
-    imageLight: '/assets/projects/large-scale/cover-light.jpg',
-    imageDark: '/assets/projects/large-scale/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/large-scale',
-    demo: '',
-    report: '/reports/large-scale.pdf',
-    technologies: ['DuckDB', 'dbt', 'SQL', 'PostgreSQL', 'ELT', 'Tableau'],
-    description: {
-      it: 'Pipeline ELT end-to-end e Data Warehouse (Star Schema) progettato con DuckDB e dbt per analizzare vendite e-commerce multi-canale.',
-      en: 'End-to-end ELT pipeline and Data Warehouse (Star Schema) built to analyze multi-channel e-commerce sales.'
-    },
-    isMinor: false,
-    isFeatured: false,
-    category: 'Data Engineering'
-  },
-  {
     slug: 'machine-learning',
     title: 'Machine Learning Models Evaluation',
     icon: 'psychology',
@@ -280,6 +186,104 @@ export const projects: Project[] = [
       en: 'Comparative Benchmark & Fairness Audit'
     }
   },
+
+  {
+    slug: 'snake',
+    title: 'Snakey',
+    icon: 'sports_esports',
+    imageLight: '/assets/projects/snakey/cover-light.jpg',
+    imageDark: '/assets/projects/snakey/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/snakey2-with-pipeline',
+    demo: 'https://snakey.ferraa.it',
+    technologies: ['Node.js', 'Socket.io', 'React', 'Docker', 'Nginx', 'GitHub Actions', 'Vitest'],
+    description: {
+      it: 'Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata per il deployment.',
+      en: 'Real-time 1v1 multiplayer platform featuring server-authoritative state, room matchmaking, spectator mode, and automated CI/CD pipeline for the deployment.'
+    },
+    isFeatured: false,
+    category: 'Full-Stack & DevOps',
+    highlight: {
+      it: 'Multiplayer Real-Time & Pipeline CI/CD',
+      en: 'Real-Time Multiplayer & CI/CD Pipeline'
+    }
+  },
+  {
+    slug: 'sudoku-solver',
+    title: 'Sudoku Solver',
+    icon: 'grid_on',
+    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
+    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/sudoku-solver',
+    demo: '',
+    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
+    description: {
+      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
+      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
+    },
+    isFeatured: false,
+    category: 'Algorithms & GUI'
+  },
+  {
+    slug: 'timetrack-v0',
+    title: 'TimeTrack v0',
+    icon: 'schedule',
+    imageLight: '/assets/projects/timetrack/cover.jpg',
+    imageDark: '/assets/projects/timetrack/cover.jpg',
+    github: 'https://github.com/FerrarioChristian/timetrack-v0',
+    demo: 'https://timetrack-java.ferraa.it',
+    technologies: ['Java', 'Spring Boot', 'Thymeleaf', 'Chart.js'],
+    description: {
+      it: 'Versione legacy (v0) in Java/Spring Boot. Progetto non più mantenuto, sostituito da Diem — una nuova versione riscritta da zero in TypeScript e SvelteKit 5.',
+      en: 'Legacy (v0) version built with Java/Spring Boot. No longer maintained and superseded by Diem — a brand-new, ground-up rewrite in TypeScript and SvelteKit 5.'
+    },
+    isFeatured: false,
+    isMinor: false,
+    category: 'Full-Stack Web (Legacy)',
+    highlight: {
+      it: 'Versione Legacy Java/Spring Boot (Sostituita da Diem)',
+      en: 'Legacy Java/Spring Boot Version (Superseded by Diem)'
+    }
+  },
+  {
+    slug: 'iterative-linear-solver',
+    title: 'Sparse Iterative Solvers',
+    icon: 'functions',
+    imageLight: '/assets/projects/iterative-linear-solver/cover-light.jpg',
+    imageDark: '/assets/projects/iterative-linear-solver/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/iterative-linear-solver',
+    demo: '',
+    technologies: ['Python', 'SciPy', 'NumPy', 'Matplotlib', 'Scientific Computing'],
+    description: {
+      it: 'Libreria Python per la risoluzione di sistemi lineari sparsi su larga scala tramite metodi iterativi (Jacobi, Gauss-Seidel, Gradiente Coniugato).',
+      en: 'Python library for solving large-scale sparse linear systems using iterative methods (Jacobi, Gauss-Seidel, Conjugate Gradient).'
+    },
+    isFeatured: false,
+    category: 'Scientific Computing',
+    highlight: {
+      it: 'Metodi Iterativi su Matrici Sparse',
+      en: 'Sparse Matrix Iterative Solvers'
+    },
+    report: '/reports/iterative-linear-solver.pdf'
+  },
+  {
+    slug: 'large-scale',
+    title: 'E-Commerce Data Warehouse',
+    icon: 'database',
+    imageLight: '/assets/projects/large-scale/cover-light.jpg',
+    imageDark: '/assets/projects/large-scale/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/large-scale',
+    demo: '',
+    report: '/reports/large-scale.pdf',
+    technologies: ['DuckDB', 'dbt', 'SQL', 'PostgreSQL', 'ELT', 'Tableau'],
+    description: {
+      it: 'Pipeline ELT end-to-end e Data Warehouse (Star Schema) progettato con DuckDB e dbt per analizzare vendite e-commerce multi-canale.',
+      en: 'End-to-end ELT pipeline and Data Warehouse (Star Schema) built to analyze multi-channel e-commerce sales.'
+    },
+    isMinor: false,
+    isFeatured: false,
+    category: 'Data Engineering'
+  },
+
   {
     slug: 'prolog-json-parser',
     title: 'Prolog JSON Parser',
