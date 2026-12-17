@@ -125,7 +125,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'svelte-unused-components',
-    title: 'Svelte Unused Components',
+    title: 'Svelte Unused Components (suc)',
     icon: 'terminal',
     imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
     imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
@@ -135,6 +135,27 @@ export const projects: Project[] = [
     description: {
       it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
       en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
+    },
+    isFeatured: true,
+    isMinor: false,
+    category: 'Developer Tooling',
+    highlight: {
+      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
+      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
+    }
+  },
+  {
+    slug: 'snake',
+    title: 'Snakey',
+    icon: 'sports_esports',
+    imageLight: '/assets/projects/snakey/cover-light.jpg',
+    imageDark: '/assets/projects/snakey/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/snakey2-with-pipeline',
+    demo: 'https://snakey.ferraa.it',
+    technologies: ['Node.js', 'Socket.io', 'React', 'Docker', 'Nginx', 'GitHub Actions', 'Vitest'],
+    description: {
+      it: 'Piattaforma multiplayer 1v1 in tempo reale con architettura server-authoritative, matchmaking a stanze, spettatori e pipeline CI/CD automatizzata per il deployment.',
+      en: 'Real-time 1v1 multiplayer platform featuring server-authoritative state, room matchmaking, spectator mode, and automated CI/CD pipeline for the deployment.'
     },
     isFeatured: true,
     isMinor: false,
