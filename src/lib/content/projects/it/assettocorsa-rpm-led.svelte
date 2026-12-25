@@ -13,10 +13,10 @@
   <!-- DEMO GIF -->
   <div class="px-[5%] lg:px-0">
     <img
-      src="/assets/projects/assetto-corsa/led.gif"
-      alt="Striscia LED che reagisce ai giri del motore di Assetto Corsa"
-      class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl"
-    />
+ src="/assets/projects/assetto-corsa/led.gif"
+ alt="Striscia LED che reagisce ai giri del motore di Assetto Corsa"
+ class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card"
+ />
   </div>
 
   <!-- 1. FEATURE: SHARED MEMORY PIPELINE & DYNAMIC REV LIMITER -->

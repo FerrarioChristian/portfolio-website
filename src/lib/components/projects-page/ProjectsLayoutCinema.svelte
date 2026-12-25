@@ -50,7 +50,7 @@
         <!-- Exact 16:9 Visual Stage (width constrained by 62vh so 16:9 is NEVER cropped) -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div
-          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(64vh*16/9))] mx-auto aspect-video overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-400 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950"
+          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(64vh*16/9))] mx-auto aspect-video overflow-hidden radius-card border border-zinc-400 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950"
           data-type="inspect"
           role="button"
           tabindex="0"
@@ -211,7 +211,7 @@
             {@const globalIdx = featuredProjects.length + pairIdx * 2 + cardIdx}
             <article
               id={project.slug}
-              class="group flex flex-col rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-zinc-300 dark:hover:border-white/20"
+              class="group flex flex-col radius-card border border-zinc-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-zinc-300 dark:hover:border-white/20"
             >
               <!-- Exact 16:9 Card Cover -->
               <!-- svelte-ignore a11y_click_events_have_key_events -->

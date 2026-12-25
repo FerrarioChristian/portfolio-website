@@ -13,10 +13,10 @@
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img
-      src="/assets/projects/smart-museum-case/hardware-ecosystem.png"
-      alt="Schemi breadboard Fritzing dell'ecosistema eterogeneo: TecaNode, CentralAlarm e FireNode su ESP8266"
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/smart-museum-case/hardware-ecosystem.png"
+ alt="Schemi breadboard Fritzing dell'ecosistema eterogeneo: TecaNode, CentralAlarm e FireNode su ESP8266"
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card"
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Il Sistema<br/>e i Sensori</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -43,19 +43,19 @@
       </ul>
     </div>
     <img
-      src="/assets/projects/smart-museum-case/wot-mqtt-architecture.png"
-      alt="Schema architettura decentralizzata Web of Things e MQTT con Dynamic Discovery e LWT"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/smart-museum-case/wot-mqtt-architecture.png"
+ alt="Schema architettura decentralizzata Web of Things e MQTT con Dynamic Discovery e LWT"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img
-      src="/assets/projects/smart-museum-case/captive-portal.jpg"
-      alt="Interfaccia WiFiManager Captive Portal per configurazione nodi senza hardcoding"
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/smart-museum-case/captive-portal.jpg"
+ alt="Interfaccia WiFiManager Captive Portal per configurazione nodi senza hardcoding"
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card"
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Controllo Remoto<br/>& Ecosistema API</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -81,10 +81,10 @@
       </p>
     </div>
     <img
-      src="/assets/projects/smart-museum-case/power-profile.png"
-      alt="Profilo di consumo energetico ESP8266 tra Active Wi-Fi, Auto Light-Sleep e Deep-Sleep"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/smart-museum-case/power-profile.png"
+ alt="Profilo di consumo energetico ESP8266 tra Active Wi-Fi, Auto Light-Sleep e Deep-Sleep"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <!-- BOX FINALE: SOTTO IL COFANO -->

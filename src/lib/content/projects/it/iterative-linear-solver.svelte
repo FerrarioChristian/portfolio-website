@@ -13,10 +13,10 @@
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img
-      src="/assets/projects/iterative-linear-solver/spy-plots.png"
-      alt="Spy Plots delle matrici sparse spa1, spa2, vem1 e vem2"
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/iterative-linear-solver/spy-plots.png"
+ alt="Spy Plots delle matrici sparse spa1, spa2, vem1 e vem2"
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card"
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Analisi Strutturale<br/>& Spy Plots</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -41,19 +41,19 @@
       </ul>
     </div>
     <img
-      src="/assets/projects/iterative-linear-solver/solvers-hierarchy.png"
-      alt="Gerarchia OOP dei risolutori iterativi basata su BaseIterativeSolver"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/iterative-linear-solver/solvers-hierarchy.png"
+ alt="Gerarchia OOP dei risolutori iterativi basata su BaseIterativeSolver"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img
-      src="/assets/projects/iterative-linear-solver/cli-demo.png"
-      alt="Output da terminale della CLI demo su matrice spa1.mtx"
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/iterative-linear-solver/cli-demo.png"
+ alt="Output da terminale della CLI demo su matrice spa1.mtx"
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card"
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Interactive CLI &<br/>Demo Mode</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -77,10 +77,10 @@
       </p>
     </div>
     <img
-      src="/assets/projects/iterative-linear-solver/convergence-plots.png"
-      alt="Grafici comparativi di convergenza, errore relativo e tempi di esecuzione"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/iterative-linear-solver/convergence-plots.png"
+ alt="Grafici comparativi di convergenza, errore relativo e tempi di esecuzione"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <!-- BOX FINALE: SOTTO IL COFANO -->

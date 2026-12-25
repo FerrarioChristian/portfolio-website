@@ -12,12 +12,12 @@
 
   <!-- UI OVERVIEW -->
   <section class="px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/cover.png" alt="Full DCT Image Compressor dark-mode interface" class="w-full h-auto object-cover rounded-[2rem] shadow-2xl border border-zinc-200 dark:border-white/10" />
+    <img src="/assets/projects/jpeg-converter/cover.png" alt="Full DCT Image Compressor dark-mode interface" class="w-full h-auto object-cover shadow-2xl border border-zinc-200 dark:border-white/10 radius-card" />
   </section>
 
   <!-- 1. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/dct-basis.png" alt="2D DCT 8x8 orthogonal basis functions" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/dct-basis.png" alt="2D DCT 8x8 orthogonal basis functions" class="order-2 md:order-1 w-full h-auto object-cover radius-card" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">From Spatial Domain<br/>to Frequency Spectra</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -41,12 +41,12 @@
         <li><strong class="text-zinc-900 dark:text-white font-semibold">Real-Time Analytical Metrics:</strong> Image fidelity is benchmarked instantaneously by computing Peak Signal-to-Noise Ratio (PSNR), Mean Squared Error (MSE), and preserved frequency percentage.</li>
       </ul>
     </div>
-    <img src="/assets/projects/jpeg-converter/metrics-panel.png" alt="Compression parameters and metrics panel" class="w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/metrics-panel.png" alt="Compression parameters and metrics panel" class="w-full h-auto object-cover radius-card" />
   </section>
 
   <!-- 3. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/error-map.png" alt="Thermal heatmap of the Error Map with colorbar legend" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/error-map.png" alt="Thermal heatmap of the Error Map with colorbar legend" class="order-2 md:order-1 w-full h-auto object-cover radius-card" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Visual<br/>Error Map</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -69,12 +69,12 @@
         By clicking and panning across the canvas, users can empirically observe the emergence of characteristic <strong>blocking artifacts</strong> (grid boundary discontinuities between adjacent 8x8 blocks) as compression aggressiveness scales up.
       </p>
     </div>
-    <img src="/assets/projects/jpeg-converter/zoom-inspection.png" alt="400% zoom and blocking artifact analysis" class="w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/zoom-inspection.png" alt="400% zoom and blocking artifact analysis" class="w-full h-auto object-cover radius-card" />
   </section>
 
   <!-- 5. IMAGE LEFT -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/jpeg-converter/compare-slider.png" alt="Compare mode with vertical before and after slider" class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" />
+    <img src="/assets/projects/jpeg-converter/compare-slider.png" alt="Compare mode with vertical before and after slider" class="order-2 md:order-1 w-full h-auto object-cover radius-card" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Compare Slider &<br/>Adaptive Layout</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">

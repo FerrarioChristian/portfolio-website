@@ -101,7 +101,7 @@
   >
     {#each minorProjects as project, idx}
       <div
-        class="w-[320px] sm:w-[380px] lg:w-[420px] shrink-0 snap-start bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(2rem*var(--brm))] corner-squircle p-6 sm:p-7 flex flex-col justify-between shadow-sm transition-colors duration-200
+        class="w-[320px] sm:w-[380px] lg:w-[420px] shrink-0 snap-start bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-7 flex flex-col justify-between shadow-sm transition-colors duration-200
           {currentIndex === idx ? 'ring-1 ring-black/15 dark:ring-white/20 shadow-md border-zinc-400 dark:border-white/30' : 'opacity-90 hover:opacity-100'}"
       >
         <div>

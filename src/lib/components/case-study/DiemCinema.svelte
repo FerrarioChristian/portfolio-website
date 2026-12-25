@@ -91,12 +91,12 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/cover-light.jpg', '/assets/projects/diem/cover-dark.jpg', 'Diem Today Command Center', 'Today Command Center'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/cover-light.jpg" alt="Diem Today Command Center (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/cover-light.jpg" alt="Diem Today Command Center (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/cover-dark.jpg" alt="Diem Today Command Center (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/cover-dark.jpg" alt="Diem Today Command Center (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else}
-        <img src="/assets/projects/diem/cover-light.jpg" alt="Diem Today Command Center (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden" />
-        <img src="/assets/projects/diem/cover-dark.jpg" alt="Diem Today Command Center (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block" />
+        <img src="/assets/projects/diem/cover-light.jpg" alt="Diem Today Command Center (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden radius-card" />
+        <img src="/assets/projects/diem/cover-dark.jpg" alt="Diem Today Command Center (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block radius-card" />
       {/if}
     </div>
 
@@ -165,12 +165,12 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/tomorrow-light.jpg', '/assets/projects/diem/tomorrow-dark.jpg', 'Diem Tomorrow Planner', 'Tomorrow Planner'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/tomorrow-light.jpg" alt="Diem Tomorrow Planner (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/tomorrow-light.jpg" alt="Diem Tomorrow Planner (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/tomorrow-dark.jpg" alt="Diem Tomorrow Planner (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/tomorrow-dark.jpg" alt="Diem Tomorrow Planner (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else}
-        <img src="/assets/projects/diem/tomorrow-light.jpg" alt="Diem Tomorrow Planner (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden" />
-        <img src="/assets/projects/diem/tomorrow-dark.jpg" alt="Diem Tomorrow Planner (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block" />
+        <img src="/assets/projects/diem/tomorrow-light.jpg" alt="Diem Tomorrow Planner (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden radius-card" />
+        <img src="/assets/projects/diem/tomorrow-dark.jpg" alt="Diem Tomorrow Planner (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block radius-card" />
       {/if}
     </div>
 
@@ -239,12 +239,12 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/calendar-light.jpg', '/assets/projects/diem/calendar-dark.jpg', 'Diem Unified Calendar', 'Unified Calendar'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else}
-        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden" />
-        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block" />
+        <img src="/assets/projects/diem/calendar-light.jpg" alt="Diem Weekly Calendar (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden radius-card" />
+        <img src="/assets/projects/diem/calendar-dark.jpg" alt="Diem Weekly Calendar (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block radius-card" />
       {/if}
     </div>
 
@@ -313,12 +313,12 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/routines-light.jpg', '/assets/projects/diem/routines-dark.jpg', 'Diem Consistency Heatmap', 'Consistency Heatmap'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/routines-light.jpg" alt="Diem Routines Heatmap (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/routines-light.jpg" alt="Diem Routines Heatmap (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/routines-dark.jpg" alt="Diem Routines Heatmap (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/routines-dark.jpg" alt="Diem Routines Heatmap (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else}
-        <img src="/assets/projects/diem/routines-light.jpg" alt="Diem Routines Heatmap (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden" />
-        <img src="/assets/projects/diem/routines-dark.jpg" alt="Diem Routines Heatmap (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block" />
+        <img src="/assets/projects/diem/routines-light.jpg" alt="Diem Routines Heatmap (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden radius-card" />
+        <img src="/assets/projects/diem/routines-dark.jpg" alt="Diem Routines Heatmap (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block radius-card" />
       {/if}
     </div>
 
@@ -387,12 +387,12 @@
       onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox('/assets/projects/diem/stats-light.jpg', '/assets/projects/diem/stats-dark.jpg', 'Diem Retrospective Analytics', 'Retrospective Analytics'); } }}
     >
       {#if previewTheme === 'light'}
-        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else if previewTheme === 'dark'}
-        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl" />
+        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card" />
       {:else}
-        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden" />
-        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover rounded-[2rem] border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block" />
+        <img src="/assets/projects/diem/stats-light.jpg" alt="Diem Statistics (Light)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl block dark:hidden radius-card" />
+        <img src="/assets/projects/diem/stats-dark.jpg" alt="Diem Statistics (Dark)" class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl hidden dark:block radius-card" />
       {/if}
     </div>
 
@@ -509,12 +509,12 @@
     </div>
     <div class="w-full max-w-[96rem] max-h-[85vh] flex items-center justify-center" onclick={(e) => e.stopPropagation()}>
       {#if previewTheme === 'light'}
-        <img src={lightbox.light} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl" />
+        <img src={lightbox.light} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto radius-card border border-white/15 shadow-2xl" />
       {:else if previewTheme === 'dark'}
-        <img src={lightbox.dark} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl" />
+        <img src={lightbox.dark} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto radius-card border border-white/15 shadow-2xl" />
       {:else}
-        <img src={lightbox.light} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl block dark:hidden" />
-        <img src={lightbox.dark} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl hidden dark:block" />
+        <img src={lightbox.light} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto radius-card border border-white/15 shadow-2xl block dark:hidden" />
+        <img src={lightbox.dark} alt={lightbox.alt} class="max-w-full max-h-[85vh] w-auto h-auto radius-card border border-white/15 shadow-2xl hidden dark:block" />
       {/if}
     </div>
   </div>

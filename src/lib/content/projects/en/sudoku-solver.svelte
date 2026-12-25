@@ -30,10 +30,10 @@
       </div>
     </div>
     <img
-      src="/assets/projects/sudoku-solver/backtracking-flowchart.png"
-      alt="DFS Backtracking algorithm flowchart on 9x9 Sudoku grid"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/sudoku-solver/backtracking-flowchart.png"
+ alt="DFS Backtracking algorithm flowchart on 9x9 Sudoku grid"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] mt-[2rem]">

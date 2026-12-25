@@ -34,7 +34,7 @@
   } as const;
 
   const shapeMap = {
-    squircle: 'rounded-[calc(2rem*var(--brm))] corner-squircle',
+    squircle: 'radius-button',
     pill: 'rounded-full'
   } as const;
 

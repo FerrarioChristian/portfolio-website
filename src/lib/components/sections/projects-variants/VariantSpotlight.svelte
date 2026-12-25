@@ -56,9 +56,9 @@
   </div>
 
   <!-- Full-Width Spotlight Preview Card (16:9 Media + Details Side-by-Side on Desktop) -->
-  <div class="w-full bg-white dark:bg-black  rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 lg:p-8 shadow-sm text-left flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+  <div class="w-full bg-white dark:bg-black radius-card p-5 sm:p-6 lg:p-8 shadow-sm text-left flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
       <!-- Visual Cover (True 16:9 aspect-video, never stretched/cropped into a thin ribbon) -->
-      <div class="relative w-full lg:col-span-7 aspect-video overflow-hidden rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-zinc-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
+      <div class="relative w-full lg:col-span-7 aspect-video overflow-hidden radius-inner bg-zinc-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
         <img
           src={activeProject.imageLight}
           alt={activeProject.title}

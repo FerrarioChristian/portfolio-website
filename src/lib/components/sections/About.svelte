@@ -49,7 +49,7 @@
     <!-- Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <!-- Left: Profile Summary Card (5 cols) -->
-      <div class="lg:col-span-5 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 flex flex-col justify-between text-left">
+      <div class="lg:col-span-5 radius-card p-5 sm:p-6 flex flex-col justify-between text-left">
         <div>
           <div class="flex items-center gap-3.5 mb-3.5">
             <div class="w-12 h-12 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
@@ -71,7 +71,7 @@
               : 'Focused on high-performance systems engineering, scalable backend architectures, and refined web interfaces. Passionate about translating complex algorithmic challenges into clean, maintainable software.'}
           </p>
 
-          <div class="py-3 sm:py-3.5 rounded-[calc(1.1rem*var(--brm))] corner-squircle bg-white dark:bg-black space-y-2 text-xs sm:text-sm font-mono text-zinc-600 dark:text-zinc-400 mb-5">
+          <div class="py-3 sm:py-3.5 radius-inner bg-white dark:bg-black space-y-2 text-xs sm:text-sm font-mono text-zinc-600 dark:text-zinc-400 mb-5">
             <div class="flex justify-between items-center">
               <span>{locale === 'it' ? 'Ateneo:' : 'University:'}</span>
               <span class="text-black dark:text-white font-medium">Milano-Bicocca</span>
@@ -145,7 +145,7 @@
               <!-- Content Card (Interactive inspect modal on click for university degrees) -->
               <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
               <div
-                class="flex-1 min-w-0 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.2rem*var(--brm))] corner-squircle p-3 sm:p-3.5 shadow-sm transition-all duration-200
+                class="flex-1 min-w-0 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-inner p-3 sm:p-3.5 shadow-sm transition-all duration-200
                   {m.hasDetails || m.id === 'projects'
                     ? 'interactable cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 hover:shadow-md'
                     : '' }"
@@ -200,7 +200,7 @@
         </div>
 
         <!-- Prominent Experience Referral Callout Card -->
-        <div class="mt-4 sm:mt-5 ml-0 sm:ml-12 p-3.5 sm:p-4 rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-white dark:bg-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="mt-4 sm:mt-5 ml-0 sm:ml-12 p-3.5 sm:p-4 radius-inner bg-white dark:bg-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto">
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0">
               <span class="material-symbols-rounded text-xl text-black dark:text-white">work_history</span>

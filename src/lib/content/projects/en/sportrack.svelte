@@ -9,7 +9,7 @@
   </section>
 
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
-    <img src="/assets/projects/sportrack/schedule.png" alt="Workout Schedule Builder" class="w-full h-auto object-cover rounded-4xl" />
+    <img src="/assets/projects/sportrack/schedule.png" alt="Workout Schedule Builder" class="w-full h-auto object-cover radius-card" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Custom Workout<br/>Routines</h3>
       <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[2rem]">
@@ -44,11 +44,11 @@
         </div>
       </div>
     </div>
-    <img src="/assets/projects/sportrack/timer.png" alt="Workout Interval Timer" class="w-full h-auto object-cover rounded-4xl" />
+    <img src="/assets/projects/sportrack/timer.png" alt="Workout Interval Timer" class="w-full h-auto object-cover radius-card" />
   </section>
 
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0 md:flex-row-reverse">
-    <img src="/assets/projects/sportrack/ai_diet.png" alt="AI Diet Plan Generation" class="rounded-4xl w-full h-auto object-cover" />
+    <img src="/assets/projects/sportrack/ai_diet.png" alt="AI Diet Plan Generation" class="radius-card w-full h-auto object-cover" />
     <div class="order-1 md:order-2">
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">AI-Powered Nutrition<br/>Planning</h3>
       <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[2rem]">
@@ -71,7 +71,7 @@
         Cells scale chromatically from emerald to gold to psychologically encourage consistency. Complementary charts break down muscle group frequency and cumulative tonnage.
       </p>
     </div>
-    <img src="/assets/projects/sportrack/progress.png" alt="Progress Tracking Dashboard" class="rounded-4xl w-full h-auto object-cover" />
+    <img src="/assets/projects/sportrack/progress.png" alt="Progress Tracking Dashboard" class="radius-card w-full h-auto object-cover" />
   </section>
 
   <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">

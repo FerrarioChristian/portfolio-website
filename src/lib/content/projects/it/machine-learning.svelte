@@ -13,10 +13,10 @@
   <!-- 1. PROGETTO 1: RISCHIO CREDITIZIO (IMAGE LEFT) -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img 
-      src="/assets/projects/machine-learning/credit-feature-importance.png" 
-      alt="Feature Importance e determinanti di split nel modello di Rischio Creditizio" 
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" 
-    />
+ src="/assets/projects/machine-learning/credit-feature-importance.png" 
+ alt="Feature Importance e determinanti di split nel modello di Rischio Creditizio" 
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card" 
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Progetto 1: Rischio di Credito &<br/>Spiegabilità White-Box</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -44,19 +44,19 @@
       </ul>
     </div>
     <img 
-      src="/assets/projects/machine-learning/credit-roc.png" 
-      alt="Curve ROC e benchmark di fairness per il rischio di credito" 
-      class="w-full h-auto object-cover rounded-[2rem]" 
-    />
+ src="/assets/projects/machine-learning/credit-roc.png" 
+ alt="Curve ROC e benchmark di fairness per il rischio di credito" 
+ class="w-full h-auto object-cover radius-card" 
+ />
   </section>
 
   <!-- 3. PROGETTO 2: RENDIMENTO ACCADEMICO (IMAGE LEFT) -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img 
-      src="/assets/projects/machine-learning/student-correlation.png" 
-      alt="Matrice di Correlazione tra Feature Accademiche su 2.392 studenti" 
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]" 
-    />
+ src="/assets/projects/machine-learning/student-correlation.png" 
+ alt="Matrice di Correlazione tra Feature Accademiche su 2.392 studenti" 
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card" 
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Progetto 2: Performance Accademica &<br/>Analisi di Correlazione</h3>
       <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
@@ -83,10 +83,10 @@
       </ul>
     </div>
     <img 
-      src="/assets/projects/machine-learning/student-mlp-architecture.png" 
-      alt="Topologia della rete neurale MLP e matrice di confusione multiclasse" 
-      class="w-full h-auto object-cover rounded-[2rem]" 
-    />
+ src="/assets/projects/machine-learning/student-mlp-architecture.png" 
+ alt="Topologia della rete neurale MLP e matrice di confusione multiclasse" 
+ class="w-full h-auto object-cover radius-card" 
+ />
   </section>
 
   <!-- REPORT SCIENTIFICI COMPLETI CALLOUT -->

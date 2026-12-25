@@ -32,10 +32,10 @@
     </div>
 
     <img
-      src="/assets/projects/large-scale/elt-architecture.png"
-      alt="3-Tier ELT pipeline architecture with dbt and DuckDB"
-      class="w-full h-auto rounded-[1.5rem] mt-[3.5rem]"
-    />
+ src="/assets/projects/large-scale/elt-architecture.png"
+ alt="3-Tier ELT pipeline architecture with dbt and DuckDB"
+ class="w-full h-auto mt-[3.5rem] radius-card"
+ />
   </section>
 
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
@@ -49,18 +49,18 @@
       </p>
     </div>
     <img
-      src="/assets/projects/large-scale/ods-schema.png"
-      alt="Third Normal Form (3NF) Operational Data Store ER diagram"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/large-scale/ods-schema.png"
+ alt="Third Normal Form (3NF) Operational Data Store ER diagram"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 
   <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
     <img
-      src="/assets/projects/large-scale/star-schema.png"
-      alt="Data Warehouse Star Schema with fact_sales, fact_purchases and conformed dimensions"
-      class="order-2 md:order-1 w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/large-scale/star-schema.png"
+ alt="Data Warehouse Star Schema with fact_sales, fact_purchases and conformed dimensions"
+ class="order-2 md:order-1 w-full h-auto object-cover radius-card"
+ />
     <div class="order-1 md:order-2">
       <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">Data Quality &<br/>Dimensional Modeling</h3>
       <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[2rem]">
@@ -89,9 +89,9 @@
       </p>
     </div>
     <img
-      src="/assets/projects/large-scale/tableau-dashboard.png"
-      alt="Tableau executive dashboard showing monthly balance, revenue trends and margins"
-      class="w-full h-auto object-cover rounded-[2rem]"
-    />
+ src="/assets/projects/large-scale/tableau-dashboard.png"
+ alt="Tableau executive dashboard showing monthly balance, revenue trends and margins"
+ class="w-full h-auto object-cover radius-card"
+ />
   </section>
 </div>

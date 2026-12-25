@@ -113,7 +113,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- Left: Narrative & Philosophy (7 cols) -->
-          <div class="lg:col-span-7 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div class="lg:col-span-7 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-3 mb-5">
                 <div class="w-11 h-11 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
@@ -143,7 +143,7 @@
             </div>
 
             <!-- Compact Terminal Pipeline Bar -->
-            <div class="p-4 rounded-[calc(1.2rem*var(--brm))] corner-squircle border border-zinc-200 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] font-mono text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 flex flex-wrap items-center gap-2">
+            <div class="p-4 radius-inner border border-zinc-200 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] font-mono text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 flex flex-wrap items-center gap-2">
               <span class="text-black dark:text-white font-semibold">ghostty</span>
               <span class="text-zinc-400">→</span>
               <span class="text-black dark:text-white font-semibold">tmux</span>
@@ -155,7 +155,7 @@
           </div>
 
           <!-- Right: Plugin & Tooling Breakdown (5 cols) -->
-          <div class="lg:col-span-5 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
+          <div class="lg:col-span-5 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
             {#each nvimStackGroups as group}
               <div>
                 <div class="flex items-center gap-2 mb-2.5">
@@ -190,7 +190,7 @@
           </h2>
         </div>
 
-        <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-8 shadow-sm">
+        <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-8 shadow-sm">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
             <div class="max-w-3xl">
               <div class="flex items-center gap-3 mb-3">
@@ -217,7 +217,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {#each homelabPillars as pillar}
-              <div class="p-5 rounded-[calc(1.3rem*var(--brm))] corner-squircle border border-zinc-200 dark:border-white/10 bg-white dark:bg-black">
+              <div class="p-5 radius-inner border border-zinc-200 dark:border-white/10 bg-white dark:bg-black">
                 <div class="flex items-center gap-2.5 mb-2.5">
                   <span class="material-symbols-rounded text-xl text-black dark:text-white">{pillar.icon}</span>
                   <h4 class="text-base font-bold text-black dark:text-white">{pillar.title}</h4>
@@ -246,7 +246,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           <!-- Counter-Strike & FACEIT Level 10 -->
-          <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
@@ -302,7 +302,7 @@
           </div>
 
           <!-- Sim Racing & Hardware DIY -->
-          <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
@@ -357,7 +357,7 @@
       </section>
 
       <!-- Bottom Call-to-Action Card -->
-      <div class="p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-zinc-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+      <div class="p-6 sm:p-8 radius-card bg-white dark:bg-black border border-zinc-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
         <div>
           <h4 class="text-lg sm:text-xl font-bold text-black dark:text-white leading-snug mb-1">
             {locale === 'it' ? 'Vuoi conoscere il mio percorso accademico e lavorativo?' : 'Want to see my academic and work background?'}

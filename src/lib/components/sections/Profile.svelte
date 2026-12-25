@@ -3,9 +3,10 @@
 </script>
 
 <section id="profile" class="relative flex justify-center lg:gap-20 h-fit lg:h-[83vh] flex-col lg:flex-row mb-24 lg:mb-0 lg:mx-20 mx-[5%] pt-[4vh] box-border">
-  <div class="flex shrink-0 h-[275px] w-[275px] lg:h-[400px] lg:w-[400px] mx-auto lg:mx-0 mb-[2rem] lg:my-auto rounded-full corner-squircle overflow-hidden bg-black">
+  <div class="flex shrink-0 h-[275px] w-[275px] lg:h-[400px] lg:w-[400px] mx-auto lg:mx-0 mb-[2rem] lg:my-auto rounded-full corner-squircle overflow-hidden">
     <img
-      class="w-full h-full object-cover scale-[1.23] translate-x-[10%] translate-y-[9%]"
+      class="max-w-none"
+      style="scale: 1.23; position: relative; top: 59%; left: 60%; transform: translate(-50%, -50%);"
       src="/assets/profile-pic.png"
       alt="Christian Ferrario logo"
     />

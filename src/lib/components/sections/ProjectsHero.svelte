@@ -98,7 +98,7 @@
     </div>
 
     <!-- Right: Quick Project Index (5 cols - Compact & Clean) -->
-    <div class="lg:col-span-5 bg-white dark:bg-black dark:border-white/10 rounded-[calc(2rem*var(--brm))] corner-squircle p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left">
+    <div class="lg:col-span-5 bg-white dark:bg-black dark:border-white/10 radius-card p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left">
       <div>
         <div class="flex items-center justify-between mb-3.5">
           <div class="flex items-center gap-2 uppercase tracking-wider">
@@ -119,7 +119,7 @@
             {#each projectsIndex as project}
               <a
                 href={`#${project.slug}`}
-                class="interactable group py-1.5 sm:py-2 px-3 rounded-[calc(1rem*var(--brm))] corner-squircle bg-white dark:bg-black transition-colors duration-200 hover:bg-black dark:hover:bg-white flex items-center justify-between cursor-pointer"
+                class="interactable group py-1.5 sm:py-2 px-3 radius-inner bg-white dark:bg-black transition-colors duration-200 hover:bg-black dark:hover:bg-white flex items-center justify-between cursor-pointer"
                 data-type="internal"
                 onclick={(e) => { e.preventDefault(); jumpTo(project.slug); }}
               >

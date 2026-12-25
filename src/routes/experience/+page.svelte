@@ -205,7 +205,7 @@
                     <!-- Academic Card -->
                     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div
-                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
+                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
                         {item.hasDetails
                           ? 'interactable cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 hover:shadow-md'
                           : 'hover:border-zinc-300 dark:hover:border-white/20'}"
@@ -261,7 +261,7 @@
 
                   {:else}
                     <!-- Work Card -->
-                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
+                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
                       <div>
                         <!-- Header: Icon, Mobile Period, Badge -->
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -335,7 +335,7 @@
                     <!-- Academic Card -->
                     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div
-                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
+                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
                         {item.hasDetails
                           ? 'interactable cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 hover:shadow-md'
                           : 'hover:border-zinc-300 dark:hover:border-white/20'}"
@@ -391,7 +391,7 @@
 
                   {:else}
                     <!-- Work Card -->
-                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
+                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
                       <div>
                         <!-- Header: Icon, Mobile Period, Badge -->
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -451,7 +451,7 @@
       </div>
 
       <!-- Bottom Call-to-Action Card -->
-      <div class="mt-16 sm:mt-20 p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-zinc-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+      <div class="mt-16 sm:mt-20 p-6 sm:p-8 radius-card bg-white dark:bg-black border border-zinc-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
         <div>
           <h4 class="text-lg sm:text-xl font-bold text-black dark:text-white leading-snug mb-1">
             {locale === 'it' ? 'Vuoi scoprire i progetti o il mio setup personale?' : 'Want to explore projects or my personal setup?'}

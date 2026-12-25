@@ -102,7 +102,7 @@
     <!-- Modal Dialog Window (Pure black in dark mode, matching site palette) -->
     <div
       bind:this={dialogEl}
-      class="relative w-full max-w-2xl bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[84vh] max-h-[730px] text-left transition-all duration-200 pointer-events-auto outline-none"
+      class="relative w-full max-w-2xl bg-white dark:bg-black border border-zinc-200 dark:border-white/10 radius-card shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[84vh] max-h-[730px] text-left transition-all duration-200 pointer-events-auto outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={t(degree.title)}
@@ -169,7 +169,7 @@
 
       <!-- Thesis Section (Pure white in light, pure black in dark, generous padding, cohesive buttons) -->
       {#if degree.thesis}
-        <div class="mx-5 sm:mx-6 mb-3 p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-black shrink-0">
+        <div class="mx-5 sm:mx-6 mb-3 p-4 sm:p-5 radius-inner border border-zinc-200 dark:border-white/10 bg-white dark:bg-black shrink-0">
           <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono mb-1.5">
             <span class="material-symbols-rounded text-base">history_edu</span>
             <span>{locale === 'it' ? 'Tesi di Laurea' : 'Thesis Project'}</span>

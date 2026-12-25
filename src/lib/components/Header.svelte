@@ -93,7 +93,7 @@
       <span class="w-full h-0.5 bg-black dark:bg-white transition-all duration-300 ease-in-out {isMenuOpen ? 'opacity-0' : 'opacity-100'}"></span>
       <span class="w-full h-0.5 bg-black dark:bg-white transition-all duration-300 ease-in-out {isMenuOpen ? '-rotate-45 -translate-y-[8px]' : ''}"></span>
     </button>
-    <div class="absolute top-full right-0 mt-2 bg-white dark:bg-black rounded-2xl w-max grid transition-all duration-300 ease-in-out {isMenuOpen ? 'grid-rows-[1fr] border border-zinc-200 dark:border-white/10 shadow-xl opacity-100 pointer-events-auto px-4' : 'grid-rows-[0fr] border-0 shadow-none opacity-0 pointer-events-none'}">
+    <div class="absolute top-full right-0 mt-2 bg-white dark:bg-black radius-inner w-max grid transition-all duration-300 ease-in-out {isMenuOpen ? 'grid-rows-[1fr] border border-zinc-200 dark:border-white/10 shadow-xl opacity-100 pointer-events-auto px-4' : 'grid-rows-[0fr] border-0 shadow-none opacity-0 pointer-events-none'}">
       <div class="overflow-hidden">
       <ul class="list-none p-0 m-0">
         <li>
