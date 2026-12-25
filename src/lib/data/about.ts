@@ -95,7 +95,7 @@ export const educationMilestones: EducationMilestone[] = [
       it: 'Completato',
       en: 'Graduated'
     },
-    tagColor: 'text-gray-600 dark:text-gray-400 bg-black/5 dark:bg-white/5 border-gray-200 dark:border-white/10',
+    tagColor: 'text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-white/5 border-zinc-200 dark:border-white/10',
     icon: 'history_edu',
     hasDetails: false,
     summary: {

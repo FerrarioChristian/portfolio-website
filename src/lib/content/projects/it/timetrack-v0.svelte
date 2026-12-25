@@ -9,10 +9,10 @@
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
       TimeTrack v0:<br/>Il tuo tempo, sotto controllo.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-6">
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-6">
       Unire rigore architetturale e produttività quotidiana. TimeTrack v0 è la versione originale in Java &amp; Spring Boot: una web application full-stack progettata per trasformare la gestione del tempo in una scienza esatta, con cronometri in tempo reale, tecnica Pomodoro, target dinamici e una dashboard analitica guidata dai dati.
     </p>
-    <div class="text-left rounded-2xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 p-5 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+    <div class="text-left rounded-2xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 p-5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
       <p class="font-semibold text-amber-800 dark:text-amber-300 mb-1">Avviso Progetto Legacy</p>
       <p>
         Questo progetto (<strong class="font-semibold">TimeTrack v0</strong>) è una versione legacy <strong class="font-semibold">non più mantenuta</strong>.
@@ -100,15 +100,15 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Data Visualization &<br/>Analitiche Istantanee
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Il cuore dell'esperienza utente è la dashboard analitica: un unico colpo d'occhio basta per monitorare il volume di ore erogate su base quotidiana e settimanale, con aggregazioni calcolate in tempo reale dal backend.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Attraverso i grafici reattivi di <strong>Chart.js</strong>, TimeTrack mappa la suddivisione del lavoro fra le varie categorie, offrendo una rappresentazione chiara delle priorità ed evidenziando eventuali dispersioni di tempo.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
-        <li><strong class="text-gray-900 dark:text-white font-semibold">Monitoraggio Live:</strong> Un banner dedicato in cima alla pagina rileva all'istante l'attività in corso di tracciamento e permette di arrestarla con un singolo click.</li>
-        <li><strong class="text-gray-900 dark:text-white font-semibold">Zero Rallentamenti:</strong> L'elaborazione statistica sfrutta query di raggruppamento e proiezioni DTO per minimizzare il payload trasferito.</li>
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
+        <li><strong class="text-zinc-900 dark:text-white font-semibold">Monitoraggio Live:</strong> Un banner dedicato in cima alla pagina rileva all'istante l'attività in corso di tracciamento e permette di arrestarla con un singolo click.</li>
+        <li><strong class="text-zinc-900 dark:text-white font-semibold">Zero Rallentamenti:</strong> L'elaborazione statistica sfrutta query di raggruppamento e proiezioni DTO per minimizzare il payload trasferito.</li>
       </ul>
     </div>
   </section>
@@ -119,20 +119,20 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Live Tracking &<br/>Focus Pomodoro
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Tracciare il tempo non deve essere un'operazione farraginosa. I cronometri interni gestiscono l'avvio e la chiusura della sessione a livello di server, mantenendo intatta la coerenza dei dati anche in caso di chiusura accidentale del browser.
       </p>
-      <ul class="flex flex-col gap-[1.5rem] text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1.5rem] text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Modalità Pomodoro Nativa:</strong>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Modalità Pomodoro Nativa:</strong>
           Timer integrato a intervalli da 25 minuti per sessioni di "deep work". Un indicatore circolare SVG sincronizzato segnala l'avanzamento con precisione al secondo.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Auto-Logging Silenzioso:</strong>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Auto-Logging Silenzioso:</strong>
           Al termine dei 25 minuti, la sessione viene chiusa e archiviata automaticamente nel database senza richiedere interventi o distrarre l'utente dalla concentrazione.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Controlli Diffusi:</strong>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Controlli Diffusi:</strong>
           I pulsanti di avvio e stop sono accessibili ovunque: nella dashboard, nella lista generale e direttamente nella schermata di dettaglio di ogni attività.
         </li>
       </ul>
@@ -226,47 +226,47 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Time Goals Dinamici &<br/>Editing Manuale
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Per gli utenti orientati agli obiettivi, TimeTrack introduce la possibilità di fissare target temporali precisi (`GOAL` di completamento o `MAX_TIME` di spesa massima), impostabili sia su singole attività che sull'intera categoria.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Barre di avanzamento reattive segnalano a colpo d'occhio quanto sei vicino a completare la tua deadline settimanale, motivando la costanza nel lavoro quotidiano.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
         E in caso di lavoro svolto lontano dalla postazione o di disattenzioni con il cronometro, il tool di <strong>inserimento ed editing manuale</strong> consente di inserire, correggere retroattivamente o eliminare qualsiasi registrazione, garantendo uno storico sempre integro e veritiero.
       </p>
     </div>
   </section>
 
   <!-- 4. BOX FINALE: SOTTO IL COFANO (ECCELLENZA TECNICA) -->
-  <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
+  <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
     <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] dark:text-white">Eccellenza Tecnica</h3>
-    <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light max-w-[42rem] mx-auto leading-relaxed mb-[4rem]">
+    <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light max-w-[42rem] mx-auto leading-relaxed mb-[4rem]">
       Un motore software solido costruito su <strong>Java 23</strong> e <strong>Spring Boot 3</strong>, ingegnerizzato secondo i principi della Clean Architecture.
     </p>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[4rem] gap-y-[3rem] text-left max-w-[55rem] mx-auto">
       <div>
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">Pattern MVC & Clean Code</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Netta separazione delle responsabilità: controller web specializzati, service layer transazionale per la business logic isolata e repository JPA per l'interazione con PostgreSQL. Codice rigorosamente commentato e predisposto per javadoc aziendali.
         </p>
       </div>
       <div>
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">Hardening Spring Security & CSRF</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Isolamento logico multi-tenant garantito a livello di service tramite direttive <code>@PreAuthorize</code>, impedendo qualsiasi violazione di accesso (IDOR). Token CSRF iniettati e verificati sistematicamente su tutti i form e le chiamate asincrone JavaScript.
         </p>
       </div>
       <div>
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">Immutabilità del Tempo (JVM 23)</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           I calcoli temporali eludono bug di arrotondamento e fusi orari appoggiandosi nativamente alle API <code>java.time.Duration</code> e <code>LocalDateTime</code>. La conversione in formato leggibile (hh:mm:ss) è delegata a Formatter custom dedicati al rendering Thymeleaf.
         </p>
       </div>
       <div>
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">Dark Design System Shadcn</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Abbandonato il pesante bootstrap legacy a favore di un front-end minimale e ultra-reattivo basato su Tailwind CSS. Estetica Dark Mode ispirata a Shadcn UI (palette Zinc e contrasti bilanciati), finestre modali fluide e icone vettoriali Lucide.
         </p>
       </div>

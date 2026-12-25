@@ -25,10 +25,10 @@
 <div class="w-full min-w-0 max-w-[92rem] mx-auto flex flex-col justify-between">
   <!-- Header (Aligned with Site Typography: About & Profile) -->
   <div class="text-center mb-4 sm:mb-5 lg:mb-6">
-    <p class="font-semibold text-sm sm:text-base text-[var(--color-brand-gray)] dark:text-gray-300 text-center mb-1">
+    <p class="font-semibold text-sm sm:text-base text-zinc-600 dark:text-zinc-300 text-center mb-1">
       {locale === 'it' ? 'I Miei Progetti' : 'Browse My Recent'}
     </p>
-    <h2 class="text-[2rem] sm:text-[2.4rem] lg:text-[2.85rem] font-bold text-center text-black dark:text-white tracking-tight">
+    <h2 class="heading-section text-center text-black dark:text-white">
       {locale === 'it' ? 'Progetti in Evidenza' : 'Featured Projects'}
     </h2>
   </div>
@@ -42,7 +42,7 @@
           class="interactable shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap cursor-pointer
             {activeIndex === idx
               ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-sm'
-              : 'bg-white dark:bg-black text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30'}"
+              : 'bg-white dark:bg-black text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30'}"
           data-type="action"
           onclick={() => activeIndex = idx}
           onmouseenter={() => activeIndex = idx}
@@ -56,9 +56,9 @@
   </div>
 
   <!-- Full-Width Spotlight Preview Card (16:9 Media + Details Side-by-Side on Desktop) -->
-  <div class="w-full bg-white dark:bg-black  rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 lg:p-8 shadow-sm text-left flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+  <div class="w-full bg-white dark:bg-black radius-card p-5 sm:p-6 lg:p-8 shadow-sm text-left flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
       <!-- Visual Cover (True 16:9 aspect-video, never stretched/cropped into a thin ribbon) -->
-      <div class="relative w-full lg:col-span-7 aspect-video overflow-hidden rounded-[calc(1.3rem*var(--brm))] corner-squircle bg-gray-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
+      <div class="relative w-full lg:col-span-7 aspect-video overflow-hidden radius-inner bg-zinc-200 dark:bg-black border border-transparent dark:border-white/10 shrink-0">
         <img
           src={activeProject.imageLight}
           alt={activeProject.title}
@@ -69,43 +69,33 @@
           alt={activeProject.title}
           class="w-full h-full object-cover hidden dark:block"
         />
-
-        <!-- Subtle gradient overlay for pill legibility -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60 pointer-events-none"></div>
-
-        <!-- Highlight Pill on image -->
-        {#if activeProject.highlight}
-          <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full border border-white/20">
-            {t(activeProject.highlight)}
-          </div>
-        {/if}
       </div>
 
       <!-- Project Meta, Description & Actions (5 cols on Desktop, below image on Mobile) -->
       <div class="w-full lg:col-span-5 flex flex-col justify-between self-stretch min-w-0">
         <div>
-          <span class="block text-xs text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-1">
-            {activeProject.category || 'Featured'}
+          <span class="block text-xs text-zinc-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-1">
+            {activeProject.highlight ? t(activeProject.highlight) : activeProject.category || 'Featured'}
           </span>
 
-          <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-snug mb-3">
+          <h3 class="heading-card text-black dark:text-white mb-3">
             {activeProject.title}
           </h3>
 
-          <p class="text-sm sm:text-[0.95rem] text-gray-600 dark:text-gray-300 leading-relaxed font-light mb-4">
+          <p class="text-sm sm:text-[0.95rem] text-zinc-600 dark:text-zinc-300 leading-relaxed font-light mb-4">
             {t(activeProject.description)}
           </p>
 
           <!-- Tech Pills -->
           <div class="flex flex-wrap items-center gap-1.5 mb-5">
             {#each activeProject.technologies.slice(0, 5) as tech}
-              <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 whitespace-nowrap">
+              <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
                 {tech}
               </span>
             {/each}
             {#if activeProject.technologies.length > 5}
               <span
-                class="px-2 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-500 dark:text-zinc-400 whitespace-nowrap"
+                class="px-2 py-1 text-xs font-mono rounded-full bg-white dark:bg-black border border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400 whitespace-nowrap"
                 title={activeProject.technologies.slice(5).join(', ')}
               >
                 +{activeProject.technologies.length - 5}
@@ -118,20 +108,18 @@
         <div class="flex flex-wrap items-center gap-2.5 pt-2">
           <Button
             variant="filled"
-            padding="py-2 px-4"
+            size="sm"
             href={`/projects?scrollTo=${activeProject.slug}`}
             data-sveltekit-preload-data="hover"
-            class="text-xs sm:text-sm font-medium"
           >
             {locale === 'it' ? 'Case Study' : 'Case Study'}
           </Button>
 
           <Button
             variant="outline"
-            padding="py-2 px-4"
+            size="sm"
             href={activeProject.github}
             target="_blank"
-            class="text-xs sm:text-sm font-medium"
           >
             GitHub
           </Button>
@@ -139,10 +127,9 @@
           {#if activeProject.docs}
             <Button
               variant="outline"
-              padding="py-2 px-3.5"
+              size="sm"
               href={activeProject.docs}
               target="_blank"
-              class="text-xs sm:text-sm font-medium"
             >
               {locale === 'it' ? 'Documentazione' : 'Docs'}
             </Button>
@@ -151,10 +138,9 @@
           {#if activeProject.report}
             <Button
               variant="outline"
-              padding="py-2 px-3.5"
+              size="sm"
               href={activeProject.report}
               target="_blank"
-              class="text-xs sm:text-sm font-medium"
             >
               Report PDF
             </Button>
@@ -164,7 +150,7 @@
     </div>
 
   <!-- Bottom Archive Teaser (No separating line, emphasized CTA button) -->
-  <div class="mx-16 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
+  <div class="mt-4 sm:mt-5 mx-0 sm:mx-8 lg:mx-16 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
     <div class="flex items-center gap-2.5">
       <div class="flex -space-x-1">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
@@ -172,22 +158,20 @@
         <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
         <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
       </div>
-      <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+      <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
         <strong class="text-black dark:text-white font-medium">{locale === 'it' ? `${projects.length} Progetti in totale` : `${projects.length} Total Projects`}</strong> — {locale === 'it' ? 'Sistemi Low-level, Mobile, Web e Calcolo Scientifico.' : 'Low-level systems, Mobile, Web, and Scientific Computing.'}
       </p>
     </div>
 
     <Button
       variant="filled"
-      padding="py-2.5 px-5 sm:px-6"
+      size="md"
       href="/projects"
       data-sveltekit-preload-data="hover"
-      class="text-xs sm:text-sm font-semibold shadow-md shrink-0"
+      class="!inline-flex items-center gap-2 shadow-md shrink-0"
     >
-      <span class="flex items-center gap-2">
-        <span>{locale === 'it' ? 'Tutti i Progetti' : 'View All Projects'}</span>
-        <span class="material-symbols-rounded text-base">arrow_forward</span>
-      </span>
+      <span>{locale === 'it' ? 'Tutti i Progetti' : 'View All Projects'}</span>
+      <span class="material-symbols-rounded text-base">arrow_forward</span>
     </Button>
   </div>
 </div>

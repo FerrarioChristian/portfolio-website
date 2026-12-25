@@ -5,7 +5,7 @@
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
       L'Adrenalina Prende Colore.<br/>Dalla Shared Memory alla Luce.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
       Nato come prototipo Python su API cloud Tuya, <strong>AssettoCorsaRPM-LED</strong> è stato riscritto da zero in <strong>Rust</strong> come applicazione modulare (libreria core, CLI headless e GUI desktop nativa in <strong>egui/eframe</strong>). Legge la telemetria di <strong>Assetto Corsa</strong> direttamente dalla Shared Memory di Windows, rileva automaticamente il limitatore di ogni auto e pilota strisce LED indirizzabili su <strong>ESP32 + WLED</strong> in tempo reale via UDP.
     </p>
   </section>
@@ -13,10 +13,10 @@
   <!-- DEMO GIF -->
   <div class="px-[5%] lg:px-0">
     <img
-      src="/assets/projects/assetto-corsa/led.gif"
-      alt="Striscia LED che reagisce ai giri del motore di Assetto Corsa"
-      class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl"
-    />
+ src="/assets/projects/assetto-corsa/led.gif"
+ alt="Striscia LED che reagisce ai giri del motore di Assetto Corsa"
+ class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card"
+ />
   </div>
 
   <!-- 1. FEATURE: SHARED MEMORY PIPELINE & DYNAMIC REV LIMITER -->
@@ -83,18 +83,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Telemetria Dinamica<br/>&amp; Limitatore Zero-Config
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Assetto Corsa espone i dati meccanici in tempo reale mappandoli direttamente nella memoria condivisa di Windows. Invece di soglie RPM fisse e hardcodate per una sola vettura, il reader Rust aggancia tutti e tre i blocchi (<code class="text-zinc-700 dark:text-zinc-300">physics</code>, <code class="text-zinc-700 dark:text-zinc-300">static</code> e <code class="text-zinc-700 dark:text-zinc-300">graphics</code>) tramite <code>windows-sys</code>.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Ogni fascia di colore è espressa come percentuale del limitatore dell'auto caricata in pista: passando da una stradale da 6.500 RPM a una GT3 o una Formula da 18.000 RPM, i punti di cambiata si ricalibrano all'istante.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Avvio Non Bloccante &amp; Riconnessione:</strong> Puoi aprire l'app prima di Assetto Corsa; resta in attesa passiva e si riaggancia automaticamente quando chiudi e riapri una sessione.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Avvio Non Bloccante &amp; Riconnessione:</strong> Puoi aprire l'app prima di Assetto Corsa; resta in attesa passiva e si riaggancia automaticamente quando chiudi e riapri una sessione.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Isteresi Verso il Basso:</strong> Salire di fascia è istantaneo, ma scendere richiede di superare un margine configurabile (default <code>1.5%</code>), eliminando lo sfarfallio tra rosso e viola quando il taglio carburante fa rimbalzare i giri sul limitatore.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Isteresi Verso il Basso:</strong> Salire di fascia è istantaneo, ma scendere richiede di superare un margine configurabile (default <code>1.5%</code>), eliminando lo sfarfallio tra rosso e viola quando il taglio carburante fa rimbalzare i giri sul limitatore.
         </li>
       </ul>
     </div>
@@ -107,18 +107,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         ESP32 WLED, UDP Realtime<br/>&amp; Barre Progressive F1/GT3
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Il prototipo originale con lampadine Tuya collassava sotto pochi aggiornamenti al secondo. Sostituendolo con un microcontrollore <strong>ESP32</strong> con firmware open-source <strong>WLED</strong>, la striscia viene pilotata in rete locale via <strong>UDP Realtime</strong> (<code>DRGB</code> sulla porta <code>21324</code>, con chunking automatico <code>DNRGB</code> oltre 490 LED) oppure tramite <strong>HTTP JSON API</strong> (<code>/json/state</code>).
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Il controllo pixel-per-pixel ha reso possibili tre layout selezionabili al volo — colore unico, barra progressiva da sinistra a destra e barra simmetrica stile volante F1/GT3 — oltre a un gradiente RGB fluido opzionale e all'inversione di direzione.
       </p>
-      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Auto-Discovery mDNS:</strong> Scansione automatica del servizio <code>_wled._tcp.local.</code> in rete locale per trovare l'IP dell'ESP32 con un clic dalla GUI o via <code>--discover-wled</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Auto-Discovery mDNS:</strong> Scansione automatica del servizio <code>_wled._tcp.local.</code> in rete locale per trovare l'IP dell'ESP32 con un clic dalla GUI o via <code>--discover-wled</code>.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Deduplicazione &amp; Keepalive:</strong> Invia pacchetti solo quando il frame cambia realmente, ma gestisce il keepalive automatico del flusso UDP così WLED non va mai in timeout sui rettilinei a giri costanti.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Deduplicazione &amp; Keepalive:</strong> Invia pacchetti solo quando il frame cambia realmente, ma gestisce il keepalive automatico del flusso UDP così WLED non va mai in timeout sui rettilinei a giri costanti.
         </li>
       </ul>
     </div>
@@ -253,53 +253,53 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         GUI Desktop Nativa<br/>&amp; Configurazione Live
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Accanto al binario CLI per uso headless, il progetto include una GUI desktop nativa costruita in <strong>eframe / egui</strong>. Tutti i parametri modificati — IP dell'ESP32, numero di LED, luminosità, layout della barra, colori, soglie percentuali e margine di isteresi — vengono applicati in tempo reale con hot-reload immediato.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Anteprima Virtuale della Striscia:</strong> La dashboard mostra i singoli LED accesi in tempo reale e uno spettro visivo delle fasce (0%–100%) con indicatore RPM live.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Anteprima Virtuale della Striscia:</strong> La dashboard mostra i singoli LED accesi in tempo reale e uno spettro visivo delle fasce (0%–100%) con indicatore RPM live.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Modalità Simulazione Cross-Platform:</strong> Permette di testare colori, animazioni e strisce WLED reali su macOS, Linux o Windows anche senza aprire Assetto Corsa.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Modalità Simulazione Cross-Platform:</strong> Permette di testare colori, animazioni e strisce WLED reali su macOS, Linux o Windows anche senza aprire Assetto Corsa.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Config TOML Pulita:</strong> Il file <code>config.toml</code> espone solo le preferenze utente (LED, luminosità e fasce), lasciando al gioco il rilevamento di auto, pista e limitatore.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Config TOML Pulita:</strong> Il file <code>config.toml</code> espone solo le preferenze utente (LED, luminosità e fasce), lasciando al gioco il rilevamento di auto, pista e limitatore.
         </li>
       </ul>
     </div>
   </section>
 
   <!-- 4. UNDER THE HOOD -->
-  <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
+  <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
     <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] dark:text-white">Sotto il Cofano</h3>
-    <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
+    <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
       Progettato come crate Rust modulare (<code>ac_rpm_led</code>) per garantire zero stuttering, memoria sicura ed estensibilità verso nuovi controller LED e simulatori.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[4rem] gap-y-[3rem] text-left max-w-[55rem] mx-auto">
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Memory-Safe Binary Parsing</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Memory-Safe Binary Parsing</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           I buffer letti dalla Shared Memory Windows sono parsati tramite offset espliciti little-endian e verificati a test contro un mirror <code>#[repr(C)]</code> tramite <code>offset_of!</code>, evitando cast di puntatori <code>unsafe</code> e problemi di allineamento.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Trait Estensibili</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          Telemetria e output LED sono disaccoppiati tramite i trait <strong class="font-medium text-gray-700 dark:text-gray-300">TelemetryProvider</strong> e <strong class="font-medium text-gray-700 dark:text-gray-300">LedProvider</strong> (<code>set_color</code>, <code>set_frame</code>, <code>keepalive_interval</code>), pronti per aggiungere OpenRGB, Philips Hue, seriale USB o nuovi simulatori.
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Trait Estensibili</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
+          Telemetria e output LED sono disaccoppiati tramite i trait <strong class="font-medium text-zinc-700 dark:text-zinc-300">TelemetryProvider</strong> e <strong class="font-medium text-zinc-700 dark:text-zinc-300">LedProvider</strong> (<code>set_color</code>, <code>set_frame</code>, <code>keepalive_interval</code>), pronti per aggiungere OpenRGB, Philips Hue, seriale USB o nuovi simulatori.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Worker Isolato &amp; Hot-Reload</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Worker Isolato &amp; Hot-Reload</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Nella GUI il loop di telemetria e invio UDP gira su un thread worker dedicato controllato via canali <code>mpsc</code>, aggiornando lo snapshot UI a 30 FPS senza mai bloccare il rendering né rubare CPU ad Assetto Corsa.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Test Suite &amp; Release Automatiche</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          26 test automatici (inclusi test di rete loopback su socket UDP e HTTP reali per WLED) e workflow <strong class="font-medium text-gray-700 dark:text-gray-300">GitHub Actions</strong> su tag <code>v*</code> che verifica <code>cargo test</code> + <code>clippy</code> e pubblica gli eseguibili per Windows, macOS e Linux.
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Test Suite &amp; Release Automatiche</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
+          26 test automatici (inclusi test di rete loopback su socket UDP e HTTP reali per WLED) e workflow <strong class="font-medium text-zinc-700 dark:text-zinc-300">GitHub Actions</strong> su tag <code>v*</code> che verifica <code>cargo test</code> + <code>clippy</code> e pubblica gli eseguibili per Windows, macOS e Linux.
         </p>
       </div>
     </div>
