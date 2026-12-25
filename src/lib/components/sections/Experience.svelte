@@ -19,8 +19,8 @@
 
 <!-- Floating / Sticky Sandbox Navigation Bar -->
 <div class="sticky top-4 z-30 w-full flex justify-center px-4 pointer-events-none mb-4">
-  <div class="pointer-events-auto bg-white/90 dark:bg-black/90 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-1.5 flex-wrap justify-center max-w-[95vw]">
-    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500 hidden sm:inline mr-1">
+  <div class="pointer-events-auto bg-white/90 dark:bg-black/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-1.5 flex-wrap justify-center max-w-[95vw]">
+    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 hidden sm:inline mr-1">
       Experience Lab:
     </span>
 
@@ -29,7 +29,7 @@
         class="interactable px-3 py-1 rounded-full text-xs transition-all duration-200
           {currentView === v.id
             ? 'bg-black text-white dark:bg-white dark:text-black font-semibold shadow-sm'
-            : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'}"
+            : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}"
         onclick={() => currentView = v.id}
         title={v.desc}
       >

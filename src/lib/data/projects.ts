@@ -104,6 +104,27 @@ export const projects: Project[] = [
     report: '/reports/jpeg-converter.pdf'
   },
   {
+    slug: 'svelte-unused-components',
+    title: 'Svelte Unused Components',
+    icon: 'terminal',
+    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
+    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/svelte-unused-components',
+    demo: '',
+    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
+    description: {
+      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
+      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
+    },
+    isFeatured: true,
+    isMinor: false,
+    category: 'Developer Tooling',
+    highlight: {
+      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
+      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
+    }
+  },
+  {
     slug: 'assettocorsa-rpm-led',
     title: 'Assetto Corsa RPM LEDs',
     icon: 'speed',
@@ -121,27 +142,6 @@ export const projects: Project[] = [
     highlight: {
       it: 'Telemetria Rust, GUI Nativa & WLED ESP32',
       en: 'Real-Time Rust Telemetry, Native GUI & ESP32 WLED'
-    }
-  },
-  {
-    slug: 'svelte-unused-components',
-    title: 'Svelte Unused Components (suc)',
-    icon: 'terminal',
-    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
-    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/svelte-unused-components',
-    demo: '',
-    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
-    description: {
-      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
-      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
-    },
-    isFeatured: true,
-    isMinor: false,
-    category: 'Developer Tooling',
-    highlight: {
-      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
-      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
     }
   },
   {
@@ -186,7 +186,22 @@ export const projects: Project[] = [
       en: 'Comparative Benchmark & Fairness Audit'
     }
   },
-
+  {
+    slug: 'sudoku-solver',
+    title: 'Sudoku Solver',
+    icon: 'grid_on',
+    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
+    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/sudoku-solver',
+    demo: '',
+    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
+    description: {
+      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
+      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
+    },
+    isFeatured: false,
+    category: 'Algorithms & GUI'
+  },
   {
     slug: 'snake',
     title: 'Snakey',
@@ -206,22 +221,6 @@ export const projects: Project[] = [
       it: 'Multiplayer Real-Time & Pipeline CI/CD',
       en: 'Real-Time Multiplayer & CI/CD Pipeline'
     }
-  },
-  {
-    slug: 'sudoku-solver',
-    title: 'Sudoku Solver',
-    icon: 'grid_on',
-    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
-    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/sudoku-solver',
-    demo: '',
-    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
-    description: {
-      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
-      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
-    },
-    isFeatured: false,
-    category: 'Algorithms & GUI'
   },
   {
     slug: 'timetrack-v0',

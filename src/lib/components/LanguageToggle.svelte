@@ -15,7 +15,7 @@
 <button
   type="button"
   data-type="action"
-  class="interactable relative inline-flex items-center p-0.5 rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 select-none transition-all duration-300 hover:border-gray-400 dark:hover:border-white/30 {className}"
+  class="interactable relative inline-flex items-center p-0.5 rounded-full bg-white dark:bg-black border border-zinc-200 dark:border-white/10 select-none transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 {className}"
   onclick={toggleLocale}
   aria-label={`Current language: ${locale.toUpperCase()}. Click to switch to ${locale === 'it' ? 'EN' : 'IT'}`}
   title={`Switch to ${locale === 'it' ? 'English' : 'Italiano'}`}
@@ -25,7 +25,7 @@
       {compact ? 'px-2 py-0.5 text-[0.7rem]' : 'px-2.5 py-1 text-xs'}
       {locale === 'it'
         ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-        : 'text-gray-400 dark:text-zinc-500'}"
+        : 'text-zinc-400 dark:text-zinc-500'}"
   >
     IT
   </span>
@@ -34,7 +34,7 @@
       {compact ? 'px-2 py-0.5 text-[0.7rem]' : 'px-2.5 py-1 text-xs'}
       {locale === 'en'
         ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-        : 'text-gray-400 dark:text-zinc-500'}"
+        : 'text-zinc-400 dark:text-zinc-500'}"
   >
     EN
   </span>

@@ -147,16 +147,16 @@
         <a
           href="/"
           data-sveltekit-preload-data="hover"
-          class="group interactable inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-black dark:text-white hover:text-gray-500 dark:hover:text-gray-300 transition-colors duration-200"
+          class="group interactable inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-black dark:text-white hover:text-zinc-500 dark:hover:text-zinc-300 transition-colors duration-200"
         >
           <span class="material-symbols-rounded text-base transition-transform duration-200 group-hover:-translate-x-1 pointer-events-none">arrow_back</span>
-          <span class="group-hover:underline group-hover:decoration-gray-300 underline-offset-[0.35rem]">{locale === 'it' ? 'Torna alla Home' : 'Back to Home'}</span>
+          <span class="group-hover:underline group-hover:decoration-zinc-300 underline-offset-[0.35rem]">{locale === 'it' ? 'Torna alla Home' : 'Back to Home'}</span>
         </a>
 
         <a
           href="/about"
           data-sveltekit-preload-data="hover"
-          class="group interactable inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-gray-200 dark:border-white/10 bg-white dark:bg-black text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/30 transition-all"
+          class="group interactable inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-black text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/30 transition-all"
         >
           <span>{locale === 'it' ? 'Interessi & Setup' : 'Interests & Setup'}</span>
           <span class="material-symbols-rounded text-sm transition-transform duration-200 group-hover:translate-x-0.5 pointer-events-none">arrow_forward</span>
@@ -165,13 +165,13 @@
 
       <!-- Section Title & Statement Header -->
       <div class="text-left mb-10 sm:mb-14">
-        <p class="font-semibold text-xs sm:text-sm font-mono tracking-wider text-gray-500 dark:text-zinc-400 uppercase mb-2">
+        <p class="font-semibold text-xs sm:text-sm font-mono tracking-wider text-zinc-500 dark:text-zinc-400 uppercase mb-2">
           {locale === 'it' ? '01 • Formazione & Esperienze Lavorative' : '01 • Education & Work Experience'}
         </p>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black dark:text-white tracking-tight leading-tight mb-3">
+        <h1 class="heading-page text-black dark:text-white mb-3">
           {locale === 'it' ? 'Il Mio Percorso Completo' : 'My Complete Journey'}
         </h1>
-        <p class="text-base sm:text-lg text-[var(--color-brand-gray)] dark:text-gray-300 font-light max-w-3xl leading-relaxed">
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 font-light max-w-3xl leading-relaxed">
           {locale === 'it'
             ? 'Dagli studi universitari alle esperienze sul campo in azienda e in ambito sanitario. Clicca sui titoli accademici per consultare esami, voti e tesi.'
             : 'From university degrees to hands-on experience in industry and healthcare IT systems. Click university degrees to view courses, transcripts, and thesis PDFs.'}
@@ -181,7 +181,7 @@
       <!-- Grand Alternating Timeline (Central Axis on Desktop, Left Axis on Mobile) -->
       <div class="relative w-full max-w-360 mx-auto py-2">
         <!-- Central Spine Line -->
-        <div class="absolute left-4 sm:left-6 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[2px] bg-gray-200 dark:bg-white/10"></div>
+        <div class="absolute left-4 sm:left-6 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[2px] bg-zinc-200 dark:bg-white/10"></div>
 
         <div class="space-y-12 sm:space-y-16">
           {#each timelineItems as item, i}
@@ -205,10 +205,10 @@
                     <!-- Academic Card -->
                     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div
-                      class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
+                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
                         {item.hasDetails
-                          ? 'interactable cursor-pointer hover:border-gray-400 dark:hover:border-white/30 hover:shadow-md'
-                          : 'hover:border-gray-300 dark:hover:border-white/20'}"
+                          ? 'interactable cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 hover:shadow-md'
+                          : 'hover:border-zinc-300 dark:hover:border-white/20'}"
                       data-type={item.hasDetails ? 'inspect' : undefined}
                       role={item.hasDetails ? 'button' : undefined}
                       tabindex={item.hasDetails ? 0 : undefined}
@@ -227,7 +227,7 @@
                             <div class="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
                               <span class="material-symbols-rounded text-xl">{item.icon}</span>
                             </div>
-                            <span class="md:hidden font-mono text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
+                            <span class="md:hidden font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                               {item.period}
                             </span>
                           </div>
@@ -236,20 +236,20 @@
                           </span>
                         </div>
 
-                        <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-white leading-tight mb-1">
+                        <h2 class="heading-card text-black dark:text-white mb-1">
                           {item.title}
                         </h2>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
+                        <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-4">
                           {item.subtitle}
                         </p>
 
-                        <p class="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-4">
+                        <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed mb-4">
                           {item.summary}
                         </p>
                       </div>
 
                       {#if item.hasDetails}
-                        <div class="mt-4 pt-2 flex items-center justify-between text-sm font-medium text-black dark:text-white group-hover:text-gray-500 dark:group-hover:text-gray-300 transition-colors">
+                        <div class="mt-4 pt-2 flex items-center justify-between text-sm font-medium text-black dark:text-white group-hover:text-zinc-500 dark:group-hover:text-zinc-300 transition-colors">
                           <span class="inline-flex items-center gap-2">
                             <span class="material-symbols-rounded text-base">search</span>
                             <span>{locale === 'it' ? 'Vedi esami, voti e tesi' : 'View courses, grades & thesis'}</span>
@@ -261,7 +261,7 @@
 
                   {:else}
                     <!-- Work Card -->
-                    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-gray-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
+                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
                       <div>
                         <!-- Header: Icon, Mobile Period, Badge -->
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -269,30 +269,30 @@
                             <div class="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
                               <span class="material-symbols-rounded text-xl">{item.icon}</span>
                             </div>
-                            <span class="md:hidden font-mono text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
+                            <span class="md:hidden font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                               {item.period}
                             </span>
                           </div>
                           {#if item.badge}
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/10">
                               {item.badge}
                             </span>
                           {/if}
                         </div>
 
-                        <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-white leading-tight mb-1">
+                        <h2 class="heading-card text-black dark:text-white mb-1">
                           {item.role}
                         </h2>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
+                        <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-4">
                           {item.company} • {item.location}
                         </p>
 
-                        <p class="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-4">
+                        <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed mb-4">
                           {item.description}
                         </p>
 
                         <!-- Key Highlights -->
-                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400 font-light mb-5">
+                        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 font-light mb-5">
                           {#each item.keyPoints as point}
                             <li class="flex items-start gap-2.5">
                               <span class="w-1.5 h-1.5 rounded-full bg-black/40 dark:bg-white/40 shrink-0 mt-2"></span>
@@ -305,7 +305,7 @@
                       <!-- Tech Badges -->
                       <div class="pt-2 flex flex-wrap gap-1.5">
                         {#each item.technologies as tech}
-                          <span class="px-3 py-1 bg-white dark:bg-black text-xs font-mono font-medium rounded-full text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
+                          <span class="px-3 py-1 bg-white dark:bg-black text-xs font-mono font-medium rounded-full text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10">
                             {tech}
                           </span>
                         {/each}
@@ -317,8 +317,8 @@
                 <!-- Desktop Opposite Side: Period & Location Callout -->
                 <div class="hidden md:flex md:w-1/2 md:pl-12 lg:pl-16 flex-col justify-center">
                   <span class="text-3xl lg:text-4xl font-mono font-bold text-black dark:text-white tracking-tight">{item.period}</span>
-                  <span class="text-sm sm:text-base font-medium text-gray-500 dark:text-zinc-400 uppercase tracking-wider mt-1">{item.metaSubtitle}</span>
-                  <span class="text-xs font-mono text-gray-400 dark:text-zinc-500 mt-1">{item.category}</span>
+                  <span class="text-sm sm:text-base font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mt-1">{item.metaSubtitle}</span>
+                  <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 mt-1">{item.category}</span>
                 </div>
 
               {:else}
@@ -326,8 +326,8 @@
                 <!-- Desktop Opposite Side: Period & Location Callout -->
                 <div class="hidden md:flex md:w-1/2 md:pr-12 lg:pr-16 flex-col justify-center text-right">
                   <span class="text-3xl lg:text-4xl font-mono font-bold text-black dark:text-white tracking-tight">{item.period}</span>
-                  <span class="text-sm sm:text-base font-medium text-gray-500 dark:text-zinc-400 uppercase tracking-wider mt-1">{item.metaSubtitle}</span>
-                  <span class="text-xs font-mono text-gray-400 dark:text-zinc-500 mt-1">{item.category}</span>
+                  <span class="text-sm sm:text-base font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mt-1">{item.metaSubtitle}</span>
+                  <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 mt-1">{item.category}</span>
                 </div>
 
                 <div class="w-full md:w-1/2 pl-12 sm:pl-16 md:pl-12 lg:pl-16 md:pr-0 flex justify-start">
@@ -335,10 +335,10 @@
                     <!-- Academic Card -->
                     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div
-                      class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
+                      class="group bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 flex flex-col justify-between w-full
                         {item.hasDetails
-                          ? 'interactable cursor-pointer hover:border-gray-400 dark:hover:border-white/30 hover:shadow-md'
-                          : 'hover:border-gray-300 dark:hover:border-white/20'}"
+                          ? 'interactable cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 hover:shadow-md'
+                          : 'hover:border-zinc-300 dark:hover:border-white/20'}"
                       data-type={item.hasDetails ? 'inspect' : undefined}
                       role={item.hasDetails ? 'button' : undefined}
                       tabindex={item.hasDetails ? 0 : undefined}
@@ -357,7 +357,7 @@
                             <div class="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
                               <span class="material-symbols-rounded text-xl">{item.icon}</span>
                             </div>
-                            <span class="md:hidden font-mono text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
+                            <span class="md:hidden font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                               {item.period}
                             </span>
                           </div>
@@ -366,20 +366,20 @@
                           </span>
                         </div>
 
-                        <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-white leading-tight mb-1">
+                        <h2 class="heading-card text-black dark:text-white mb-1">
                           {item.title}
                         </h2>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
+                        <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-4">
                           {item.subtitle}
                         </p>
 
-                        <p class="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-4">
+                        <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed mb-4">
                           {item.summary}
                         </p>
                       </div>
 
                       {#if item.hasDetails}
-                        <div class="mt-4 pt-2 flex items-center justify-between text-sm font-medium text-black dark:text-white group-hover:text-gray-500 dark:group-hover:text-gray-300 transition-colors">
+                        <div class="mt-4 pt-2 flex items-center justify-between text-sm font-medium text-black dark:text-white group-hover:text-zinc-500 dark:group-hover:text-zinc-300 transition-colors">
                           <span class="inline-flex items-center gap-2">
                             <span class="material-symbols-rounded text-base">search</span>
                             <span>{locale === 'it' ? 'Vedi esami, voti e tesi' : 'View courses, grades & thesis'}</span>
@@ -391,7 +391,7 @@
 
                   {:else}
                     <!-- Work Card -->
-                    <div class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-gray-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
+                    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/30 flex flex-col justify-between w-full">
                       <div>
                         <!-- Header: Icon, Mobile Period, Badge -->
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -399,30 +399,30 @@
                             <div class="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-sm">
                               <span class="material-symbols-rounded text-xl">{item.icon}</span>
                             </div>
-                            <span class="md:hidden font-mono text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
+                            <span class="md:hidden font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                               {item.period}
                             </span>
                           </div>
                           {#if item.badge}
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/10">
                               {item.badge}
                             </span>
                           {/if}
                         </div>
 
-                        <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-white leading-tight mb-1">
+                        <h2 class="heading-card text-black dark:text-white mb-1">
                           {item.role}
                         </h2>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
+                        <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-4">
                           {item.company} • {item.location}
                         </p>
 
-                        <p class="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-4">
+                        <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed mb-4">
                           {item.description}
                         </p>
 
                         <!-- Key Highlights -->
-                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400 font-light mb-5">
+                        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 font-light mb-5">
                           {#each item.keyPoints as point}
                             <li class="flex items-start gap-2.5">
                               <span class="w-1.5 h-1.5 rounded-full bg-black/40 dark:bg-white/40 shrink-0 mt-2"></span>
@@ -435,7 +435,7 @@
                       <!-- Tech Badges -->
                       <div class="pt-2 flex flex-wrap gap-1.5">
                         {#each item.technologies as tech}
-                          <span class="px-3 py-1 bg-white dark:bg-black text-xs font-mono font-medium rounded-full text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
+                          <span class="px-3 py-1 bg-white dark:bg-black text-xs font-mono font-medium rounded-full text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10">
                             {tech}
                           </span>
                         {/each}
@@ -451,25 +451,25 @@
       </div>
 
       <!-- Bottom Call-to-Action Card -->
-      <div class="mt-16 sm:mt-20 p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-gray-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+      <div class="mt-16 sm:mt-20 p-6 sm:p-8 rounded-[calc(1.8rem*var(--brm))] corner-squircle bg-white dark:bg-black border border-zinc-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
         <div>
           <h4 class="text-lg sm:text-xl font-bold text-black dark:text-white leading-snug mb-1">
             {locale === 'it' ? 'Vuoi scoprire i progetti o il mio setup personale?' : 'Want to explore projects or my personal setup?'}
           </h4>
-          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 font-light">
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-light">
             {locale === 'it'
               ? 'Consulta i progetti software, il mio workflow Neovim/Homelab su About, oppure scrivimi.'
               : 'Browse software projects, my Neovim/Homelab setup on About, or get in touch.'}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <Button variant="filled" href="/projects" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
+          <Button variant="filled" size="sm" href="/projects" data-type="internal">
             {locale === 'it' ? 'I Miei Progetti' : 'Explore Projects'}
           </Button>
-          <Button variant="outline" href="/about" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
+          <Button variant="outline" size="sm" href="/about" data-type="internal">
             {locale === 'it' ? 'About & Setup' : 'About & Setup'}
           </Button>
-          <Button variant="outline" href="/#contact" data-type="internal" padding="py-2 px-5" class="text-xs sm:text-sm font-semibold">
+          <Button variant="outline" size="sm" href="/#contact" data-type="internal">
             {locale === 'it' ? 'Contattami' : 'Get in Touch'}
           </Button>
         </div>

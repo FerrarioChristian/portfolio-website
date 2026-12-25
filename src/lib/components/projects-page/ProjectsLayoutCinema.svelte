@@ -33,16 +33,16 @@
   {#each featuredProjects as project, i}
     <section
       id={project.slug}
-      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
+      class="relative lg:snap-start w-full lg:h-screen lg:max-h-screen flex items-center justify-center py-12 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
     >
       <div class="w-full max-w-368 mx-auto flex flex-col gap-3.5 lg:gap-4">
         <!-- Clean Minimal Eyebrow (No top-right highlight chip) -->
         <div class="flex items-center justify-center gap-3">
-          <span class="font-mono text-xs tracking-widest uppercase text-gray-400 dark:text-zinc-500">
+          <span class="font-mono text-xs tracking-widest uppercase text-zinc-400 dark:text-zinc-500">
             {String(i + 1).padStart(2, '0')}
           </span>
-          <span class="w-6 h-px bg-gray-300 dark:bg-zinc-700"></span>
-          <span class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-zinc-400">
+          <span class="w-6 h-px bg-zinc-300 dark:bg-zinc-700"></span>
+          <span class="font-mono text-xs tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
             {project.category || 'Featured'}
           </span>
         </div>
@@ -50,7 +50,7 @@
         <!-- Exact 16:9 Visual Stage (width constrained by 62vh so 16:9 is NEVER cropped) -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div
-          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(64vh*16/9))] mx-auto aspect-video overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-400 dark:border-white/10 bg-gray-50 dark:bg-zinc-950"
+          class="interactable group cursor-pointer relative w-full lg:max-w-[min(100%,calc(64vh*16/9))] mx-auto aspect-video overflow-hidden rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-400 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950"
           data-type="inspect"
           role="button"
           tabindex="0"
@@ -79,12 +79,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start pt-1">
           <!-- Left: Compact Title + Tech Chips -->
           <div class="lg:col-span-4 flex flex-col gap-2.5">
-            <h2 class="text-[1.7rem] sm:text-[2rem] lg:text-[2.2rem] font-bold text-black dark:text-white leading-tight tracking-tight">
+            <h2 class="heading-section text-black dark:text-white">
               {project.title}
             </h2>
             <div class="flex flex-wrap gap-1.5">
               {#each project.technologies as tech}
-                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-[0.65rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                <span class="px-2.5 py-0.5 bg-white dark:bg-black text-[0.65rem] tracking-wider uppercase rounded-full text-zinc-600 dark:text-zinc-300 font-medium border border-zinc-200 dark:border-white/10">
                   {tech}
                 </span>
               {/each}
@@ -93,7 +93,7 @@
 
           <!-- Right: Spacious Description + Full-Width Space-Between Icon Actions -->
           <div class="lg:col-span-8 flex flex-col gap-3.5">
-            <p class="text-[1rem] sm:text-[1.08rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light">
+            <p class="text-[1rem] sm:text-[1.08rem] text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
               {t(project.description)}
             </p>
             <div class="flex items-center flex-wrap gap-8 w-full pt-2 dark:border-white/10 text-[0.95rem]">
@@ -189,19 +189,19 @@
   {#each secondaryPairs as pair, pairIdx}
     <section
       id={pairIdx === 0 ? 'selected-works' : `selected-works-${pairIdx + 1}`}
-      class="relative lg:snap-start w-full min-h-screen lg:h-screen lg:max-h-screen lg:min-h-0 flex items-center justify-center pt-6 pb-20 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
+      class="relative lg:snap-start w-full lg:h-screen lg:max-h-screen flex items-center justify-center py-12 lg:pt-6 lg:pb-16 px-[5%] lg:px-20 lg:overflow-hidden"
     >
       <div class="w-full max-w-[92rem] mx-auto flex flex-col gap-5 lg:gap-6">
         <div class="flex items-baseline justify-between gap-4">
           <div class="flex flex-col gap-1">
-            <span class="font-mono text-xs uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
               {locale === 'it' ? 'Approfondimenti & Case Study' : 'Selected Case Studies'}
             </span>
-            <h2 class="text-[1.6rem] sm:text-[2rem] font-bold text-black dark:text-white tracking-tight">
+            <h2 class="heading-section text-black dark:text-white">
               {locale === 'it' ? 'Altri Progetti Rilevanti' : 'More Featured Works'}
             </h2>
           </div>
-          <span class="font-mono text-xs text-gray-400 dark:text-zinc-500">
+          <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">
             {String(pairIdx + 1).padStart(2, '0')} / {String(secondaryPairs.length).padStart(2, '0')}
           </span>
         </div>
@@ -211,12 +211,12 @@
             {@const globalIdx = featuredProjects.length + pairIdx * 2 + cardIdx}
             <article
               id={project.slug}
-              class="group flex flex-col rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-gray-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-gray-300 dark:hover:border-white/20"
+              class="group flex flex-col rounded-[calc(1.5rem*var(--brm))] corner-squircle border border-zinc-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden transition-colors duration-300 hover:border-zinc-300 dark:hover:border-white/20"
             >
               <!-- Exact 16:9 Card Cover -->
               <!-- svelte-ignore a11y_click_events_have_key_events -->
               <div
-                class="interactable cursor-pointer relative w-full aspect-[16/9] overflow-hidden bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-white/10"
+                class="interactable cursor-pointer relative w-full aspect-[16/9] overflow-hidden bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-white/10"
                 data-type="inspect"
                 role="button"
                 tabindex="0"
@@ -244,26 +244,26 @@
               <!-- Compact Card Body -->
               <div class="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-3.5">
                 <div class="flex flex-col gap-2">
-                  <span class="font-mono text-[0.7rem] uppercase tracking-widest text-gray-400 dark:text-zinc-500">
+                  <span class="font-mono text-[0.7rem] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
                     {String(globalIdx + 1).padStart(2, '0')} · {project.category || 'Project'}
                   </span>
 
-                  <h3 class="text-[1.35rem] sm:text-[1.5rem] font-bold text-black dark:text-white tracking-tight leading-snug">
+                  <h3 class="heading-card text-black dark:text-white">
                     {project.title}
                   </h3>
 
-                  <p class="text-[0.9rem] text-[var(--color-brand-gray)] dark:text-gray-400 leading-relaxed font-light line-clamp-3">
+                  <p class="text-[0.9rem] text-zinc-600 dark:text-zinc-400 leading-relaxed font-light line-clamp-3">
                     {t(project.description)}
                   </p>
 
                   <div class="flex flex-wrap gap-1.5 pt-0.5">
                     {#each project.technologies.slice(0, 4) as tech}
-                      <span class="px-2 py-0.5 bg-gray-50 dark:bg-zinc-950 text-[0.65rem] tracking-wider uppercase rounded-full text-gray-600 dark:text-gray-300 font-medium border border-gray-200 dark:border-white/10">
+                      <span class="px-2 py-0.5 bg-zinc-50 dark:bg-zinc-950 text-[0.65rem] tracking-wider uppercase rounded-full text-zinc-600 dark:text-zinc-300 font-medium border border-zinc-200 dark:border-white/10">
                         {tech}
                       </span>
                     {/each}
                     {#if project.technologies.length > 4}
-                      <span class="px-2 py-0.5 text-[0.65rem] font-mono rounded-full text-gray-500 dark:text-zinc-400 border border-gray-200 dark:border-white/10">
+                      <span class="px-2 py-0.5 text-[0.65rem] font-mono rounded-full text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-white/10">
                         +{project.technologies.length - 4}
                       </span>
                     {/if}

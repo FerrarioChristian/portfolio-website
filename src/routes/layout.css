@@ -4,13 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-brand-gray: #555555;
-  --color-brand-dark: #353535;
-  --color-brand-light: #a3a3a3;
-  --color-brand-bg: #fafafa;
+  --font-weight-bold: 600;
 }
 
-/* Subsetted Material Symbols Rounded (~5.8 KB, 34 icons). Regenerate via Google Fonts &icon_names=... */
+/* Subsetted Material Symbols Rounded (~6.7 KB, 41 icons). Regenerate via Google Fonts &icon_names=... */
 @font-face {
   font-family: 'Material Symbols Rounded';
   font-style: normal;
@@ -42,6 +39,22 @@
     text-rendering: optimizeLegibility;
     font-feature-settings: 'liga';
   }
+
+  .heading-display {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08];
+  }
+
+  .heading-page {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12];
+  }
+
+  .heading-section {
+    @apply text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight;
+  }
+
+  .heading-card {
+    @apply text-xl sm:text-2xl font-bold tracking-tight leading-snug;
+  }
 }
 
 @layer base {
@@ -59,7 +72,7 @@
     padding: 0;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 640px) and (hover: hover) and (pointer: fine) {
     html,
     body,
     *,
@@ -82,6 +95,6 @@
   }
 
   h1, h2, h3, h4, h5, h6, b, strong {
-    font-weight: bold;
+    font-weight: 600;
   }
 }

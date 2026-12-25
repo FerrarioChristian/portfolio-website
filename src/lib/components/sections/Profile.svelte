@@ -3,33 +3,34 @@
 </script>
 
 <section id="profile" class="relative flex justify-center lg:gap-20 h-fit lg:h-[83vh] flex-col lg:flex-row mb-24 lg:mb-0 lg:mx-20 mx-[5%] pt-[4vh] box-border">
-  <div class="flex shrink-0 h-[275px] w-[275px] lg:h-[400px] lg:w-[400px] mx-auto lg:mx-0 mb-[2rem] lg:my-auto rounded-full corner-squircle overflow-hidden">
+  <div class="flex shrink-0 h-[275px] w-[275px] lg:h-[400px] lg:w-[400px] mx-auto lg:mx-0 mb-[2rem] lg:my-auto rounded-full corner-squircle overflow-hidden bg-black">
     <img
-      class="max-w-none"
-      style="scale: 1.23; position: relative; top: 59%; left: 60%; transform: translate(-50%, -50%);"
+      class="w-full h-full object-cover scale-[1.23] translate-x-[10%] translate-y-[9%]"
       src="/assets/profile-pic.png"
-      alt="Christian Ferrario profile picture"
+      alt="Christian Ferrario logo"
     />
   </div>
   <div class="self-center text-center">
-    <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-center">Hello, I'm</p>
-    <h1 class="text-[2rem] lg:text-[3rem] text-center dark:text-white whitespace-nowrap">Christian Ferrario</h1>
-    <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-[1.25rem] lg:text-[1.75rem] mb-[1rem]">Software Engineer</p>
+    <p class="font-semibold text-zinc-600 dark:text-zinc-300 text-center">Hello, I'm</p>
+    <h1 class="heading-page text-center text-black dark:text-white sm:whitespace-nowrap">Christian Ferrario</h1>
+    <p class="font-semibold text-zinc-600 dark:text-zinc-300 text-[1.25rem] lg:text-[1.75rem] mb-[1rem]">Software Engineer</p>
     <div class="flex justify-center gap-[1rem] flex-wrap lg:flex-nowrap">
       <Button
         variant="filled"
+        size="lg"
         href="/assets/CV Christian Ferrario.pdf"
         target="_blank"
         data-type="external"
-        class="w-[8rem] box-content"
+        class="min-w-[10rem]"
       >
         Download CV
       </Button>
       <Button
         variant="outline"
+        size="lg"
         href="#contact"
         data-type="internal"
-        class="w-[8rem] box-content"
+        class="min-w-[10rem]"
       >
         Contact Info
       </Button>

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { getLocale, t } from '$lib/i18n/locale.svelte';
+  import Button from '$lib/components/Button.svelte';
   import type { DegreeDetails } from '$lib/data/academic';
 
   interface Props {
@@ -11,6 +11,10 @@
   let { degree, onclose }: Props = $props();
 
   let locale = $derived(getLocale());
+  let dialogEl = $state<HTMLElement | null>(null);
+
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   // Helper to parse grades for descending sort (30L -> 31, 30 -> 30, ...)
   function getGradeWeight(grade: string): number {
@@ -31,16 +35,56 @@
       : []
   );
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') {
-      onclose();
-    }
-  }
+  $effect(() => {
+    if (!degree) return;
 
-  onMount(() => {
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const frameId = requestAnimationFrame(() => {
+      dialogEl?.focus({ preventScroll: true });
+    });
+
+    function handleKeydown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        onclose();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogEl) {
+        const focusables = Array.from(dialogEl.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+          (el) => el.offsetParent !== null
+        );
+        if (focusables.length === 0) {
+          e.preventDefault();
+          dialogEl.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (e.shiftKey) {
+          if (active === first || active === dialogEl || !dialogEl.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
     window.addEventListener('keydown', handleKeydown);
     return () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener('keydown', handleKeydown);
+      document.body.style.overflow = prevOverflow;
+      if (previouslyFocused?.isConnected) {
+        previouslyFocused.focus({ preventScroll: true });
+      }
     };
   });
 </script>
@@ -57,9 +101,11 @@
   >
     <!-- Modal Dialog Window (Pure black in dark mode, matching site palette) -->
     <div
-      class="relative w-full max-w-2xl bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[84vh] max-h-[730px] text-left transition-all duration-200 pointer-events-auto"
+      bind:this={dialogEl}
+      class="relative w-full max-w-2xl bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[84vh] max-h-[730px] text-left transition-all duration-200 pointer-events-auto outline-none"
       role="dialog"
       aria-modal="true"
+      aria-label={t(degree.title)}
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
     >
@@ -74,17 +120,17 @@
 
           <div class="min-w-0">
             <div class="flex items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10">
                 {t(degree.status)}
               </span>
-              <span class="text-xs font-medium text-gray-500 dark:text-zinc-400">
+              <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 {degree.period}
               </span>
             </div>
             <h3 class="text-lg sm:text-xl font-bold text-black dark:text-white tracking-tight leading-snug truncate">
               {t(degree.title)}
             </h3>
-            <p class="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 truncate">
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 truncate">
               {degree.subtitle}
             </p>
           </div>
@@ -92,7 +138,7 @@
 
         <!-- Close Button -->
         <button
-          class="group pointer-events-auto interactable shrink-0 w-10 h-10 rounded-full corner-squircle flex items-center justify-center bg-white/90 dark:bg-black/90 hover:bg-white dark:hover:bg-white/10 backdrop-blur-md border border-gray-200 dark:border-white/10 shadow-lg text-black dark:text-white transition-all duration-300 hover:scale-110 active:scale-95"
+          class="group pointer-events-auto interactable shrink-0 w-10 h-10 rounded-full corner-squircle flex items-center justify-center bg-white/90 dark:bg-black/90 hover:bg-white dark:hover:bg-white/10 backdrop-blur-md border border-zinc-200 dark:border-white/10 shadow-lg text-black dark:text-white transition-all duration-300 hover:scale-110 active:scale-95"
           data-type="action"
           onclick={onclose}
           aria-label={locale === 'it' ? 'Chiudi finestra' : 'Close modal'}
@@ -104,7 +150,7 @@
       <!-- Stats Overview (Minimal typography, pure background, no cards) -->
       <div class="flex items-baseline gap-8 px-5 sm:px-6 pt-1 pb-3 shrink-0">
         <div>
-          <span class="text-xs text-gray-500 dark:text-zinc-400 font-medium">
+          <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
             {locale === 'it' ? 'Voto Finale' : 'Final Grade'}
           </span>
           <p class="text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mt-0.5">
@@ -112,7 +158,7 @@
           </p>
         </div>
         <div>
-          <span class="text-xs text-gray-500 dark:text-zinc-400 font-medium">
+          <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
             {locale === 'it' ? 'Media Ponderata' : 'GPA'}
           </span>
           <p class="text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mt-0.5">
@@ -123,8 +169,8 @@
 
       <!-- Thesis Section (Pure white in light, pure black in dark, generous padding, cohesive buttons) -->
       {#if degree.thesis}
-        <div class="mx-5 sm:mx-6 mb-3 p-4 sm:p-5 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black shrink-0">
-          <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-zinc-400 font-mono mb-1.5">
+        <div class="mx-5 sm:mx-6 mb-3 p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-black shrink-0">
+          <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono mb-1.5">
             <span class="material-symbols-rounded text-base">history_edu</span>
             <span>{locale === 'it' ? 'Tesi di Laurea' : 'Thesis Project'}</span>
           </div>
@@ -133,36 +179,41 @@
             {t(degree.thesis.title)}
           </h4>
 
-          <p class="text-xs text-gray-500 dark:text-zinc-400 mt-1">
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
             {locale === 'it' ? 'Relatori:' : 'Supervisors:'} {degree.thesis.supervisor}
           </p>
 
           <div class="mt-3.5 flex flex-wrap items-center gap-2.5">
             {#if degree.thesis.projectSlug}
-              <a
+              <Button
+                variant="filled"
+                size="sm"
+                shape="pill"
                 href={`/projects?scrollTo=${degree.thesis.projectSlug}`}
                 data-type="internal"
                 onclick={onclose}
-                class="interactable inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-85 transition-all shadow-sm"
+                class="!inline-flex items-center gap-2 shadow-sm"
               >
                 <span class="material-symbols-rounded text-base">code</span>
                 <span>{locale === 'it' ? 'Progetto Omnideps' : 'Omnideps Project'}</span>
                 <span class="material-symbols-rounded text-base">arrow_forward</span>
-              </a>
+              </Button>
             {/if}
 
             {#if degree.thesis.pdfUrl}
-              <a
+              <Button
+                variant="outline"
+                size="sm"
+                shape="pill"
                 href={degree.thesis.pdfUrl}
                 target="_blank"
-                rel="noopener noreferrer"
                 data-type="external"
-                class="interactable inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-gray-300 dark:border-white/20 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all"
+                class="!inline-flex items-center gap-2"
               >
                 <span class="material-symbols-rounded text-base">description</span>
                 <span>{locale === 'it' ? 'Leggi la Tesi (PDF)' : 'Read Thesis (PDF)'}</span>
                 <span class="material-symbols-rounded text-sm opacity-60">open_in_new</span>
-              </a>
+              </Button>
             {/if}
           </div>
         </div>
@@ -172,10 +223,10 @@
       <div class="flex-1 min-h-0 flex flex-col px-5 sm:px-6 pb-5 pt-1">
         <!-- Section Title (No divider line) -->
         <div class="flex items-center justify-between pb-2 px-1 shrink-0">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             {locale === 'it' ? 'Esami Sostenuti' : 'Passed Exams'}
           </span>
-          <span class="text-xs text-gray-400 dark:text-zinc-500 font-medium">
+          <span class="text-xs text-zinc-400 dark:text-zinc-500 font-medium">
             {sortedExams.length} {locale === 'it' ? 'insegnamenti' : 'courses'}
           </span>
         </div>
@@ -189,7 +240,7 @@
                   {t(exam.name)}
                 </h5>
                 {#if exam.area || exam.date}
-                  <div class="flex items-center gap-1.5 mt-0.5 text-xs text-gray-500 dark:text-zinc-400">
+                  <div class="flex items-center gap-1.5 mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                     {#if exam.area}
                       <span class="truncate">{t(exam.area)}</span>
                     {/if}
@@ -209,7 +260,7 @@
                     ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                     : exam.grade === '30'
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                      : 'text-black dark:text-white border border-gray-200 dark:border-white/10'}">
+                      : 'text-black dark:text-white border border-zinc-200 dark:border-white/10'}">
                   {exam.grade}
                 </span>
               </div>
