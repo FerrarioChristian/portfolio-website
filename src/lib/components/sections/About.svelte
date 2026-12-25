@@ -87,7 +87,7 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2.5">
           <Button
             variant="filled"
             size="md"
@@ -103,7 +103,22 @@
             <span class="material-symbols-rounded text-xl">arrow_forward</span>
           </Button>
 
-          <div class="flex gap-2.5">
+          <Button
+            variant="outline"
+            size="md"
+            href="/about"
+            data-sveltekit-preload-data="hover"
+            data-type="internal"
+            class="w-full !flex items-center justify-between text-sm sm:text-base"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-rounded text-xl">terminal</span>
+              <span>{locale === 'it' ? 'Conoscimi Meglio' : 'Get to Know Me'}</span>
+            </span>
+            <span class="material-symbols-rounded text-xl">arrow_forward</span>
+          </Button>
+
+          <div class="flex gap-2.5 pt-1">
             <Button
               variant="outline"
               size="sm"
