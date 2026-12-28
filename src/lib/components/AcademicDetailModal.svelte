@@ -26,12 +26,7 @@
   // Sorted exams in descending order of grade
   let sortedExams = $derived(
     degree
-      ? [...degree.exams].sort((a, b) => {
-          const diff = getGradeWeight(b.grade) - getGradeWeight(a.grade);
-          if (diff !== 0) return diff;
-          if (b.cfu !== a.cfu) return b.cfu - a.cfu;
-          return (b.date || '').localeCompare(a.date || '');
-        })
+      ? [...degree.exams].sort((a, b) => getGradeWeight(b.grade) - getGradeWeight(a.grade))
       : []
   );
 

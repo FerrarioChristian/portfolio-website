@@ -17,7 +17,6 @@ export interface DegreeDetails {
   finalGrade: string; // e.g. '110L / 110' or '103 / 110'
   finalGradeLabel: Localized<string>;
   gpa: string; // e.g. '29.36 / 30'
-  cfuTotal: number;
   thesis?: {
     title: Localized<string>;
     supervisor: string;
@@ -47,7 +46,6 @@ export const academicDegrees: Record<'magistrale' | 'triennale', DegreeDetails> 
       en: '110 with Honors'
     },
     gpa: '29.36 / 30',
-    cfuTotal: 120,
     thesis: {
       title: {
         it: 'A Language-Agnostic Framework for Dependency Extraction',
@@ -173,7 +171,6 @@ export const academicDegrees: Record<'magistrale' | 'triennale', DegreeDetails> 
       en: '103 / 110'
     },
     gpa: '26.20 / 30',
-    cfuTotal: 180,
     thesis: {
       title: {
         it: 'Architetture e Performance delle Applicazioni Web: Tecniche di Rendering e Gestione delle Risorse',

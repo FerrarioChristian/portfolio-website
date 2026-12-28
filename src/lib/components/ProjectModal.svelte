@@ -188,12 +188,12 @@
               {/if}
               {#if project.docs}
                 <Button variant="outline" size="lg" href={project.docs} target="_blank">
-                  {getLocale() === 'it' ? 'Documentazione' : 'Documentation'}
+                  Docs Site
                 </Button>
               {/if}
               {#if project.report}
                 <Button variant="outline" size="lg" href={project.report} target="_blank">
-                  Read Report
+                  PDF Report
                 </Button>
               {/if}
             </div>

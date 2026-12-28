@@ -55,8 +55,8 @@
       title: locale === 'it' ? 'Staging & Produzione' : 'Staging & Production',
       icon: 'rocket_launch',
       desc: locale === 'it'
-        ? 'Ospita le demo live dei miei progetti (Omnideps, Timetrack, Snakey) prima e durante il rilascio.'
-        : 'Hosts live deployments and staging previews for my projects (Omnideps, Timetrack, Snakey).'
+        ? 'Ospita le demo live dei miei progetti (Omnideps, Diem, Snakey) prima e durante il rilascio.'
+        : 'Hosts live deployments and staging previews for my projects (Omnideps, Diem, Snakey).'
     }
   ]);
 </script>

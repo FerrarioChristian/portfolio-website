@@ -112,7 +112,7 @@
             href={`/projects?scrollTo=${activeProject.slug}`}
             data-sveltekit-preload-data="hover"
           >
-            {locale === 'it' ? 'Case Study' : 'Case Study'}
+            Case Study
           </Button>
 
           <Button
@@ -131,7 +131,7 @@
               href={activeProject.docs}
               target="_blank"
             >
-              {locale === 'it' ? 'Documentazione' : 'Docs'}
+              Docs Site
             </Button>
           {/if}
 
@@ -142,7 +142,7 @@
               href={activeProject.report}
               target="_blank"
             >
-              Report PDF
+              PDF Report
             </Button>
           {/if}
         </div>

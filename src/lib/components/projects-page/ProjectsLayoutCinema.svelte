@@ -157,7 +157,7 @@
                     <path d="M16 13H8" />
                     <path d="M16 17H8" />
                   </svg>
-                  <span>{locale === 'it' ? 'Documentazione' : 'Docs'}</span>
+                  <span>Docs Site</span>
                 </Button>
               {/if}
 
@@ -175,7 +175,7 @@
                     <path d="M12 18v-6" />
                     <path d="m9 15 3 3 3-3" />
                   </svg>
-                  <span>Read Report</span>
+                  <span>PDF Report</span>
                 </Button>
               {/if}
             </div>
@@ -332,7 +332,7 @@
                         <path d="M16 13H8" />
                         <path d="M16 17H8" />
                       </svg>
-                      <span>Docs</span>
+                      <span>Docs Site</span>
                     </Button>
                   {/if}
 
@@ -350,7 +350,7 @@
                         <path d="M12 18v-6" />
                         <path d="m9 15 3 3 3-3" />
                       </svg>
-                      <span>Report</span>
+                      <span>PDF Report</span>
                     </Button>
                   {/if}
                 </div>
