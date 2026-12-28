@@ -147,7 +147,7 @@
 <div class="w-full max-w-[90rem] mx-auto flex flex-col justify-between">
   <!-- Header (Aligned with Site Typography) -->
   <div class="text-center mb-4 sm:mb-5 lg:mb-6">
-    <p class="font-semibold text-sm sm:text-base text-[var(--color-brand-gray)] dark:text-gray-300 text-center mb-1">
+    <p class="font-semibold text-sm sm:text-base text-zinc-600 dark:text-zinc-300 text-center mb-1">
       {locale === 'it' ? 'Competenze & Tecnologie' : 'Skills & Technologies'}
     </p>
     <h2 class="text-[2rem] sm:text-[2.4rem] lg:text-[2.85rem] font-bold text-center text-black dark:text-white tracking-tight">
@@ -166,7 +166,7 @@
           class="interactable p-3 sm:p-3.5 lg:p-4 rounded-[calc(1.25rem*var(--brm))] corner-squircle border transition-colors duration-200 cursor-pointer flex items-center justify-between gap-3 text-left
             {selectedId === item.id
               ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md'
-              : 'bg-white dark:bg-black text-black dark:text-white border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30'}"
+              : 'bg-white dark:bg-black text-black dark:text-white border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30'}"
           data-type="action"
           onclick={() => selectedId = item.id}
           onmouseenter={() => selectedId = item.id}
@@ -193,7 +193,7 @@
     </div>
 
     <!-- Right: Detailed Spec Panel (7 cols - Relaxed & Aligned) -->
-    <div class="lg:col-span-7 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 flex flex-col justify-between shadow-sm text-left">
+    <div class="lg:col-span-7 bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[calc(1.8rem*var(--brm))] corner-squircle p-5 sm:p-6 flex flex-col justify-between shadow-sm text-left">
       <div>
         <!-- Tech Header (No top-right chip, cohesive typography) -->
         <div class="mb-5">
@@ -201,28 +201,28 @@
             <h3 class="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight leading-snug">
               {activeItem.name}
             </h3>
-            <span class="text-xs text-gray-500 dark:text-gray-400 font-medium shrink-0">
+            <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium shrink-0">
               {activeItem.category}
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 font-normal">
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-normal">
             {activeItem.role}
           </p>
         </div>
 
         <!-- Why I used it (No matryoshka card, clean typography) -->
         <div class="mb-5">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500 mb-1.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1.5">
             {locale === 'it' ? 'Perché l\'ho usato e cosa ci ho fatto' : 'Why I used it & what I built'}
           </h4>
-          <p class="text-sm sm:text-[0.95rem] text-gray-800 dark:text-gray-200 leading-relaxed font-normal">
+          <p class="text-sm sm:text-[0.95rem] text-zinc-800 dark:text-zinc-200 leading-relaxed font-normal">
             {activeItem.why}
           </p>
         </div>
 
         <!-- Key Highlight (No bordered sub-card) -->
         <div class="mb-5">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500 mb-1">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1">
             {locale === 'it' ? 'Aspetto chiave del progetto' : 'Key technical highlight'}
           </h4>
           <p class="text-sm sm:text-[0.95rem] font-medium text-black dark:text-white">
@@ -232,12 +232,12 @@
 
         <!-- Techs involved -->
         <div>
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500 mb-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
             {locale === 'it' ? 'Strumenti e librerie collegate' : 'Related tools & ecosystem'}
           </h4>
           <div class="flex flex-wrap gap-1.5">
             {#each activeItem.techs as tech}
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white dark:bg-black border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium">
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white dark:bg-black border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-medium">
                 {tech}
               </span>
             {/each}
@@ -248,7 +248,7 @@
       <!-- Footer action: Link to case study -->
       <div class="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <span class="text-xs text-gray-400 dark:text-zinc-500 block">
+          <span class="text-xs text-zinc-400 dark:text-zinc-500 block">
             {locale === 'it' ? 'Vedi nel progetto:' : 'See in project:'}
           </span>
           <span class="text-sm font-semibold text-black dark:text-white">

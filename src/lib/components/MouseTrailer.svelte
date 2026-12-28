@@ -5,6 +5,10 @@
   let effectEnabled = true;
 
   onMount(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
+
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
     let cursorX = mouseX;
@@ -167,6 +171,12 @@
     justify-content: center;
     align-items: center;
     will-change: left, top, width, height;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .cursor {
+      display: none !important;
+    }
   }
 
   /* Default mousedown click */

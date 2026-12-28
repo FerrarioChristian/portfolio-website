@@ -8,28 +8,30 @@
       class="max-w-none"
       style="scale: 1.23; position: relative; top: 59%; left: 60%; transform: translate(-50%, -50%);"
       src="/assets/profile-pic.png"
-      alt="Christian Ferrario profile picture"
+      alt="Christian Ferrario logo"
     />
   </div>
   <div class="self-center text-center">
-    <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-center">Hello, I'm</p>
-    <h1 class="text-[2rem] lg:text-[3rem] text-center dark:text-white whitespace-nowrap">Christian Ferrario</h1>
-    <p class="font-semibold text-[var(--color-brand-gray)] dark:text-gray-300 text-[1.25rem] lg:text-[1.75rem] mb-[1rem]">Software Engineer</p>
+    <p class="font-semibold text-zinc-600 dark:text-zinc-300 text-center">Hello, I'm</p>
+    <h1 class="heading-page text-center text-black dark:text-white sm:whitespace-nowrap">Christian Ferrario</h1>
+    <p class="font-semibold text-zinc-600 dark:text-zinc-300 text-[1.25rem] lg:text-[1.75rem] mb-[1rem]">Software Engineer</p>
     <div class="flex justify-center gap-[1rem] flex-wrap lg:flex-nowrap">
       <Button
         variant="filled"
+        size="lg"
         href="/assets/CV Christian Ferrario.pdf"
         target="_blank"
         data-type="external"
-        class="w-[8rem] box-content"
+        class="min-w-[10rem]"
       >
         Download CV
       </Button>
       <Button
         variant="outline"
+        size="lg"
         href="#contact"
         data-type="internal"
-        class="w-[8rem] box-content"
+        class="min-w-[10rem]"
       >
         Contact Info
       </Button>

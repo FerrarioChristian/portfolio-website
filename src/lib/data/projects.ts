@@ -46,19 +46,19 @@ export const projects: Project[] = [
     icon: 'timer',
     imageLight: '/assets/projects/diem/cover.jpg',
     imageDark: '/assets/projects/diem/cover.jpg',
-    github: 'https://github.com/FerrarioChristian/timetrack',
+    github: 'https://github.com/FerrarioChristian/diem',
     demo: 'https://diem.ferraa.it',
     docs: 'https://docs.diem.ferraa.it',
     technologies: ['SvelteKit 5', 'TypeScript', 'Bun', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS v4', 'shadcn-svelte', 'MCP'],
     description: {
-      it: 'Workspace personale di produttività e time tracking multi-utente (evoluzione e rebrand di TimeTrack), riscritto da zero in TypeScript e SvelteKit 5 (Runes). Unisce centro di comando Today, pianificatore serale con reflow e task paralleli, routine cicliche con heatmap, localizzazione in 5 lingue, server MCP per agenti AI e sito di documentazione dedicato.',
-      en: 'Self-hosted, multi-user personal productivity and time-tracking workspace (rebranded evolution of TimeTrack), rewritten from scratch in TypeScript and SvelteKit 5 (Runes). Unifies a real-time Today command center, overnight-aware planner with day reflow and parallel tasks, cyclic routines with heatmaps, 5-language localization, a built-in MCP server, and a dedicated docs site.'
+      it: 'Workspace personale di produttività e time tracking multi-utente, nato come riscrittura completa da zero di un progetto universitario (TimeTrack v0) in un progetto a lungo termine in TypeScript e SvelteKit 5 (Runes). Unisce centro di comando Today, pianificatore serale con reflow e task paralleli, routine cicliche con heatmap, localizzazione in 5 lingue, server MCP per agenti AI e sito di documentazione dedicato.',
+      en: 'Self-hosted, multi-user personal productivity and time-tracking workspace, born as a complete ground-up rewrite of a university project (TimeTrack v0) into a long-term project built with TypeScript and SvelteKit 5 (Runes). Unifies a real-time Today command center, overnight-aware planner with day reflow and parallel tasks, cyclic routines with heatmaps, 5-language localization, a built-in MCP server, and a dedicated docs site.'
     },
     isFeatured: true,
     category: 'Full-Stack Web',
     highlight: {
-      it: 'Personal Daily OS in SvelteKit 5, TypeScript & MCP',
-      en: 'Personal Daily OS in SvelteKit 5, TypeScript & MCP'
+      it: 'Workspace Personale in SvelteKit 5, TypeScript & MCP',
+      en: 'Personal Productivity Workspace in SvelteKit 5, TypeScript & MCP'
     }
   },
   {
@@ -104,6 +104,26 @@ export const projects: Project[] = [
     report: '/reports/jpeg-converter.pdf'
   },
   {
+    slug: 'svelte-unused-components',
+    title: 'Svelte Unused Components',
+    icon: 'terminal',
+    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
+    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/svelte-unused-components',
+    demo: '',
+    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
+    description: {
+      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
+      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
+    },
+    isFeatured: true,
+    category: 'Developer Tooling',
+    highlight: {
+      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
+      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
+    }
+  },
+  {
     slug: 'assettocorsa-rpm-led',
     title: 'Assetto Corsa RPM LEDs',
     icon: 'speed',
@@ -121,27 +141,6 @@ export const projects: Project[] = [
     highlight: {
       it: 'Telemetria Rust, GUI Nativa & WLED ESP32',
       en: 'Real-Time Rust Telemetry, Native GUI & ESP32 WLED'
-    }
-  },
-  {
-    slug: 'svelte-unused-components',
-    title: 'Svelte Unused Components (suc)',
-    icon: 'terminal',
-    imageLight: '/assets/projects/svelte-unused-components/cover-light.jpg',
-    imageDark: '/assets/projects/svelte-unused-components/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/svelte-unused-components',
-    demo: '',
-    technologies: ['Go', 'Pure-Go Lexer/Parser', 'Reachability Graph', 'SvelteKit / Vite', 'CLI'],
-    description: {
-      it: 'Analizzatore statico pure-Go a zero dipendenze esterne per rilevare componenti .svelte morti o irraggiungibili in codebase Svelte 3/4/5, SvelteKit e Vite, tramite lexer JS/TS dedicato e grafo delle dipendenze symbol-aware.',
-      en: 'Zero-dependency, pure-Go static analyzer that detects dead or unreachable .svelte components across Svelte 3/4/5, SvelteKit, and Vite codebases using a custom JS/TS lexer/parser and a symbol-aware reachability graph.'
-    },
-    isFeatured: true,
-    isMinor: false,
-    category: 'Developer Tooling',
-    highlight: {
-      it: 'Lexer Pure-Go & Reachability Graph per SvelteKit',
-      en: 'Pure-Go Lexer & Reachability Graph for SvelteKit'
     }
   },
   {
@@ -186,7 +185,22 @@ export const projects: Project[] = [
       en: 'Comparative Benchmark & Fairness Audit'
     }
   },
-
+  {
+    slug: 'sudoku-solver',
+    title: 'Sudoku Solver',
+    icon: 'grid_on',
+    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
+    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
+    github: 'https://github.com/FerrarioChristian/sudoku-solver',
+    demo: '',
+    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
+    description: {
+      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
+      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
+    },
+    isFeatured: false,
+    category: 'Algorithms & GUI'
+  },
   {
     slug: 'snake',
     title: 'Snakey',
@@ -208,22 +222,6 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: 'sudoku-solver',
-    title: 'Sudoku Solver',
-    icon: 'grid_on',
-    imageLight: '/assets/projects/sudoku-solver/cover-light.jpg',
-    imageDark: '/assets/projects/sudoku-solver/cover-dark.jpg',
-    github: 'https://github.com/FerrarioChristian/sudoku-solver',
-    demo: '',
-    technologies: ['C++', 'Qt Framework', 'OOP', 'Backtracking DFS'],
-    description: {
-      it: 'Applicazione GUI in C++/Qt per la risoluzione di Sudoku. Algoritmo di Backtracking DFS visualizzato e animato in tempo reale.',
-      en: 'A C++/Qt GUI application that solves Sudoku puzzles. Demonstrates algorithmic problem-solving with real-time visual Backtracking.'
-    },
-    isFeatured: false,
-    category: 'Algorithms & GUI'
-  },
-  {
     slug: 'timetrack-v0',
     title: 'TimeTrack v0',
     icon: 'schedule',
@@ -237,7 +235,6 @@ export const projects: Project[] = [
       en: 'Legacy (v0) version built with Java/Spring Boot. No longer maintained and superseded by Diem — a brand-new, ground-up rewrite in TypeScript and SvelteKit 5.'
     },
     isFeatured: false,
-    isMinor: false,
     category: 'Full-Stack Web (Legacy)',
     highlight: {
       it: 'Versione Legacy Java/Spring Boot (Sostituita da Diem)',
@@ -279,7 +276,6 @@ export const projects: Project[] = [
       it: 'Pipeline ELT end-to-end e Data Warehouse (Star Schema) progettato con DuckDB e dbt per analizzare vendite e-commerce multi-canale.',
       en: 'End-to-end ELT pipeline and Data Warehouse (Star Schema) built to analyze multi-channel e-commerce sales.'
     },
-    isMinor: false,
     isFeatured: false,
     category: 'Data Engineering'
   },
@@ -370,7 +366,7 @@ export const projects: Project[] = [
     technologies: ['SvelteKit', 'TailwindCSS'],
     description: {
       it: 'Sito portfolio personale sviluppato con SvelteKit 5 e Svelte Runes, Tailwind CSS v4, dark mode nativa e design reattivo con scroll snapping.',
-      en: 'Personal portfolio website featuring dark mode, scroll snapping, and responsive design.'
+      en: 'Personal portfolio website built with SvelteKit 5 and Svelte Runes, Tailwind CSS v4, native dark mode, and a responsive design with scroll snapping.'
     },
     isFeatured: false,
     isMinor: true

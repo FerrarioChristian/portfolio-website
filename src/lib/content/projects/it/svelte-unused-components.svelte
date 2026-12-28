@@ -5,7 +5,7 @@
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
       Zero Componenti Morti.<br/>Zero Dipendenze.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
       Nelle applicazioni SvelteKit e Vite che crescono nel tempo, file <code>.svelte</code> inutilizzati si accumulano silenziosamente dietro barrel export, rotte rifattorizzate e cicli morti. <strong>suc</strong> (<code>svelte-unused-components</code>) è un analizzatore statico per la produzione scritto in <strong>100% pure Go</strong> (<code>CGO_ENABLED=0</code>): tokenizza moduli Svelte, mdsvex, HTML, TypeScript e JavaScript, risolve alias del framework ed esegue analisi di raggiungibilità symbol-aware in pochi millisecondi.
     </p>
   </section>
@@ -74,18 +74,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Parsing Lessicale Reale,<br/>Addio Regex Fragili
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Gli script ingenui basati su sottostringhe del basename soffrono di falsi negativi (<code class="text-zinc-700 dark:text-zinc-300">Button.svelte</code> che fa match dentro <code class="text-zinc-700 dark:text-zinc-300">UsedButton.svelte</code>, import commentati o collisioni tra cartelle) e si perdono i componenti caricati da file TypeScript o barrel.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         <strong>suc</strong> implementa un lexer e un parser dedicati in pure Go senza dipendere da Node.js o binding CGO. Tokenizza con precisione commenti, template literal annidati, regex literal, <code class="text-zinc-700 dark:text-zinc-300">import()</code> dinamici e pattern <code class="text-zinc-700 dark:text-zinc-300">import.meta.glob</code> di Vite.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Nativo per Svelte 5 &amp; SvelteKit:</strong> Gestisce più blocchi <code class="text-zinc-700 dark:text-zinc-300">&lt;script&gt;</code>, attributi <code class="text-zinc-700 dark:text-zinc-300">generics="T extends ..."</code>, moduli rune <code class="text-zinc-700 dark:text-zinc-300">.svelte.ts</code> e rotte <code class="text-zinc-700 dark:text-zinc-300">+page@layout.svelte</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Nativo per Svelte 5 &amp; SvelteKit:</strong> Gestisce più blocchi <code class="text-zinc-700 dark:text-zinc-300">&lt;script&gt;</code>, attributi <code class="text-zinc-700 dark:text-zinc-300">generics="T extends ..."</code>, moduli rune <code class="text-zinc-700 dark:text-zinc-300">.svelte.ts</code> e rotte <code class="text-zinc-700 dark:text-zinc-300">+page@layout.svelte</code>.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Scoping su Sottocartelle:</strong> Eseguendo <code class="text-zinc-700 dark:text-zinc-300">suc ./src/lib/legacy</code> costruisce comunque il grafo dell'intero repository per non perdere gli import provenienti da <code class="text-zinc-700 dark:text-zinc-300">src/routes</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Scoping su Sottocartelle:</strong> Eseguendo <code class="text-zinc-700 dark:text-zinc-300">suc ./src/lib/legacy</code> costruisce comunque il grafo dell'intero repository per non perdere gli import provenienti da <code class="text-zinc-700 dark:text-zinc-300">src/routes</code>.
         </li>
       </ul>
     </div>
@@ -98,18 +98,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Barrel Symbol-Aware<br/>&amp; Rilevamento Cicli Morti
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Librerie UI come <code>shadcn-svelte</code> riesportano decine di componenti da file barrel (<code>index.ts</code>). Se una pagina importa soltanto <code>{'{'} Button {'}'}</code> dal barrel, un analizzatore a livello di file considererebbe usati anche tutti gli altri componenti riesportati nello stesso <code>index.ts</code>.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         <strong>suc</strong> traccia i singoli simboli riesportati attraverso i barrel puri e avvia la visita solo dai veri entry point applicativi, smascherando sia export inutilizzati nei barrel sia cicli morti isolati (<code class="text-zinc-700 dark:text-zinc-300">A &harr; B</code>).
       </p>
-      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Classificazione Chiara del Motivo:</strong> Ogni risultato indica se il componente è <code>unreferenced</code>, <code>unreachable</code>, <code>only_in_barrels</code> o <code>only_in_tests</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Classificazione Chiara del Motivo:</strong> Ogni risultato indica se il componente è <code>unreferenced</code>, <code>unreachable</code>, <code>only_in_barrels</code> o <code>only_in_tests</code>.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Validato su Codebase Reali:</strong> Testato su Diem (472 file sorgenti, 295 componenti, Node subpath <code>#lib/*</code>), isolando in 63 ms gli unici 4 sotto-componenti UI realmente inutilizzati.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Validato su Codebase Reali:</strong> Testato su Diem (472 file sorgenti, 295 componenti, Node subpath <code>#lib/*</code>), isolando in 63 ms gli unici 4 sotto-componenti UI realmente inutilizzati.
         </li>
       </ul>
     </div>
@@ -223,27 +223,27 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Progettato per CI/CD<br/>e Workflow Quotidiani
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Pensato come quality gate immediato: eseguilo in locale con diagnostica dettagliata (<code class="text-zinc-700 dark:text-zinc-300">-v</code> stampa config, alias ed entry point su <code>stderr</code>) oppure integralo in GitHub Actions con <code class="text-zinc-700 dark:text-zinc-300">--fail-on-unused</code> e output JSON strutturato.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Regole di Ignore Flessibili:</strong> Rispetta automaticamente <code>.gitignore</code>, <code>.sucignore</code>, file <code>-i</code> personalizzati e glob ripetibili <code>--ignore</code> / <code>--entry</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Regole di Ignore Flessibili:</strong> Rispetta automaticamente <code>.gitignore</code>, <code>.sucignore</code>, file <code>-i</code> personalizzati e glob ripetibili <code>--ignore</code> / <code>--entry</code>.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Isolamento Test &amp; Stories:</strong> I componenti importati solo da <code>*.test.*</code>, <code>*.spec.*</code> o <code>*.stories.svelte</code> vengono segnalati di default (configurabile con <code>--include-tests</code> / <code>--include-stories</code>).
+          <strong class="text-zinc-900 dark:text-white font-semibold">Isolamento Test &amp; Stories:</strong> I componenti importati solo da <code>*.test.*</code>, <code>*.spec.*</code> o <code>*.stories.svelte</code> vengono segnalati di default (configurabile con <code>--include-tests</code> / <code>--include-stories</code>).
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Pubblicato su npm &amp; GitHub Releases:</strong> Eseguibile al volo senza Go installato tramite <code class="text-zinc-700 dark:text-zinc-300">npx svelte-unused-components</code> o <code class="text-zinc-700 dark:text-zinc-300">bunx svelte-unused-components</code> (con verifica SHA256 automatica) oltre a <code class="text-zinc-700 dark:text-zinc-300">go install</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Pubblicato su npm &amp; GitHub Releases:</strong> Eseguibile al volo senza Go installato tramite <code class="text-zinc-700 dark:text-zinc-300">npx svelte-unused-components</code> o <code class="text-zinc-700 dark:text-zinc-300">bunx svelte-unused-components</code> (con verifica SHA256 automatica) oltre a <code class="text-zinc-700 dark:text-zinc-300">go install</code>.
         </li>
       </ul>
     </div>
   </section>
 
   <!-- 4. UNDER THE HOOD -->
-  <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
+  <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
     <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] dark:text-white">Sotto il Cofano</h3>
-    <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
+    <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
       Architettura pulita sotto <code>internal/</code>, verificata con il race detector e i benchmark standard di Go.
     </p>
 
@@ -252,7 +252,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-cyan-500">
           internal/parser &amp; config
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Lexer JS/TS a stati (distingue regex literal da divisioni e template <code>${'{'}...{'}'}</code> annidati), scanner Svelte/mdsvex, rimozione commenti JSONC ed estrattore per config JS/TS.
         </p>
       </div>
@@ -261,7 +261,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-orange-500">
           internal/resolver
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Risoluzione in-memory per <code>$lib</code>, path di <code>tsconfig</code>, alias Vite/SvelteKit, <code>#imports</code> di Node, remapping TypeScript <code>.js</code>&rarr;<code>.ts</code> / <code>.svelte.js</code>&rarr;<code>.svelte.ts</code> e <code>import.meta.glob</code>.
         </p>
       </div>
@@ -270,7 +270,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">
           internal/graph &amp; analyzer
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Worker pool limitato e lock-free (<code>atomic.Int64</code> su <code>GOMAXPROCS</code>), output deterministico ordinato e visita BFS a livello di singolo simbolo.
         </p>
       </div>
@@ -279,7 +279,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-purple-500">
           Test -race &amp; Benchmark
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Suite completa di unit test ed end-to-end su fixture SvelteKit/Vite/librerie verificata con <code>go test -race</code>: <strong>2,39 ms</strong> su 100 componenti e <strong>9,65 ms</strong> su 500 componenti.
         </p>
       </div>

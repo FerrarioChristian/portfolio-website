@@ -1,49 +1,62 @@
-<img width="1552" alt="Hero section screenshot" src="https://github.com/FerrarioChristian/portfolio-website/assets/45001982/af04b5e3-a207-4515-9515-6a8356ed4b18">
-# sv
+# Christian Ferrario — Portfolio Website
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Personal software engineering portfolio showcasing projects, architectural case studies, academic background, work experience, and personal developer workflow.
 
-## Creating a project
+**Live:** [www.ferraa.it](https://www.ferraa.it)
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Highlights
 
-```sh
-# create a new project
-npx sv create my-app
+- **Static Site Generation (SSG):** Built with SvelteKit 2, Svelte 5 Runes, and `@sveltejs/adapter-static` with full prerendering.
+- **Projects & Interactive Case Studies (`/projects`):** Tiered showcase featuring full-screen featured projects, secondary case studies, an archive of smaller CS explorations, and lazy-loaded bilingual case study modals with light/dark previews.
+- **Unified Journey (`/experience`):** Alternating chronological timeline combining academic degrees (with interactive exam transcripts and thesis PDFs) and industry experience.
+- **Beyond Code (`/about`):** Terminal-first development workflow (Ghostty, tmux, Neovim), always-on Linux home lab setup, competitive Counter-Strike, and DIY sim racing hardware.
+- **Bilingual (IT / EN):** Client-side reactive localization without duplicate routes, persisted in `localStorage` with browser locale detection.
+- **Design System:** Tailwind CSS v4 (CSS-first), `zinc` monochrome palette, native light/dark theme toggle, squircle corner tokens (`@toolwind/corner-shape`), desktop scroll-snap on the home page, and a pointer-gated custom cursor trailer.
+
+## Tech Stack
+
+- **Framework:** [SvelteKit 2](https://svelte.dev/docs/kit) & [Svelte 5](https://svelte.dev) (Runes)
+- **Language:** TypeScript
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com) + [`@toolwind/corner-shape`](https://github.com/toolwind/corner-shape)
+- **Bundler:** Vite 8
+- **Deployment:** Static output via `@sveltejs/adapter-static`
+
+## Project Structure
+
+```text
+src/
+├── routes/                  # Pages (/, /projects, /experience, /about) & layout.css
+└── lib/
+    ├── components/          # UI primitives, modals, header/footer, page sections
+    ├── content/projects/    # Bilingual (it/ & en/) case study components
+    ├── data/                # Structured datasets (projects.ts, academic.ts, about.ts)
+    └── i18n/                # Reactive locale store & t() helper
+static/
+├── assets/                  # Project covers, case study media, CV
+├── fonts/                   # Local subsetted Material Symbols Rounded font
+├── reports/                 # Project PDF reports
+└── theses/                  # B.Sc. and M.Sc. thesis PDFs
 ```
 
-To recreate this project with the same configuration:
+## Development
 
-```sh
-# recreate this project
-npx sv@0.17.0 create --template minimal --types ts --add tailwindcss="plugins:none" --no-install .svelte-app
-```
+```bash
+# Install dependencies
+npm install
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+# Start development server
 npm run dev
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+# Type-check with svelte-check
+npm run check
 
-## Building
-
-To create a production version of your app:
-
-```sh
+# Build static production bundle
 npm run build
+
+# Preview production build locally
+npm run preview
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
----
 
 ## Documentation
 
-- [Internationalization (i18n) Guide](docs/i18n.md): Architecture, translation rules, and instructions for adding bilingual content (Italian & English).
+- [Internationalization (i18n) Guide](docs/i18n.md) — Architecture, translation rules, and checklist for adding bilingual content.

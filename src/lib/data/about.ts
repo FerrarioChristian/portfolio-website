@@ -6,7 +6,7 @@ export interface WorkExperience {
   location: string;
   role: Localized<string>;
   period: string;
-  badge?: string;
+  badge?: Localized<string>;
   description: Localized<string>;
   keyPoints: Localized<string[]>;
   technologies: string[];
@@ -55,8 +55,8 @@ export const educationMilestones: EducationMilestone[] = [
     icon: 'workspace_premium',
     hasDetails: true,
     summary: {
-      it: 'Specializzazione in sistemi distribuiti, software analysis, machine learning e architetture scalabili. Tesi sul package manager Omnideps.',
-      en: 'Specialized in distributed systems, software analysis, machine learning, and scalable architectures. Master thesis on Omnideps.'
+      it: 'Specializzazione in sistemi distribuiti, software analysis, machine learning e architetture scalabili. Tesi sul framework di analisi delle dipendenze Omnideps.',
+      en: 'Specialized in distributed systems, software analysis, machine learning, and scalable architectures. Master’s thesis on the Omnideps dependency analysis framework.'
     }
   },
   {
@@ -76,8 +76,8 @@ export const educationMilestones: EducationMilestone[] = [
     icon: 'school',
     hasDetails: true,
     summary: {
-      it: 'Fondamenti di algoritmi, strutture dati, programmazione concorrente e calcolo numerico. Tesi su 2D-DCT e compressione JPEG.',
-      en: 'Algorithms, data structures, concurrency, and scientific computing. Bachelor thesis on 2D-DCT and JPEG compression.'
+      it: 'Fondamenti di algoritmi, strutture dati, basi di dati, reti e sistemi distribuiti. Tesi su architetture web e performance di rendering (SSR/CSR).',
+      en: 'Foundations of algorithms, data structures, databases, networking, and distributed systems. Bachelor’s thesis on web application architectures and rendering performance (SSR/CSR).'
     }
   },
   {
@@ -95,7 +95,7 @@ export const educationMilestones: EducationMilestone[] = [
       it: 'Completato',
       en: 'Graduated'
     },
-    tagColor: 'text-gray-600 dark:text-gray-400 bg-black/5 dark:bg-white/5 border-gray-200 dark:border-white/10',
+    tagColor: 'text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-white/5 border-zinc-200 dark:border-white/10',
     icon: 'history_edu',
     hasDetails: false,
     summary: {
@@ -114,11 +114,11 @@ export const educationMilestones: EducationMilestone[] = [
       en: 'Hands-On Engineering & Open Source'
     },
     institution: {
-      it: '17+ Progetti Sviluppati tra Hardware, Mobile e Web',
-      en: '17+ Projects Across Embedded Systems, Mobile & Web'
+      it: 'Progetti tra Sistemi, Embedded, Mobile e Web',
+      en: 'Projects Across Systems, Embedded, Mobile & Web'
     },
     tag: 'Hands-On',
-    tagColor: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
+    tagColor: 'text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-white/5 border-zinc-200 dark:border-white/10',
     icon: 'code',
     hasDetails: false,
     summary: {
@@ -138,7 +138,10 @@ export const workExperiences: WorkExperience[] = [
       en: 'Front-End Developer (Thesis Intern)'
     },
     period: '2024',
-    badge: '6 mesi',
+    badge: {
+      it: '6 mesi',
+      en: '6 months'
+    },
     icon: 'devices',
     description: {
       it: 'Sviluppo front-end per applicazioni web e mobile su molteplici progetti aziendali nell’ambito dello stage curriculare e della tesi di laurea.',
@@ -167,7 +170,10 @@ export const workExperiences: WorkExperience[] = [
       en: 'IT Operations & Systems Specialist'
     },
     period: '2020 — 2021',
-    badge: '1 anno',
+    badge: {
+      it: '1 anno',
+      en: '1 year'
+    },
     icon: 'dns',
     description: {
       it: 'Gestione e manutenzione quotidiana dell’infrastruttura informatica aziendale a stretto contatto con utenti di sede e produzione.',
@@ -196,7 +202,10 @@ export const workExperiences: WorkExperience[] = [
       en: 'Web Engineering & Healthcare Systems Intern'
     },
     period: '2019 — 2020',
-    badge: 'Tirocinio',
+    badge: {
+      it: 'Tirocinio',
+      en: 'Internship'
+    },
     icon: 'local_hospital',
     description: {
       it: 'Analisi dei flussi informativi ospedalieri e sviluppo full-stack del nuovo portale intranet con gestione granulare dei permessi.',

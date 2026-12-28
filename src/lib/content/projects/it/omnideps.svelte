@@ -5,7 +5,7 @@
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
       Architetture Software,<br/>a Velocità Nativa.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
       Nei moderni sistemi software, la complessità architetturale si nasconde tra linguaggi diversi: backend in Java e Rust, microservizi in Python e librerie native in C e C++. <strong>Omnideps</strong> è un analizzatore architetturale poliglotta ad altissime prestazioni scritto in <strong>Rust</strong>. Alimentato dai parser formali di <strong>Tree-sitter</strong> ed elaborazione multi-core con <strong>Rayon</strong>, estrae, risolve e unifica tutte le dipendenze in un singolo grafo interattivo, integrando un visualizzatore web Cytoscape direttamente all'interno di un binario autonomo a zero dipendenze.
     </p>
   </section>
@@ -78,18 +78,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Pipeline a Tre Fasi:<br/>Precisione Senza Compromessi
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         A differenza dei linter superficiali basati su espressioni regolari, Omnideps modella il processo di estrazione su una sequenza algebrica rigorosa: <strong>α &rarr; β &rarr; γ</strong>.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Nella fase <strong>α</strong>, la concorrenza di <strong>Rayon</strong> distribuisce i file dell'albero su pool di worker dedicati, analizzando i Concrete Syntax Tree (CST) con grammatiche Tree-sitter C-native.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Risoluzione Semantica β:</strong> Collega identificatori sintattici a definizioni reali, tracciando namespace complessi, importazioni transitive e tipi parametrici.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Risoluzione Semantica β:</strong> Collega identificatori sintattici a definizioni reali, tracciando namespace complessi, importazioni transitive e tipi parametrici.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Stack da 64MB Dedicato:</strong> Un thread worker sovradimensionato scongiura il rischio di stack overflow durante l'attraversamento di macro e tabelle C/C++ massive (come in FFmpeg o nel kernel Linux).
+          <strong class="text-zinc-900 dark:text-white font-semibold">Stack da 64MB Dedicato:</strong> Un thread worker sovradimensionato scongiura il rischio di stack overflow durante l'attraversamento di macro e tabelle C/C++ massive (come in FFmpeg o nel kernel Linux).
         </li>
       </ul>
     </div>
@@ -102,19 +102,19 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Un Solo Grafo per<br/>Tutti i Tuoi Linguaggi
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         I progetti reali non vivono in silos. Un wrapper CFFI Python invoca codice C; una micro-applicazione Java dialoga con un modulo nativo Rust. 
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Omnideps scansiona insieme <strong>Java, Rust, Python, C e C++</strong>, riversando tutti i componenti all'interno del medesimo spazio di coordinate topologiche.
       </p>
-      <ul class="flex flex-col gap-[1.5rem] text-[1.1rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1.5rem] text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">16 Tipi di Archi Formali:</strong>
+          <strong class="text-zinc-900 dark:text-white font-semibold">16 Tipi di Archi Formali:</strong>
           Distingue relazioni strutturali (<code class="text-zinc-700 dark:text-zinc-300">IsA</code>, <code class="text-zinc-700 dark:text-zinc-300">Implements</code>, <code class="text-zinc-700 dark:text-zinc-300">UsesFieldType</code>), comportamentali (<code class="text-zinc-700 dark:text-zinc-300">Calls</code>, <code class="text-zinc-700 dark:text-zinc-300">Instantiates</code>), e contenitive (<code class="text-zinc-700 dark:text-zinc-300">ModuleContainment</code>).
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Metriche di Accuratezza Verificate:</strong>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Metriche di Accuratezza Verificate:</strong>
           Grazie alla suite di benchmark integrata (<code>omnideps benchmark run</code>), la precisione dell'estrazione supera il <strong>99%</strong> sui test di conformità architetturale.
         </li>
       </ul>
@@ -249,22 +249,22 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Zero Dipendenze.<br/>Visualizzatore Web Incorporato.
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Distribuire strumenti per sviluppatori non deve tradursi nell'obbligo di installare pesanti runtime esterni come Node.js, Python o JDK sulla macchina target.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Omnideps viene compilato come un <strong>singolo binario nativo autonomo</strong>. Grazie a <code class="text-zinc-700 dark:text-zinc-300">rust-embed</code> e al framework asincrono <strong>Axum</strong>, l'intera applicazione SvelteKit e il motore grafico Cytoscape sono compressi ed incorporati direttamente nei byte dell'eseguibile.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
         Lanciando <code>omnideps serve</code>, il binario attiva istantaneamente un micro-server HTTP in-memory ed apre automaticamente il browser, consentendo di esplorare con algoritmi fisici (fCoSE / CoSE) grafi complessi composti da decine di migliaia di elementi.
       </p>
     </div>
   </section>
 
   <!-- 4. BOX FINALE: SOTTO IL COFANO (ECCELLENZA TECNICA) -->
-  <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
+  <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
     <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] dark:text-white">Sotto il Cofano</h3>
-    <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
+    <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
       Architettura software, complessità computazionale e scelte ingegneristiche di basso livello in Rust.
     </p>
     
@@ -273,7 +273,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-orange-500">
           Concorrenza Rayon &amp; Stack da 64MB
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Parallelismo ad alte prestazioni senza race condition basato sulle zero-cost abstractions di Rust. Allocazione di un pool thread dedicato con stack da 64MB per eludere stack overflow su codebase monolitiche con macro ricorsive o array autogenerati in C/C++.
         </p>
       </div>
@@ -282,7 +282,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-cyan-500">
           Concrete Syntax Trees (Tree-sitter)
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Parsing incrementale a tolleranza d'errore basato su grammatiche C ufficiali. Il parser non necessita di toolchain o compilatori installati sulla macchina host e cattura con precisione token, commenti e annotazioni tipizzate nei diversi dialetti del codice.
         </p>
       </div>
@@ -291,7 +291,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-emerald-500">
           Language Product Line Architecture
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Sostituita la fragile proliferazione di controlli <code>if language == "x"</code> con una matrice di strategie ortogonali (Language Product Line). Regole sui moduli, keyword di istanza (<code class="text-zinc-700 dark:text-zinc-300">this</code> / <code class="text-zinc-700 dark:text-zinc-300">self</code>) e importazioni transitive sono configurabili dichiarativamente in JSON.
         </p>
       </div>
@@ -300,7 +300,7 @@
         <h4 class="text-[1.1rem] font-bold dark:text-white uppercase tracking-widest mb-[0.7rem] text-purple-500">
           Embedded Axum Server &amp; Cytoscape Engine
         </h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Micro-server asincrono Axum/Tokio compilato nel binario. Espone API REST native (<code class="text-zinc-700 dark:text-zinc-300">/api/nodes</code>, <code class="text-zinc-700 dark:text-zinc-300">/api/edges</code>, <code class="text-zinc-700 dark:text-zinc-300">/api/graph</code>) e serve la GUI Cytoscape con simulazioni force-directed (fCoSE) a 60 FPS e navigazione spaziale reattiva.
         </p>
       </div>

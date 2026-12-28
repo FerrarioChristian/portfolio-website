@@ -5,7 +5,7 @@
     <h2 class="text-[2.5rem] lg:text-[4rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
       Adrenaline Brought to Light.<br/>From Shared Memory to LEDs.
     </h2>
-    <p class="text-[1.2rem] lg:text-[1.4rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+    <p class="text-[1.2rem] lg:text-[1.4rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
       Originally built as a Python prototype on cloud Tuya APIs, <strong>AssettoCorsaRPM-LED</strong> has been rewritten from the ground up in <strong>Rust</strong> as a modular application (core library, headless CLI, and native desktop GUI in <strong>egui/eframe</strong>). It reads <strong>Assetto Corsa</strong> telemetry straight from Windows Shared Memory, auto-detects each car's rev limiter, and drives addressable <strong>ESP32 + WLED</strong> strips in real time over UDP.
     </p>
   </section>
@@ -13,10 +13,10 @@
   <!-- DEMO GIF -->
   <div class="px-[5%] lg:px-0">
     <img
-      src="/assets/projects/assetto-corsa/led.gif"
-      alt="LED strip reacting in real time to Assetto Corsa engine RPM"
-      class="w-full h-auto object-cover rounded-[2rem] border border-gray-200 dark:border-white/10 shadow-2xl"
-    />
+ src="/assets/projects/assetto-corsa/led.gif"
+ alt="LED strip reacting in real time to Assetto Corsa engine RPM"
+ class="w-full h-auto object-cover border border-zinc-200 dark:border-white/10 shadow-2xl radius-card"
+ />
   </div>
 
   <!-- 1. FEATURE: SHARED MEMORY PIPELINE & DYNAMIC REV LIMITER -->
@@ -83,18 +83,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Dynamic Telemetry<br/>&amp; Zero-Config Rev Limiter
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Assetto Corsa exposes real-time mechanical telemetry by writing directly to Windows Shared Memory pages. Instead of hardcoded RPM thresholds tied to a single car, the Rust reader attaches to all three memory blocks (<code class="text-zinc-700 dark:text-zinc-300">physics</code>, <code class="text-zinc-700 dark:text-zinc-300">static</code>, and <code class="text-zinc-700 dark:text-zinc-300">graphics</code>) via <code>windows-sys</code>.
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Every color zone is defined as a percentage of the active car's redline: switching from a 6,500 RPM road car to a GT3 or an 18,000 RPM Formula car recalibrates the shift points automatically.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Non-Blocking Auto-Connect:</strong> Launch the app before Assetto Corsa; it waits passively and automatically re-attaches whenever a new session starts.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Non-Blocking Auto-Connect:</strong> Launch the app before Assetto Corsa; it waits passively and automatically re-attaches whenever a new session starts.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Downward Hysteresis:</strong> Entering higher RPM zones is instantaneous, while stepping back down requires clearing a configurable margin (default <code>1.5%</code>), eliminating red/purple flicker when fuel-cut bounces on the rev limiter.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Downward Hysteresis:</strong> Entering higher RPM zones is instantaneous, while stepping back down requires clearing a configurable margin (default <code>1.5%</code>), eliminating red/purple flicker when fuel-cut bounces on the rev limiter.
         </li>
       </ul>
     </div>
@@ -107,18 +107,18 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         ESP32 WLED, UDP Realtime<br/>&amp; F1/GT3 Progressive Bars
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         The original Tuya cloud prototype crashed under rapid color updates. Replacing it with an <strong>ESP32</strong> running open-source <strong>WLED</strong> firmware lets the Rust client stream frames locally over <strong>UDP Realtime</strong> (<code>DRGB</code> on port <code>21324</code>, with automatic <code>DNRGB</code> chunking above 490 LEDs) or via the <strong>HTTP JSON API</strong> (<code>/json/state</code>).
       </p>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Per-pixel control unlocks three live-switchable strip layouts — solid fill, left-to-right progressive bar, and symmetric F1/GT3 edges-to-center bar — alongside optional smooth RGB interpolation and strip reversal.
       </p>
-      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1.2rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">mDNS Auto-Discovery:</strong> Automatically scans for <code>_wled._tcp.local.</code> devices on the LAN so you can pick your ESP32 with one click in the GUI or via <code>--discover-wled</code>.
+          <strong class="text-zinc-900 dark:text-white font-semibold">mDNS Auto-Discovery:</strong> Automatically scans for <code>_wled._tcp.local.</code> devices on the LAN so you can pick your ESP32 with one click in the GUI or via <code>--discover-wled</code>.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Deduplication &amp; Keepalive:</strong> Sends packets only when the rendered frame changes, while scheduling automatic UDP keepalives so WLED never times out during steady-RPM straights.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Deduplication &amp; Keepalive:</strong> Sends packets only when the rendered frame changes, while scheduling automatic UDP keepalives so WLED never times out during steady-RPM straights.
         </li>
       </ul>
     </div>
@@ -253,53 +253,53 @@
       <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
         Native Desktop GUI<br/>&amp; Live Configuration
       </h3>
-      <p class="text-[1.1rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed mb-[1.5rem]">
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
         Alongside the headless CLI binary, the project ships a native desktop GUI built with <strong>eframe / egui</strong>. Every customization — ESP32 IP, LED count, brightness, strip layout, colors, percentage thresholds, and hysteresis margin — hot-reloads live into the running engine.
       </p>
-      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-gray-500 dark:text-gray-400 font-light">
+      <ul class="flex flex-col gap-[1rem] text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light">
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Virtual LED Strip Preview:</strong> The dashboard renders individual glowing LED beads in real time plus a 0%–100% zone spectrum bar with a live RPM needle.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Virtual LED Strip Preview:</strong> The dashboard renders individual glowing LED beads in real time plus a 0%–100% zone spectrum bar with a live RPM needle.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Cross-Platform Simulation Mode:</strong> Test color profiles, progressive layouts, and real WLED hardware on macOS, Linux, or Windows without launching Assetto Corsa.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Cross-Platform Simulation Mode:</strong> Test color profiles, progressive layouts, and real WLED hardware on macOS, Linux, or Windows without launching Assetto Corsa.
         </li>
         <li>
-          <strong class="text-gray-900 dark:text-white font-semibold">Slim TOML Config:</strong> <code>config.toml</code> stores only user preferences (LED setup, brightness, and zones), leaving car, track, and rev-limiter detection completely automatic.
+          <strong class="text-zinc-900 dark:text-white font-semibold">Slim TOML Config:</strong> <code>config.toml</code> stores only user preferences (LED setup, brightness, and zones), leaving car, track, and rev-limiter detection completely automatic.
         </li>
       </ul>
     </div>
   </section>
 
   <!-- 4. UNDER THE HOOD -->
-  <section class="bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
+  <section class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] p-[4rem] text-center mt-[2rem]">
     <h3 class="text-[2.5rem] font-bold tracking-tight mb-[1.5rem] dark:text-white">Under the Hood</h3>
-    <p class="text-[1.2rem] text-gray-500 dark:text-gray-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
+    <p class="text-[1.2rem] text-zinc-500 dark:text-zinc-400 font-light max-w-[44rem] mx-auto leading-relaxed mb-[4rem]">
       Architected as a modular Rust crate (<code>ac_rpm_led</code>) for zero-stutter performance, memory safety, and effortless expansion to new LED controllers and racing sims.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[4rem] gap-y-[3rem] text-left max-w-[55rem] mx-auto">
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Memory-Safe Binary Parsing</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Memory-Safe Binary Parsing</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           Windows Shared Memory buffers are decoded via explicit little-endian byte offsets and verified in tests against a <code>#[repr(C)]</code> mirror using <code>offset_of!</code>, avoiding <code>unsafe</code> struct pointer casts and alignment UB.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Extensible Trait Architecture</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          Telemetry and LED backends sit behind <strong class="font-medium text-gray-700 dark:text-gray-300">TelemetryProvider</strong> and <strong class="font-medium text-gray-700 dark:text-gray-300">LedProvider</strong> (<code>set_color</code>, <code>set_frame</code>, <code>keepalive_interval</code>), ready for OpenRGB, Philips Hue, USB serial, or additional sims.
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Extensible Trait Architecture</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
+          Telemetry and LED backends sit behind <strong class="font-medium text-zinc-700 dark:text-zinc-300">TelemetryProvider</strong> and <strong class="font-medium text-zinc-700 dark:text-zinc-300">LedProvider</strong> (<code>set_color</code>, <code>set_frame</code>, <code>keepalive_interval</code>), ready for OpenRGB, Philips Hue, USB serial, or additional sims.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Isolated Worker &amp; Hot-Reload</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Isolated Worker &amp; Hot-Reload</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
           In the GUI, telemetry polling and UDP streaming run on a dedicated background worker controlled through <code>mpsc</code> channels, pushing live snapshots at 30 FPS without blocking rendering or stealing CPU cycles from Assetto Corsa.
         </p>
       </div>
       <div>
-        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-gray-900 dark:text-white">Test Suite &amp; Tag Releases</h4>
-        <p class="text-[1.05rem] text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-          26 automated tests (including real loopback UDP and HTTP socket tests for WLED) paired with a <strong class="font-medium text-gray-700 dark:text-gray-300">GitHub Actions</strong> release workflow on <code>v*</code> tags that runs <code>cargo test</code> + <code>clippy</code> and publishes Windows, macOS, and Linux archives.
+        <h4 class="text-[1.1rem] font-bold uppercase tracking-widest mb-[0.7rem] text-zinc-900 dark:text-white">Test Suite &amp; Tag Releases</h4>
+        <p class="text-[1.05rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed">
+          26 automated tests (including real loopback UDP and HTTP socket tests for WLED) paired with a <strong class="font-medium text-zinc-700 dark:text-zinc-300">GitHub Actions</strong> release workflow on <code>v*</code> tags that runs <code>cargo test</code> + <code>clippy</code> and publishes Windows, macOS, and Linux archives.
         </p>
       </div>
     </div>
