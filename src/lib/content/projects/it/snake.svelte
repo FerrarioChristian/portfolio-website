@@ -213,4 +213,71 @@
     </div>
   </section>
 
+  <!-- 4. FRONTEND CRAFT & MOBILE RESPONSIVENESS (CONCRETE TECHNICAL SCHEMA) -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-[4rem] items-center px-[5%] lg:px-0">
+    <div>
+      <h3 class="text-[2rem] font-bold tracking-tight mb-[1.5rem] leading-tight dark:text-white">
+        Frontend Reattivo &<br/>Esperienza Mobile 100dvh
+      </h3>
+      <p class="text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-[1.5rem]">
+        I giochi web su canvas da mobile soffrono spesso di latenza negli input touch, barre di navigazione tagliate e scroll accidentali della pagina. Snakey adotta soluzioni mirate per garantire la stessa reattività su smartphone e desktop:
+      </p>
+      <ul class="flex flex-col gap-[1.5rem] text-[1.1rem] text-zinc-500 dark:text-zinc-400 font-light">
+        <li>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Eliminazione della Latenza Touch:</strong> I browser mobile introducono un ritardo di 300ms tra <code class="font-mono text-zinc-800 dark:text-zinc-200">touchstart</code> e il click simulato per rilevare il doppio tap. Gestire direttamente <code class="font-mono text-zinc-800 dark:text-zinc-200">onTouchStart</code> con <code class="font-mono text-zinc-800 dark:text-zinc-200">preventDefault()</code> elimina il ritardo, portando la risposta a 0ms.
+        </li>
+        <li>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Viewport Vincolato a 100dvh:</strong> L'interfaccia si adatta alla Dynamic Viewport Height su iOS e Android: header e scoreboard mantengono altezze fisse compatte mentre l'arena quadrata scala automaticamente nello spazio residuo, evitando qualsiasi overflow verticale.
+        </li>
+        <li>
+          <strong class="text-zinc-900 dark:text-white font-semibold">Zero Dipendenze UI Esterne:</strong> Icone SVG leggere realizzate a mano, rendering su HTML5 Canvas a 60 FPS e nessuna libreria pesante di animazioni mantengono il bundle ridotto e il caricamento istantaneo.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Technical Schema: Mobile Viewport Budget & Touch Pipeline -->
+    <div class="bg-white dark:bg-black border border-zinc-200 dark:border-white/10 rounded-[2rem] corner-squircle p-[2.5rem] flex flex-col gap-[1.75rem]">
+      <span class="text-xs uppercase tracking-widest text-zinc-700 dark:text-zinc-300 font-semibold font-mono">Budget Viewport Mobile & Pipeline Touch</span>
+
+      <!-- Touch Latency Architecture Comparison -->
+      <div class="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-black flex flex-col gap-2">
+        <span class="text-xs font-mono font-bold text-zinc-900 dark:text-white">Pipeline di Dispatch Input Touch</span>
+        <div class="flex flex-col gap-1.5 font-mono text-[0.72rem]">
+          <div class="p-2 rounded border border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400">
+            <span class="text-red-500 font-bold">Web Standard:</span> touchstart ➔ attesa 300ms ➔ click sintetico <span class="text-red-400">(Latenza percepibile)</span>
+          </div>
+          <div class="p-2 rounded border border-emerald-300 dark:border-emerald-500/30 text-zinc-800 dark:text-zinc-200">
+            <span class="text-emerald-600 dark:text-emerald-400 font-bold">Snakey Touch:</span> touchstart ➔ preventDefault() ➔ sendMove() <span class="text-emerald-500 font-bold">(0ms latenza diretta)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 100dvh Height Allocation Breakdown -->
+      <div class="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-black flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono font-bold text-zinc-900 dark:text-white">Allocazione Altezza Viewport (100dvh)</span>
+          <span class="text-[0.65rem] font-mono text-blue-600 dark:text-blue-400 font-semibold">Zero Scroll</span>
+        </div>
+        <div class="flex flex-col gap-1.5 font-mono text-[0.72rem] text-zinc-600 dark:text-zinc-400">
+          <div class="flex items-center justify-between p-1.5 rounded bg-white dark:bg-black border border-zinc-200 dark:border-white/10">
+            <span>Header compatto (Brand + Codice Stanza + Azioni)</span>
+            <strong class="text-zinc-900 dark:text-white">40 px</strong>
+          </div>
+          <div class="flex items-center justify-between p-1.5 rounded bg-white dark:bg-black border border-zinc-200 dark:border-white/10">
+            <span>Scoreboard HUD (Riga singola orizzontale)</span>
+            <strong class="text-zinc-900 dark:text-white">36 px</strong>
+          </div>
+          <div class="flex items-center justify-between p-1.5 rounded bg-white dark:bg-black border border-zinc-200 dark:border-white/10">
+            <span>Arena Canvas (Quadrata, auto-scaling 1:1)</span>
+            <strong class="text-blue-600 dark:text-blue-400">Flex 1 (Residuo)</strong>
+          </div>
+          <div class="flex items-center justify-between p-1.5 rounded bg-white dark:bg-black border border-zinc-200 dark:border-white/10">
+            <span>D-Pad touch virtuale + gesture swipe su canvas</span>
+            <strong class="text-zinc-900 dark:text-white">138 px</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>

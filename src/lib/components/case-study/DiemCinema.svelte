@@ -24,16 +24,16 @@
   <section class="text-center max-w-[58rem] mx-auto px-[5%] lg:px-0">
     <h2 class="text-[2.5rem] lg:text-[4.2rem] font-bold tracking-tight mb-[1.5rem] leading-[1.08] dark:text-white">
       {#if locale === 'en'}
-        A Personal Daily OS for<br/>Time, Focus &amp; Habits.
+        A Personal Workspace for<br/>Time, Focus &amp; Habits.
       {:else}
-        Un Daily OS per il Tempo,<br/>la Concentrazione e le Abitudini.
+        Un Workspace Personale per<br/>Tempo, Concentrazione e Abitudini.
       {/if}
     </h2>
     <p class="text-[1.15rem] lg:text-[1.35rem] text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mb-8">
       {#if locale === 'en'}
-        The rebranded, ground-up evolution of <em>TimeTrack v0</em>, <strong>Diem</strong> is a self-hosted personal productivity workspace built with <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong>, and <strong>PostgreSQL 17</strong> — unifying live tracking, cascade day reflow, cyclic routines, 5-language localization, a built-in MCP server, and docs at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
+        Born as a complete ground-up rewrite of the university project <em>TimeTrack v0</em> into a long-term product, <strong>Diem</strong> is a self-hosted personal productivity workspace built with <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong>, and <strong>PostgreSQL 17</strong> — unifying live tracking, cascade day reflow, cyclic routines, 5-language localization, a built-in MCP server, and docs at <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
       {:else}
-        Evoluzione e rebrand completo di <em>TimeTrack v0</em>, <strong>Diem</strong> è un workspace personale self-hosted costruito con <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong> e <strong>PostgreSQL 17</strong> — che unisce tracking live, day reflow a cascata, routine cicliche, localizzazione in 5 lingue, server MCP integrato e documentazione su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
+        Nato come riscrittura completa da zero del progetto universitario <em>TimeTrack v0</em> in un progetto a lungo termine, <strong>Diem</strong> è un workspace personale self-hosted costruito con <strong>TypeScript</strong>, <strong>SvelteKit 5 (Runes)</strong>, <strong>Bun</strong> e <strong>PostgreSQL 17</strong> — che unisce tracking live, day reflow a cascata, routine cicliche, localizzazione in 5 lingue, server MCP integrato e documentazione su <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">docs.diem.ferraa.it</a>.
       {/if}
     </p>
 

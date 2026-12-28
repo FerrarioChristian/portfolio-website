@@ -21,7 +21,7 @@
         ·
         <a href="https://docs.diem.ferraa.it" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">Website &amp; Docs</a>
         ·
-        <a href="https://github.com/FerrarioChristian/timetrack" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">GitHub Repository</a>.
+        <a href="https://github.com/FerrarioChristian/diem" target="_blank" rel="noopener noreferrer" class="underline font-medium text-black dark:text-white hover:opacity-80">GitHub Repository</a>.
       </p>
     </div>
   </section>

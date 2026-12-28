@@ -106,7 +106,7 @@
       role: t(work.role),
       company: work.company,
       location: work.location,
-      badge: work.badge,
+      badge: work.badge ? t(work.badge) : undefined,
       icon: work.icon,
       description: t(work.description),
       keyPoints: t(work.keyPoints),

@@ -54,7 +54,7 @@
       <p class="text-[1.05rem] lg:text-[1.15rem] text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-3xl">
         {getLocale() === 'it'
           ? 'Una selezione di sperimentazioni universitarie, progetti indipendenti e tool focalizzati su paradigmi di programmazione, strutture dati e networking.'
-          : 'A curated selection of university experiments, independent projects, and developer tools exploring programming paradigms (logic, functional, object-oriented), advanced data structures, and real-time networking. All projects include verifiable source code on GitHub.'}
+          : 'A selection of university experiments, independent projects, and tools focused on programming paradigms, data structures, and networking.'}
       </p>
     </div>
 

@@ -98,7 +98,7 @@
           >
             <span class="flex items-center gap-2.5">
               <span class="material-symbols-rounded text-xl">work</span>
-              <span>{locale === 'it' ? 'Esperienze Lavorative' : 'Work Experience'}</span>
+              <span>{locale === 'it' ? 'Esperienze & Studi' : 'Experience & Education'}</span>
             </span>
             <span class="material-symbols-rounded text-xl">arrow_forward</span>
           </Button>
@@ -237,7 +237,7 @@
             data-sveltekit-preload-data="hover"
             class="!inline-flex items-center gap-2 shrink-0"
           >
-            <span>{locale === 'it' ? 'Esperienze' : 'Experiences'}</span>
+            <span>{locale === 'it' ? 'Esperienze' : 'Experience'}</span>
             <span class="material-symbols-rounded text-base">arrow_forward</span>
           </Button>
         </div>
